@@ -87,3 +87,7 @@ Six of nine pairs completed across three cohorts. Both conditions passed all 138
 A post-hoc extra-device probe exposed a gate that ignored undeclared devices. The SDK and CLI now report unexpected scenario IDs and block approval. Ten unit tests pass after the fix. The new skill draft remains unevaluated and is excluded from the packaged skill.
 
 The final extra-device replay in Node matched both original submission hashes and both blocked the failed receipt. The separate final evidence page check verified counts and horizontal fit in both browsers at 320, 768 and 1280 px. Earlier full browser receipts remain historical. Additional reruns of the offline replay and homepage stalled in WebKit after the verification change. No stalled check was counted as a pass.
+
+### Full composition follow-up
+
+The [SIGNAL study](eval/sol/README.md) compares React alone, optional SDK with README, and optional SDK with the revised skill. It supersedes the earlier note that the draft was untested. The draft remains outside the shipped package. Only the guided session used the library, running the color solver at build time. All three achieved functional parity. The README submission used the fewest reported tokens, and the guided one used the most. The blind synthetic reviewer preferred different submissions on mobile and desktop. The earlier directed tasks and this composition trial have different baselines, agents, and token accounting. Keep their results separate.

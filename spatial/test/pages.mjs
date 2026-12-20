@@ -103,7 +103,7 @@ for (const engine of [chromium, webkit]) {
           const snapshot = JSON.parse(
             await readFile('eval/skill/benchmark.json'),
           );
-          await page.locator('.study-jump').click();
+          await page.locator('.study-jump[href="#skill"]').click();
           assert.match(
             await page.locator('#skill').innerText(),
             new RegExp('in ' + snapshot.pairs.length + ' pairs'),

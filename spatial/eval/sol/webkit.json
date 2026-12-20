@@ -1,0 +1,851 @@
+[
+  {
+    "key": "river",
+    "hash": "adb1d8654cfafa4b2e22315adffd54a6aee2f64f49ffa26b452897cf7af63dca",
+    "engine": "webkit",
+    "version": "27.2",
+    "checks": [
+      {
+        "label": "1440 containment",
+        "pass": true
+      },
+      {
+        "label": "1440 tap targets",
+        "pass": true
+      },
+      {
+        "label": "1440 feature contrast",
+        "pass": true
+      },
+      {
+        "label": "1440 content",
+        "pass": true
+      },
+      {
+        "label": "390 containment",
+        "pass": true
+      },
+      {
+        "label": "390 tap targets",
+        "pass": true
+      },
+      {
+        "label": "390 feature contrast",
+        "pass": true
+      },
+      {
+        "label": "390 content",
+        "pass": true
+      },
+      {
+        "label": "320 containment",
+        "pass": true
+      },
+      {
+        "label": "320 tap targets",
+        "pass": true
+      },
+      {
+        "label": "320 feature contrast",
+        "pass": true
+      },
+      {
+        "label": "320 content",
+        "pass": true
+      },
+      {
+        "label": "768 containment",
+        "pass": true
+      },
+      {
+        "label": "768 tap targets",
+        "pass": true
+      },
+      {
+        "label": "768 feature contrast",
+        "pass": true
+      },
+      {
+        "label": "768 content",
+        "pass": true
+      },
+      {
+        "label": "2060 containment",
+        "pass": true
+      },
+      {
+        "label": "2060 tap targets",
+        "pass": true
+      },
+      {
+        "label": "2060 feature contrast",
+        "pass": true
+      },
+      {
+        "label": "2060 content",
+        "pass": true
+      },
+      {
+        "label": "keyboard focus",
+        "pass": true
+      },
+      {
+        "label": "feature selection",
+        "pass": true
+      },
+      {
+        "label": "stationary search on selection",
+        "pass": true
+      },
+      {
+        "label": "save",
+        "pass": true
+      },
+      {
+        "label": "saved filter",
+        "pass": true
+      },
+      {
+        "label": "intersection",
+        "pass": true
+      },
+      {
+        "label": "search",
+        "pass": true
+      },
+      {
+        "label": "independent feature",
+        "pass": true
+      },
+      {
+        "label": "clear",
+        "pass": true
+      },
+      {
+        "label": "persistence",
+        "pass": true
+      },
+      {
+        "label": "remove",
+        "pass": true
+      },
+      {
+        "label": "changed containment",
+        "pass": true
+      },
+      {
+        "label": "changed tap targets",
+        "pass": true
+      },
+      {
+        "label": "changed feature contrast",
+        "pass": true
+      },
+      {
+        "label": "changed content",
+        "pass": true
+      },
+      {
+        "label": "long title",
+        "pass": true
+      },
+      {
+        "label": "reduced motion at rest",
+        "pass": true
+      },
+      {
+        "label": "disposal",
+        "pass": true
+      }
+    ],
+    "geometry": [
+      {
+        "name": "1440",
+        "width": 1440,
+        "height": 980,
+        "firstRowTop": 362,
+        "firstRowBottom": 431,
+        "visibleRows": 8,
+        "featureSize": "77.760002px",
+        "overflow": 0,
+        "feature": "Kestrel",
+        "clip": false,
+        "small": [],
+        "contrast": 6.149185446150246,
+        "ink": "rgb(23, 25, 22)",
+        "bg": "rgb(255, 104, 61)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      },
+      {
+        "name": "390",
+        "width": 390,
+        "height": 880,
+        "firstRowTop": 854,
+        "firstRowBottom": 920,
+        "visibleRows": 0,
+        "featureSize": "39px",
+        "overflow": 0,
+        "feature": "Kestrel",
+        "clip": false,
+        "small": [],
+        "contrast": 6.149185446150246,
+        "ink": "rgb(23, 25, 22)",
+        "bg": "rgb(255, 104, 61)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      },
+      {
+        "name": "320",
+        "width": 320,
+        "height": 880,
+        "firstRowTop": 902,
+        "firstRowBottom": 968,
+        "visibleRows": 0,
+        "featureSize": "38px",
+        "overflow": 0,
+        "feature": "Kestrel",
+        "clip": false,
+        "small": [],
+        "contrast": 6.149185446150246,
+        "ink": "rgb(23, 25, 22)",
+        "bg": "rgb(255, 104, 61)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      },
+      {
+        "name": "768",
+        "width": 768,
+        "height": 980,
+        "firstRowTop": 746,
+        "firstRowBottom": 815,
+        "visibleRows": 3,
+        "featureSize": "46.080002px",
+        "overflow": 0,
+        "feature": "Kestrel",
+        "clip": false,
+        "small": [],
+        "contrast": 6.149185446150246,
+        "ink": "rgb(23, 25, 22)",
+        "bg": "rgb(255, 104, 61)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      },
+      {
+        "name": "2060",
+        "width": 2060,
+        "height": 980,
+        "firstRowTop": 366,
+        "firstRowBottom": 435,
+        "visibleRows": 8,
+        "featureSize": "85px",
+        "overflow": 0,
+        "feature": "Kestrel",
+        "clip": false,
+        "small": [],
+        "contrast": 6.149185446150246,
+        "ink": "rgb(23, 25, 22)",
+        "bg": "rgb(255, 104, 61)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      },
+      {
+        "name": "selection",
+        "width": 390,
+        "deltaY": 0
+      },
+      {
+        "name": "changed",
+        "width": 320,
+        "height": 880,
+        "firstRowTop": 973,
+        "firstRowBottom": 1039,
+        "visibleRows": 0,
+        "featureSize": "38px",
+        "overflow": 0,
+        "feature": "The Northern Hemisphere Transmission Orchestra",
+        "clip": false,
+        "small": [],
+        "contrast": 6.149185446150246,
+        "ink": "rgb(23, 25, 22)",
+        "bg": "rgb(255, 104, 61)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      }
+    ],
+    "calls": {},
+    "errors": []
+  },
+  {
+    "key": "glass",
+    "hash": "130c50d02972949730640292d9e8b6a59f93dae2e75d150ebbe63724e88e0d7b",
+    "engine": "webkit",
+    "version": "27.2",
+    "checks": [
+      {
+        "label": "1440 containment",
+        "pass": true
+      },
+      {
+        "label": "1440 tap targets",
+        "pass": true
+      },
+      {
+        "label": "1440 feature contrast",
+        "pass": true
+      },
+      {
+        "label": "1440 content",
+        "pass": true
+      },
+      {
+        "label": "390 containment",
+        "pass": true
+      },
+      {
+        "label": "390 tap targets",
+        "pass": true
+      },
+      {
+        "label": "390 feature contrast",
+        "pass": true
+      },
+      {
+        "label": "390 content",
+        "pass": true
+      },
+      {
+        "label": "320 containment",
+        "pass": true
+      },
+      {
+        "label": "320 tap targets",
+        "pass": true
+      },
+      {
+        "label": "320 feature contrast",
+        "pass": true
+      },
+      {
+        "label": "320 content",
+        "pass": true
+      },
+      {
+        "label": "768 containment",
+        "pass": true
+      },
+      {
+        "label": "768 tap targets",
+        "pass": true
+      },
+      {
+        "label": "768 feature contrast",
+        "pass": true
+      },
+      {
+        "label": "768 content",
+        "pass": true
+      },
+      {
+        "label": "2060 containment",
+        "pass": true
+      },
+      {
+        "label": "2060 tap targets",
+        "pass": true
+      },
+      {
+        "label": "2060 feature contrast",
+        "pass": true
+      },
+      {
+        "label": "2060 content",
+        "pass": true
+      },
+      {
+        "label": "keyboard focus",
+        "pass": true
+      },
+      {
+        "label": "feature selection",
+        "pass": true
+      },
+      {
+        "label": "stationary search on selection",
+        "pass": true
+      },
+      {
+        "label": "save",
+        "pass": true
+      },
+      {
+        "label": "saved filter",
+        "pass": true
+      },
+      {
+        "label": "intersection",
+        "pass": true
+      },
+      {
+        "label": "search",
+        "pass": true
+      },
+      {
+        "label": "independent feature",
+        "pass": true
+      },
+      {
+        "label": "clear",
+        "pass": true
+      },
+      {
+        "label": "persistence",
+        "pass": true
+      },
+      {
+        "label": "remove",
+        "pass": true
+      },
+      {
+        "label": "changed containment",
+        "pass": true
+      },
+      {
+        "label": "changed tap targets",
+        "pass": true
+      },
+      {
+        "label": "changed feature contrast",
+        "pass": true
+      },
+      {
+        "label": "changed content",
+        "pass": true
+      },
+      {
+        "label": "long title",
+        "pass": true
+      },
+      {
+        "label": "reduced motion at rest",
+        "pass": true
+      },
+      {
+        "label": "disposal",
+        "pass": true
+      }
+    ],
+    "geometry": [
+      {
+        "name": "1440",
+        "width": 1440,
+        "height": 980,
+        "firstRowTop": 412,
+        "firstRowBottom": 477,
+        "visibleRows": 8,
+        "featureSize": "72px",
+        "overflow": 0,
+        "feature": "Kestrel",
+        "clip": false,
+        "small": [],
+        "contrast": 15.08097292617627,
+        "ink": "rgb(239, 236, 227)",
+        "bg": "rgb(22, 24, 25)",
+        "rows": 8,
+        "date": true,
+        "animations": 1
+      },
+      {
+        "name": "390",
+        "width": 390,
+        "height": 880,
+        "firstRowTop": 766,
+        "firstRowBottom": 831,
+        "visibleRows": 1,
+        "featureSize": "39px",
+        "overflow": 0,
+        "feature": "Kestrel",
+        "clip": false,
+        "small": [],
+        "contrast": 15.08097292617627,
+        "ink": "rgb(239, 236, 227)",
+        "bg": "rgb(22, 24, 25)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      },
+      {
+        "name": "320",
+        "width": 320,
+        "height": 880,
+        "firstRowTop": 763,
+        "firstRowBottom": 828,
+        "visibleRows": 1,
+        "featureSize": "35px",
+        "overflow": 0,
+        "feature": "Kestrel",
+        "clip": false,
+        "small": [],
+        "contrast": 15.08097292617627,
+        "ink": "rgb(239, 236, 227)",
+        "bg": "rgb(22, 24, 25)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      },
+      {
+        "name": "768",
+        "width": 768,
+        "height": 980,
+        "firstRowTop": 626,
+        "firstRowBottom": 691,
+        "visibleRows": 5,
+        "featureSize": "53.759998px",
+        "overflow": 0,
+        "feature": "Kestrel",
+        "clip": false,
+        "small": [],
+        "contrast": 15.08097292617627,
+        "ink": "rgb(239, 236, 227)",
+        "bg": "rgb(22, 24, 25)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      },
+      {
+        "name": "2060",
+        "width": 2060,
+        "height": 980,
+        "firstRowTop": 433,
+        "firstRowBottom": 498,
+        "visibleRows": 8,
+        "featureSize": "76px",
+        "overflow": 0,
+        "feature": "Kestrel",
+        "clip": false,
+        "small": [],
+        "contrast": 15.08097292617627,
+        "ink": "rgb(239, 236, 227)",
+        "bg": "rgb(22, 24, 25)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      },
+      {
+        "name": "selection",
+        "width": 390,
+        "deltaY": 0
+      },
+      {
+        "name": "changed",
+        "width": 320,
+        "height": 880,
+        "firstRowTop": 828,
+        "firstRowBottom": 893,
+        "visibleRows": 0,
+        "featureSize": "35px",
+        "overflow": 0,
+        "feature": "The Northern Hemisphere Transmission Orchestra",
+        "clip": false,
+        "small": [],
+        "contrast": 15.08097292617627,
+        "ink": "rgb(239, 236, 227)",
+        "bg": "rgb(22, 24, 25)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      }
+    ],
+    "calls": {},
+    "errors": []
+  },
+  {
+    "key": "pulse",
+    "hash": "a18e4c7b48deda3155827a6e7dade53688f1182fb074f3e0d75bd894be78b7fc",
+    "engine": "webkit",
+    "version": "27.2",
+    "checks": [
+      {
+        "label": "1440 containment",
+        "pass": true
+      },
+      {
+        "label": "1440 tap targets",
+        "pass": true
+      },
+      {
+        "label": "1440 feature contrast",
+        "pass": true
+      },
+      {
+        "label": "1440 content",
+        "pass": true
+      },
+      {
+        "label": "390 containment",
+        "pass": true
+      },
+      {
+        "label": "390 tap targets",
+        "pass": true
+      },
+      {
+        "label": "390 feature contrast",
+        "pass": true
+      },
+      {
+        "label": "390 content",
+        "pass": true
+      },
+      {
+        "label": "320 containment",
+        "pass": true
+      },
+      {
+        "label": "320 tap targets",
+        "pass": true
+      },
+      {
+        "label": "320 feature contrast",
+        "pass": true
+      },
+      {
+        "label": "320 content",
+        "pass": true
+      },
+      {
+        "label": "768 containment",
+        "pass": true
+      },
+      {
+        "label": "768 tap targets",
+        "pass": true
+      },
+      {
+        "label": "768 feature contrast",
+        "pass": true
+      },
+      {
+        "label": "768 content",
+        "pass": true
+      },
+      {
+        "label": "2060 containment",
+        "pass": true
+      },
+      {
+        "label": "2060 tap targets",
+        "pass": true
+      },
+      {
+        "label": "2060 feature contrast",
+        "pass": true
+      },
+      {
+        "label": "2060 content",
+        "pass": true
+      },
+      {
+        "label": "keyboard focus",
+        "pass": true
+      },
+      {
+        "label": "feature selection",
+        "pass": true
+      },
+      {
+        "label": "stationary search on selection",
+        "pass": true
+      },
+      {
+        "label": "save",
+        "pass": true
+      },
+      {
+        "label": "saved filter",
+        "pass": true
+      },
+      {
+        "label": "intersection",
+        "pass": true
+      },
+      {
+        "label": "search",
+        "pass": true
+      },
+      {
+        "label": "independent feature",
+        "pass": true
+      },
+      {
+        "label": "clear",
+        "pass": true
+      },
+      {
+        "label": "persistence",
+        "pass": true
+      },
+      {
+        "label": "remove",
+        "pass": true
+      },
+      {
+        "label": "changed containment",
+        "pass": true
+      },
+      {
+        "label": "changed tap targets",
+        "pass": true
+      },
+      {
+        "label": "changed feature contrast",
+        "pass": true
+      },
+      {
+        "label": "changed content",
+        "pass": true
+      },
+      {
+        "label": "long title",
+        "pass": true
+      },
+      {
+        "label": "reduced motion at rest",
+        "pass": true
+      },
+      {
+        "label": "disposal",
+        "pass": true
+      }
+    ],
+    "geometry": [
+      {
+        "name": "1440",
+        "width": 1440,
+        "height": 980,
+        "firstRowTop": 329,
+        "firstRowBottom": 393,
+        "visibleRows": 8,
+        "featureSize": "73.440002px",
+        "overflow": 0,
+        "feature": "Kestrel",
+        "clip": false,
+        "small": [],
+        "contrast": 12.989511805489393,
+        "ink": "rgb(221, 251, 85)",
+        "bg": "rgb(36, 39, 32)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      },
+      {
+        "name": "390",
+        "width": 390,
+        "height": 880,
+        "firstRowTop": 755,
+        "firstRowBottom": 819,
+        "visibleRows": 1,
+        "featureSize": "42.900002px",
+        "overflow": 0,
+        "feature": "Kestrel",
+        "clip": false,
+        "small": [],
+        "contrast": 12.989511805489393,
+        "ink": "rgb(221, 251, 85)",
+        "bg": "rgb(36, 39, 32)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      },
+      {
+        "name": "320",
+        "width": 320,
+        "height": 880,
+        "firstRowTop": 732,
+        "firstRowBottom": 846,
+        "visibleRows": 1,
+        "featureSize": "40px",
+        "overflow": 0,
+        "feature": "Kestrel",
+        "clip": false,
+        "small": [],
+        "contrast": 12.989511805489393,
+        "ink": "rgb(221, 251, 85)",
+        "bg": "rgb(36, 39, 32)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      },
+      {
+        "name": "768",
+        "width": 768,
+        "height": 980,
+        "firstRowTop": 706,
+        "firstRowBottom": 770,
+        "visibleRows": 4,
+        "featureSize": "53.759998px",
+        "overflow": 0,
+        "feature": "Kestrel",
+        "clip": false,
+        "small": [],
+        "contrast": 12.989511805489393,
+        "ink": "rgb(221, 251, 85)",
+        "bg": "rgb(36, 39, 32)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      },
+      {
+        "name": "2060",
+        "width": 2060,
+        "height": 980,
+        "firstRowTop": 330,
+        "firstRowBottom": 400,
+        "visibleRows": 8,
+        "featureSize": "81px",
+        "overflow": 0,
+        "feature": "Kestrel",
+        "clip": false,
+        "small": [],
+        "contrast": 12.989511805489393,
+        "ink": "rgb(221, 251, 85)",
+        "bg": "rgb(36, 39, 32)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      },
+      {
+        "name": "selection",
+        "width": 390,
+        "deltaY": 0
+      },
+      {
+        "name": "changed",
+        "width": 320,
+        "height": 880,
+        "firstRowTop": 846,
+        "firstRowBottom": 960,
+        "visibleRows": 0,
+        "featureSize": "40px",
+        "overflow": 0,
+        "feature": "The Northern Hemisphere Transmission Orchestra",
+        "clip": false,
+        "small": [],
+        "contrast": 7.535812874318514,
+        "ink": "rgb(255, 159, 112)",
+        "bg": "rgb(36, 39, 32)",
+        "rows": 8,
+        "date": true,
+        "animations": 0
+      }
+    ],
+    "calls": {},
+    "errors": []
+  }
+]

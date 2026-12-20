@@ -2082,3 +2082,45 @@ th:first-child {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
+.signal-study {
+  padding-top: 56px;
+  border-top: 1px solid #cccec0;
+}
+.signal-study > h2 {
+  margin: 24px 0;
+}
+.signal-study > p {
+  max-width: 46em;
+  line-height: 1.55;
+}
+.lineup {
+  display: flex;
+  gap: clamp(12px, 3vw, 48px);
+  margin: 44px 0 24px;
+}
+.lineup article { min-width: 0; flex: 1; }
+.lineup img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 18px;
+}
+.lineup a {
+  display: block;
+  color: var(--green);
+  font: 500 clamp(19px, 2vw, 30px)/1.15 News;
+  letter-spacing: -.035em;
+}
+.lineup a:focus-visible {outline: 3px solid var(--green);outline-offset: 5px}
+.lineup dl {font: clamp(12px, 1.1vw, 15px)/1.6 Mono}
+.lineup dl > div {
+  display:flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #cccec0;
+}
+.lineup dd {margin: 0}
+@media(max-width: 740px) {
+ .lineup {flex-direction: column; gap: 36px;}
+ .lineup article {width: 100%; max-width: 390px; margin: auto;}
+}

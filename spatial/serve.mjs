@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
 const types = {
+  '.png': 'image/png',
   '.js': 'text/javascript',
   '.css': 'text/css',
   '.woff2': 'font/woff2',
