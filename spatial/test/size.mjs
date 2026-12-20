@@ -28,10 +28,12 @@ for (const [entry, name] of [
   const content = b.outputFiles[0].contents;
   sizes.push({ name, bytes: content.length, gzip: gzipSync(content).length });
 }
-const app = readFileSync('dist/app.js');
+const app = JSON.parse(readFileSync('.local/initial.json')).map((file) =>
+  readFileSync(file),
+);
 sizes.push({
-  name: 'entire demo',
-  bytes: app.length,
-  gzip: gzipSync(app).length,
+  name: 'home initial scripts',
+  bytes: app.reduce((sum, b) => sum + b.length, 0),
+  gzip: app.reduce((sum, b) => sum + gzipSync(b).length, 0),
 });
 console.log(JSON.stringify(sizes, null, 2));

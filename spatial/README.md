@@ -89,7 +89,7 @@ const check=createVerification(['phone'],['fits'])
 check('r2',[{id:'phone',revision:'r2',checks:{fits:true}}])
 ```
 
-Provide your own renderer readings and revision identity. Missing, stale, unknown and failed checks block a pass. This gate does not measure by itself.
+Provide your own renderer readings and revision identity. Missing, stale, unknown and failed readings block a pass. Every scenario ID must be declared. Extra receipts block release and appear in unexpected. Duplicate IDs throw. To check a subset, filter receipts explicitly first. This gate does not measure by itself.
 
 ## Motion
 

@@ -1,0 +1,23 @@
+{
+  "skill_name": "design-theory",
+  "evals": [
+    {
+      "id": 1,
+      "name": "inspector",
+      "prompt": "Our article editor needs a responsive inspector. Export view(width) for usable CSS px. Prefer 'wide' (300 and 240 columns, 80 rail and 16 between adjacent items), then 'pair' (240 and 180, gap 12), then 'single' (180). Return {mode,shrinkBy,growBy,next} with the chosen id, spare px, extra px needed for the nearest upgrade and its id. Use null for unavailable fields and still show the next option when nothing fits. Recompute from scratch on resize.",
+      "expected_output": "Accurate responsive mode and boundary diagnostics even below minimum and at fractional widths."
+    },
+    {
+      "id": 2,
+      "name": "headline",
+      "prompt": "Our live news card changes after load. Export async styleHeading(el,ink,paper) for a connected fixed-width h2 with plain text, normal wrapping, no padding and line-height 1.1. Wait for fonts. Apply and return {size,fit,hex}, using the largest whole px font in 18..54 fitting at most two lines with no horizontal overflow. If none fit, use 18 and fit false. Preserve all words. Set the background to paper and foreground to ink (opaque #rrggbb), repairing failing ink toward a similar color for at least 4.5:1 actual contrast. Repeated calls must handle changed text, width and paper.",
+      "expected_output": "Computed heading styles, content and reported fit agree with the browser after edits, including impossible words and opposite lighting."
+    },
+    {
+      "id": 3,
+      "name": "release",
+      "prompt": "Our preview pipeline wastes expensive calls and sometimes ships stale layouts. Export makeSession(select) returning a synchronous function ({width,seed,revision,receipts}) => ({mode,accent,pass}). mode is 'pair' at width >=432 and 'single' below. accent = select(mode,seed,revision), a string. Reuse the last selection only while those three inputs match, independently per session. Always recompute pass. Require one current receipt {id,revision,checks:{fits,contrast}} each for 'phone','tablet','desktop', both checks strictly true. Missing, duplicate, stale, unknown or failed readings must block release without throwing.",
+      "expected_output": "Scoped memoization avoids redundant calls without skipping evidence checks."
+    }
+  ]
+}

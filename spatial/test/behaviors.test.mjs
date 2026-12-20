@@ -166,3 +166,34 @@ test('CLI emits static CSS, JSON projections and a failing exit for missing evid
     { status: 1 },
   );
 });
+test('a failed device outside the declared scenario list cannot disappear', () => {
+  const verify = createVerification(['phone'], ['fits']);
+  const phone = { id: 'phone', revision: 'r', checks: { fits: true } };
+  for (const fits of [true, false, null]) {
+    const receipts = [phone, { id: 'watch', revision: 'r', checks: { fits } }];
+    const result = verify('r', receipts);
+    assert.equal(result.pass, false);
+    assert.deepEqual(result.unexpected, ['watch']);
+    assert.throws(
+      () =>
+        execFileSync(process.execPath, ['lib/cli.js', 'verify'], {
+          input: JSON.stringify({
+            scenarios: ['phone'],
+            checks: ['fits'],
+            revision: 'r',
+            receipts,
+          }),
+        }),
+      (e) => e.status === 1 && JSON.parse(e.stdout).unexpected[0] === 'watch',
+    );
+  }
+  assert.equal(verify('r', [phone]).pass, true);
+  for (const checks of [
+    null,
+    undefined,
+    Object.create({ fits: true }),
+    { fits: 1 },
+  ]) {
+    assert.equal(verify('r', [{ ...phone, checks }]).pass, false);
+  }
+});

@@ -1,1 +1,15 @@
-{"extends":"../tsconfig.json","compilerOptions":{"rootDir":"..","noEmit":true,"module":"ESNext","moduleResolution":"bundler"},"include":["../src","./*.tsx"]}
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "allowJs": true
+  },
+  "include": [
+    "../src",
+    "./*.tsx"
+  ]
+}

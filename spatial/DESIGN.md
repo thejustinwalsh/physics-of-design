@@ -13,3 +13,22 @@ One continuous build. No treatment toggle. A spare, rectilinear UI SDK sheet giv
 
 ## Live theme brief
 Use Design Theory as the umbrella. Keep the Spatial package identity stable. Lead with typed seed to editable, exportable light and dark theme. Inspect before and after role constraints and show the gap between CSS primitives, heuristic art direction and renderer measurements. Keep the first bloom on a spare sheet and grow the live example in place. Prioritize evidence that a static mock cannot provide.
+
+## Code samples
+Use Pierre Highlights offline for fixed examples and load the same tokenizer on demand for live theme CSS. Use Geist Mono, ink on warm paper, leaf greens, poppy, berry and violet tones, with an inverse palette on dark surfaces. Preserve exact copy text, readable wrapping, keyboard operation and legibility at small widths.
+
+## First visit and evidence
+Introduce the independent UI SDK companion for agents and React developers before the first example. Show an interactive botanical evaluation graphic derived from paired receipts, clearly separating the first run from a later tuning replay. Preserve misses, input token cost and limitations. Provide a nonvisual summary and reduced motion.
+
+## Navigation clarification
+Retain the existing hero and its invitation to explore. Put theory, evidence, agent comparisons, reproducible proof and implementation guidance on linked pages with shared navigation.
+
+## Theory typography
+The second page is an illustrated mathematical monograph. Set numbered equations in LaTeX and pair them with manipulated geometric figures. Separate biological analogies and preference hypotheses from implemented constraints.
+
+## Open research
+Invite independent replications of unresolved questions and failures, distinguish empirical outcomes from conjectures, and identify the material needed to challenge a claim.
+
+## Matched skill trial
+
+Test whether the packaged workflow improves first submissions for a responsive inspector, an editable headline and a cached preview release. Keep SDK and README access identical. Vary only the skill within each pair. Retain activation, latency, token usage, SDK calls and executable acceptance results separately. Do not infer visual preference or general intelligence.

@@ -1,11 +1,18 @@
+import { staticExamples } from './site/static.mjs';
 import { build } from 'esbuild';
 import { transformAsync } from '@babel/core';
 import stylex from '@stylexjs/babel-plugin';
 import { execFileSync } from 'node:child_process';
-import { copyFile, readFile, mkdir } from 'node:fs/promises';
+import { copyFile, readFile, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 await mkdir('dist', { recursive: true });
 for (const [file, as] of [
+  ['node_modules/@pierre/highlights/LICENSE.md', 'LICENSE-highlights.txt'],
+  ['node_modules/@pierre/highlights/NOTICE.md', 'NOTICE-highlights.txt'],
+  ['site/copy.js', 'copy.js'],
+  ['eval/prompt.txt', 'brief.txt'],
+  ['eval/first.json', 'first.txt'],
+  ['eval/results.json', 'results.txt'],
   ['site/index.html', 'index.html'],
   ['site/site.css', 'site.css'],
   ['site/LICENSE-ui-sdk', 'LICENSE-ui-sdk.txt'],
@@ -34,13 +41,34 @@ const archive = execFileSync('npm', ['pack', '--silent'], {
   encoding: 'utf8',
 }).trim();
 await copyFile(archive, 'dist/' + archive);
+const samples = await staticExamples();
 await build({
-  entryPoints: ['site/App.tsx'],
+  entryPoints: ['site/theory.js'],
   bundle: true,
-  outfile: 'dist/app.js',
+  minify: true,
+  format: 'esm',
+  outfile: 'dist/theory.js',
+});
+const bundle = await build({
+  entryPoints: {
+    app: 'site/App.tsx',
+    evidence: 'site/evidence.js',
+    proof: 'site/proof.js',
+    panel: 'site/panel.jsx',
+  },
+  bundle: true,
+  outdir: 'dist',
+  format: 'esm',
+  splitting: true,
+  chunkNames: '[name]-[hash]',
+  metafile: true,
+  entryNames: '[name]',
   minify: true,
   jsx: 'automatic',
-  define: { 'process.env.NODE_ENV': '"production"' },
+  define: {
+    __SAMPLES__: JSON.stringify(samples),
+    'process.env.NODE_ENV': '"production"',
+  },
   plugins: [
     {
       name: 'stylex',
@@ -62,3 +90,29 @@ await build({
     },
   ],
 });
+// Follow all static imports. Restrict the live lexer to the on-demand chunk.
+const initial = new Set();
+function visit(file) {
+  if (initial.has(file)) return;
+  initial.add(file);
+  const output = bundle.metafile.outputs[file];
+  if (
+    Object.keys(output.inputs).some((name) =>
+      name.includes('@pierre/highlights'),
+    )
+  )
+    throw Error('Pierre must stay out of the initial graph');
+  for (const edge of output.imports)
+    if (edge.kind !== 'dynamic-import' && !edge.external) visit(edge.path);
+}
+visit('dist/app.js');
+await mkdir('.local', { recursive: true });
+await writeFile('.local/initial.json', JSON.stringify([...initial]));
+for (const key of ['evidence', 'proof', 'panel']) visit('dist/' + key + '.js');
+for (const arm of ['base', 'plus'])
+  await writeFile(
+    'dist/' + arm + '.html',
+    '<!doctype html><html lang="en"><meta charset="utf-8"><title>Specimen · ' +
+      arm +
+      '</title><style>body{margin:0}</style><div id="root"></div><script type="module" src="./panel.js"></script></html>',
+  );

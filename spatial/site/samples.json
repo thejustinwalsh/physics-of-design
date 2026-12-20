@@ -1,0 +1,38 @@
+{
+  "layout": {
+    "lang": "ts",
+    "source": "import { createLayout } from '@design-theory/spatial/layout'\n\nconst plan = createLayout([\n  { id: 'Row', columns: [126,126,126], gap: 12 },\n  { id: 'Pair', columns: [126,126], gap: 12 },\n  { id: 'Stack', columns: [0] }\n])\nconst { choice } = plan(456)\nconst columns = choice?.count ?? 1"
+  },
+  "type": {
+    "lang": "tsx",
+    "source": "import { useType } from '@design-theory/spatial/react'\nimport { useRef } from 'react'\n\nfunction Title({ text }: { text: string }) {\n  const ref = useRef<HTMLHeadingElement>(null)\n  const fit = useType(ref, text, { min: 18, max: 152, step: 2 })\n  return <h2 ref={ref} style={{ fontSize: fit?.size }}>\n    {text}\n  </h2>\n}"
+  },
+  "inspect": {
+    "lang": "ts",
+    "source": "import { inspectLayout, inspectBounds } from '@design-theory/spatial/debug'\nimport { createLayout } from '@design-theory/spatial/layout'\n\nconst plan = createLayout([\n  { id: 'Pair', columns: [126,126], gap: 12 },\n  { id: 'Stack', columns: [0] }\n])\nfunction inspect(frame: Element, region: Element) {\n  const box = inspectBounds(frame, region)\n  return box && inspectLayout(plan, box.width)\n}"
+  },
+  "palette": {
+    "lang": "ts",
+    "source": "import { swatch, solveRole } from '@design-theory/spatial/palette'\n\nconst petal = swatch(0.69, 0.24, 338).hex\nconst ink = solveRole(petal, '#fff6dc', 4.5)\nif (ink.pass) console.log(ink.hex, ink.ratio)"
+  },
+  "replay": {
+    "lang": "ts",
+    "source": "import { createDecisions } from '@design-theory/spatial/decisions'\n\nconst graph = createDecisions({\n  hue: { depends: ['seed'], choose: ({ seed }) => Number(seed) % 360 }\n})\ngraph.run({ seed: 38 })\ngraph.run({ seed: 38 }) // reused → ['hue']"
+  },
+  "verify": {
+    "lang": "ts",
+    "source": "import { createVerification } from '@design-theory/spatial/verify'\n\nconst verify = createVerification(['320'], ['fits'])\nfunction check(label: HTMLElement, revision: string) {\n  return verify(revision, [{\n    id: '320', revision,\n    checks: { fits: label.scrollHeight <= label.clientHeight }\n  }])\n}"
+  },
+  "generate": {
+    "lang": "sh",
+    "source": "design-theory theme \"Poppy meadow\" --css > theme.css"
+  },
+  "fit": {
+    "lang": "ts",
+    "source": "const fit = useType(ref, title, { min: 24, max: 86, lines: 2 })"
+  },
+  "install": {
+    "lang": "sh",
+    "source": "npm install ./design-theory-spatial-0.1.0.tgz @ui-sdk/core@0.1.0-beta.26 @ui-sdk/react@0.1.0-beta.26"
+  }
+}

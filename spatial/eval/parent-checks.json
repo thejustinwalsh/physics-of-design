@@ -1,0 +1,150 @@
+{
+  "scope": "headless",
+  "completedAt": "2026-12-20T19:28:59.580Z",
+  "complete": true,
+  "expectedStages": 28,
+  "sourceStable": true,
+  "passed": false,
+  "results": [
+    {
+      "name": "build",
+      "code": 0,
+      "latencyMs": 3884
+    },
+    {
+      "name": "types",
+      "code": 0,
+      "latencyMs": 3121
+    },
+    {
+      "name": "native-types",
+      "code": 0,
+      "latencyMs": 1697
+    },
+    {
+      "name": "unit",
+      "code": 0,
+      "latencyMs": 117903
+    },
+    {
+      "name": "browser",
+      "code": 1,
+      "latencyMs": 191794
+    },
+    {
+      "name": "commands-and-app",
+      "code": 1,
+      "latencyMs": 276594
+    },
+    {
+      "name": "consumer",
+      "code": 0,
+      "latencyMs": 1116
+    },
+    {
+      "name": "fieldwork-build",
+      "code": 0,
+      "latencyMs": 295
+    },
+    {
+      "name": "fieldwork-web",
+      "code": 0,
+      "latencyMs": 8915
+    },
+    {
+      "name": "vela-policy",
+      "code": 0,
+      "latencyMs": 2777
+    },
+    {
+      "name": "vela-build",
+      "code": 0,
+      "latencyMs": 605
+    },
+    {
+      "name": "vela-web",
+      "code": null,
+      "latencyMs": 400711
+    },
+    {
+      "name": "workflow-mathematical",
+      "code": 0,
+      "latencyMs": 559
+    },
+    {
+      "name": "vela-motion",
+      "code": 0,
+      "latencyMs": 29295
+    },
+    {
+      "name": "gallery-build",
+      "code": 0,
+      "latencyMs": 1457
+    },
+    {
+      "name": "gallery-web",
+      "code": 0,
+      "latencyMs": 34402
+    },
+    {
+      "name": "dom-surfaces",
+      "code": 0,
+      "latencyMs": 10393
+    },
+    {
+      "name": "dom-surface-gpu",
+      "code": 0,
+      "latencyMs": 51189
+    },
+    {
+      "name": "design-field",
+      "code": 0,
+      "latencyMs": 10163
+    },
+    {
+      "name": "choice-effectiveness",
+      "code": 0,
+      "latencyMs": 18596
+    },
+    {
+      "name": "relational-kernels",
+      "code": 0,
+      "latencyMs": 7840
+    },
+    {
+      "name": "expo-web",
+      "code": 1,
+      "latencyMs": 402645
+    },
+    {
+      "name": "gallery-materials",
+      "code": null,
+      "latencyMs": 243837
+    },
+    {
+      "name": "gallery-interactions",
+      "code": 0,
+      "latencyMs": 80817
+    },
+    {
+      "name": "gallery-interactions-webkit",
+      "code": null,
+      "latencyMs": 249435
+    },
+    {
+      "name": "validation-phases",
+      "code": 0,
+      "latencyMs": 3663
+    },
+    {
+      "name": "typography",
+      "code": 13,
+      "latencyMs": 179509
+    },
+    {
+      "name": "migrations",
+      "code": 0,
+      "latencyMs": 1134
+    }
+  ]
+}

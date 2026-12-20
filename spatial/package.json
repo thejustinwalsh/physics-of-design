@@ -9,7 +9,7 @@
     "lib",
     "README.md",
     "LICENSE",
-    "skills"
+    "skills/design-theory/SKILL.md"
   ],
   "exports": {
     ".": {
@@ -60,7 +60,8 @@
     "eval": "tsc && node eval/run.mjs",
     "preview": "node serve.mjs",
     "test:site": "node test/site.mjs",
-    "prepack": "tsc"
+    "prepack": "tsc",
+    "test:pages": "node test/pages.mjs"
   },
   "peerDependencies": {
     "@ui-sdk/core": "0.1.0-beta.26",
@@ -77,6 +78,7 @@
     "@babel/plugin-syntax-jsx": "^7.29.17",
     "@babel/plugin-syntax-typescript": "^7.29.17",
     "@fontsource-variable/newsreader": "^5.3.1",
+    "@pierre/highlights": "0.7.0",
     "@stylexjs/babel-plugin": "0.19.1",
     "@stylexjs/stylex": "0.19.1",
     "@types/node": "^26.6.12",
@@ -86,6 +88,8 @@
     "@ui-sdk/react": "0.1.0-beta.26",
     "esbuild": "0.25.12",
     "geist": "^1.4.2",
+    "katex": "0.19.1",
+    "marked": "18.4.2",
     "playwright": "^1.64.1",
     "react": "19.2.0",
     "react-dom": "19.2.0",

@@ -57,3 +57,33 @@ TypeScript checks and nine package tests passed. Browser evidence in eval/site.j
 The parent toolkit verification completed all 28 headless stages with stable sources. 27 stages passed. The default Mac Chromium headless shell stalled on an isolated animation frame. The installed Chrome launcher selection used a Node preload. That preload caused one native-source identity unit fixture with a deliberately invalid synthetic package.json to fail before its assertion. Without the preload, the fixture alone and all 550 unit tests passed. The combined run remains failed. No new native-device evidence.
 
 Run node test/size.mjs after building to reproduce eval/size.json. Imports were individually bundled and minified with esbuild, with React external for hooks. Gzip sizes include 394 bytes for contrastRatio, 1327 for useType and 37291 for createTheme. The full page script including React, UI SDK and demos is 170830 bytes gzipped. Network payloads also include CSS, HTML and local fonts.
+
+## Documentation and reproduction update
+
+The landing page now leads to Theory, Evidence, Proof, Guide and API. The original panel trial remains unchanged. Theory typesets the actual log interval, spacing, type and color relationships alongside a botanical illustration. The interval download records real computed heading and body values, the viewport and ratio. It records no preference. The page invites a held-out comparison against smooth priors.
+
+Pierre Highlights generates static examples during the build. The editable CSS example loads its lexer on demand. The build rejects eager highlighter imports. The updated initial bundle measurement is in eval/current-size.json. The KaTeX fonts, math layout and theme are served locally. No hosted syntax or math service is required.
+
+The standalone package passed its type checks and nine unit tests. The six-route suite checks 320, 768 and 1280 px in installed Chrome and WebKit. The separate homepage suite also covers 390, 1024, 1440 and 2000 px, keyboard and pointer input, multiple color roles, stale evidence, motion preferences and teardown. See eval/pages.json and eval/current-site.json. Run npm run build, npm run preview and then CHROME=1 npm run test:pages and CHROME=1 npm run test:site.
+
+## A–F evidence boundary
+
+| Pair | Executable task | Still open |
+| --- | --- | --- |
+| A and C | Ordered rail and column layouts with next-upgrade and spare-width diagnostics | Does inspection change a final composition, and is it worth more than CSS for known boundaries? |
+| B and D | Real reflow across edits, two-line type fit and measured opaque color contrast | Native parity, complex scripts, gradients, theme preference and designer rankings |
+| E and F | Counted selection across changing dependencies with fresh and broken release receipts | Remote selector savings and end-to-end reliability with production renderer data |
+
+The matched study tests whether explicit instructions add value to package access. It cannot isolate the marginal contribution of each module. A separate ablation would need to remove each capability in turn. Neither study establishes a universal aesthetic optimum.
+
+### Current parent toolkit run
+
+The ordered headless lane finished with stable inputs and **21 of 28** stages passing. See eval/parent-checks.json. The unit suite passed all 550 tests. WebKit live inspection and the Arabic typography editor each timed out in the ordered run. Both tests passed in both engines separately. Expo Web passed 60 checks before the Relay WebKit interaction timed out. Vela, materials, gallery interactions and a typography probe stalled in WebKit. Stalled test processes were stopped to let later stages run. The Vela rerun also stalled. The screen was locked during part of this work. Its effect on browser scheduling was not isolated. This is a failed parent verification run. Native parity and production release readiness remain unverified.
+
+### Matched instruction trial
+
+Six of nine pairs completed across three cohorts. Both conditions passed all 138 scored checks and executed the relevant package functions. Guided runs processed 1,318,722 reported tokens in 627.61 seconds against 855,108 in 493.05 seconds with the README alone. Two pairs saved tokens. The complete pairs have unequal coverage across tasks. Cache reads account for most tokens. Two excluded attempts to produce a baseline recorded another 745,739 tokens across seven launches. See eval/skill for the paired measurements, execution counts, missing runs and instructions.
+
+A post-hoc extra-device probe exposed a gate that ignored undeclared devices. The SDK and CLI now report unexpected scenario IDs and block approval. Ten unit tests pass after the fix. The new skill draft remains unevaluated and is excluded from the packaged skill.
+
+The final extra-device replay in Node matched both original submission hashes and both blocked the failed receipt. The separate final evidence page check verified counts and horizontal fit in both browsers at 320, 768 and 1280 px. Earlier full browser receipts remain historical. Additional reruns of the offline replay and homepage stalled in WebKit after the verification change. No stalled check was counted as a pass.

@@ -13,6 +13,7 @@ import { createAgent } from '@ui-sdk/react/agent';
 import { grid, hatch } from './home-patterns';
 import { Range, Toggle, Segments } from './Controls';
 import { Input } from '@ui-sdk/react/input';
+import { Sample, type SampleName } from './Code';
 import { Studio } from './Studio';
 import { createTheme } from '../src/theme';
 import { describeColor } from '../src/palette';
@@ -34,13 +35,6 @@ const styles = stylex.create({
     marginInline: 'auto',
     paddingInline: 'clamp(16px, 5vw, 86px)',
   },
-  nav: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    flexWrap: 'wrap',
-    gap: 12,
-  },
   row: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 },
 });
 const names = [
@@ -61,13 +55,13 @@ function Mark() {
 }
 function Header() {
   return (
-    <header {...stylex.props(styles.nav)}>
+    <header className="library-head">
       <Mark />
       <nav>
-        <a href="#studio">Themes</a>
-        <a href="#layout">Behaviors</a>
-        <a href="./README.txt">Docs</a>
-        <a href="https://ui-sdk.dev">UI SDK ↗</a>
+        <a href="./theory.html">Theory</a>
+        <a href="./evidence.html">Evidence</a>
+        <a href="./guide.html">Guide</a>
+        <a href="./docs.html">API</a>
       </nav>
     </header>
   );
@@ -154,33 +148,6 @@ function Hero({ hue }: { hue: number }) {
     </section>
   );
 }
-function Source({ code }: { code: string }) {
-  const [copied, set] = useState(false);
-  return (
-    <details onToggle={() => set(false)}>
-      <summary>View code</summary>
-      <pre>
-        <code>{code}</code>
-      </pre>
-      <button
-        onClick={async (e) => {
-          const block = e.currentTarget.parentElement!.querySelector('code')!;
-          try {
-            await navigator.clipboard.writeText(code);
-            set(true);
-          } catch {
-            const r = document.createRange();
-            r.selectNodeContents(block);
-            getSelection()?.removeAllRanges();
-            getSelection()?.addRange(r);
-          }
-        }}
-      >
-        {copied ? 'Copied ✓' : 'Copy code'}
-      </button>
-    </details>
-  );
-}
 function Poster({
   i,
   title,
@@ -191,7 +158,7 @@ function Poster({
   i: number;
   title: string;
   body: string;
-  code: string;
+  code: SampleName;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -205,7 +172,10 @@ function Poster({
         </div>
         <h2>{title}</h2>
         <p>{body}</p>
-        <Source code={code} />
+        <details>
+          <summary>View code</summary>
+          <Sample name={code} />
+        </details>
       </div>
       <div className="stage">
         <div className="patch" style={hatch} />
@@ -230,15 +200,7 @@ function Layout() {
       i={0}
       title="Let content set the breakpoint."
       body="Drag the frame narrower. Each print needs 126 pixels. When three no longer fit, the remaining prints move to a new line."
-      code={`import { createLayout } from '@design-theory/spatial/layout'
-
-const plan = createLayout([
-  { id: 'Row', columns: [126,126,126], gap: 12 },
-  { id: 'Pair', columns: [126,126], gap: 12 },
-  { id: 'Stack', columns: [0] }
-])
-const { choice } = plan(456)
-const columns = choice?.count ?? 1`}
+      code="layout"
     >
       <div className="plates" ref={plate}>
         <div
@@ -291,16 +253,7 @@ function Typography() {
       i={1}
       title="Fit the words you have."
       body="Edit the title or change the typeface. The browser measures each candidate size and keeps the largest one that fits."
-      code={`import { useType } from '@design-theory/spatial/react'
-import { useRef } from 'react'
-
-function Title({ text }: { text: string }) {
-  const ref = useRef<HTMLHeadingElement>(null)
-  const fit = useType(ref, text, { min: 18, max: 152, step: 2 })
-  return <h2 ref={ref} style={{ fontSize: fit?.size }}>
-    {text}
-  </h2>
-}`}
+      code="type"
     >
       <div className="typeproof">
         <div
@@ -346,17 +299,7 @@ function Inspection() {
       i={2}
       title="See the next break."
       body="Resize the measured region. The guides read its live border box and show how far it can grow or shrink before the layout changes."
-      code={`import { inspectLayout, inspectBounds } from '@design-theory/spatial/debug'
-import { createLayout } from '@design-theory/spatial/layout'
-
-const plan = createLayout([
-  { id: 'Pair', columns: [126,126], gap: 12 },
-  { id: 'Stack', columns: [0] }
-])
-function inspect(frame: Element, region: Element) {
-  const box = inspectBounds(frame, region)
-  return box && inspectLayout(plan, box.width)
-}`}
+      code="inspect"
     >
       <div className="diagram" ref={ref} style={grid}>
         <div className="region" ref={child} style={{ width: size + '%' }}>
@@ -389,11 +332,7 @@ function Color() {
       i={3}
       title="Keep the hue. Recover contrast."
       body="Move through the color wheel. The petal keeps your original color. The label adjusts in OKLCH until the rendered hex pair reaches 4.5 to 1."
-      code={`import { swatch, solveRole } from '@design-theory/spatial/palette'
-
-const petal = swatch(0.69, 0.24, 338).hex
-const ink = solveRole(petal, '#fff6dc', 4.5)
-if (ink.pass) console.log(ink.hex, ink.ratio)`}
+      code="palette"
     >
       <div className="palette" style={{ background: bg, color: ink.hex }}>
         <Bloom hue={hue} />
@@ -450,13 +389,7 @@ function Decisions() {
       i={4}
       title="Reuse a decision."
       body="Replay the same inputs. Then change one. A choice runs again only when one of its own inputs changes."
-      code={`import { createDecisions } from '@design-theory/spatial/decisions'
-
-const graph = createDecisions({
-  hue: { depends: ['seed'], choose: ({ seed }) => Number(seed) % 360 }
-})
-graph.run({ seed: 38 })
-graph.run({ seed: 38 }) // reused → ['hue']`}
+      code="replay"
     >
       <div className="nodes">
         {['Layout', 'Hue', 'Ink'].map((k, i) => (
@@ -523,15 +456,7 @@ function Verification() {
       i={5}
       title="Prove it still fits."
       body="Run three browser checks against a two-line label. Change the text to invalidate the evidence, then measure again."
-      code={`import { createVerification } from '@design-theory/spatial/verify'
-
-const verify = createVerification(['320'], ['fits'])
-function check(label: HTMLElement, revision: string) {
-  return verify(revision, [{
-    id: '320', revision,
-    checks: { fits: label.scrollHeight <= label.clientHeight }
-  }])
-}`}
+      code="verify"
     >
       <div className="checks">
         {result.results.map((r) => (
@@ -578,6 +503,31 @@ function App() {
       <Header />
       <Hero hue={hue} />
       <Studio themeName={seed} apply={apply} />
+      <section className="trail">
+        <small>Beyond the specimens</small>
+        <h2>
+          A field guide to <em>Design Theory.</em>
+        </h2>
+        <p>
+          A toolkit for coding agents and React developers who use UI SDK.
+          Generate CSS during a build or let the browser measure changing text
+          and layouts.
+        </p>
+        <nav>
+          <a href="./theory.html">
+            <small>I / Theory</small>Explore the equations ↗
+          </a>
+          <a href="./evidence.html">
+            <small>II / Evidence</small>Compare the agents ↗
+          </a>
+          <a href="./proof.html">
+            <small>II.1 / Proof</small>Run both panels ↗
+          </a>
+          <a href="./guide.html">
+            <small>III / Guide</small>Build with the SDK ↗
+          </a>
+        </nav>
+      </section>
       <section className="paths">
         <h2>Where does it run?</h2>
         <div>
@@ -588,7 +538,7 @@ function App() {
               measurements. Ship the CSS. Your visitors load no library for
               these decisions.
             </p>
-            <pre>design-theory theme "Poppy meadow" --css &gt; theme.css</pre>
+            <Sample name="generate" />
           </article>
           <article>
             <h3>In the browser</h3>
@@ -597,10 +547,7 @@ function App() {
               container changes at runtime. For a known breakpoint, a CSS
               container query is enough.
             </p>
-            <pre>
-              const fit = useType(ref, title, &#123; min: 24, max: 86, lines: 2
-              &#125;)
-            </pre>
+            <Sample name="fit" />
           </article>
         </div>
       </section>
@@ -624,13 +571,10 @@ function App() {
         <a className="primary" download href={archive}>
           Download SDK ↓
         </a>
-        <a className="plain" href="./README.txt">
+        <a className="plain" href="./docs.html">
           Read the docs ↗
         </a>
-        <pre>
-          npm install ./design-theory-spatial-0.1.0.tgz
-          @ui-sdk/core@0.1.0-beta.26 @ui-sdk/react@0.1.0-beta.26
-        </pre>
+        <Sample name="install" />
       </section>
       <footer>
         <Mark />

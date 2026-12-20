@@ -1,3 +1,4 @@
+import { LiveCSS } from './Code';
 import { useRef, useState, useMemo, type CSSProperties } from 'react';
 import { createTheme, themeCSS, type ThemeOptions } from '../src/theme';
 import { describeColor } from '../src/palette';
@@ -244,11 +245,12 @@ export function Studio({
           </tbody>
         </table>
       </details>
+      <LiveCSS css={css} dark={t.mode === 'dark'} />
       <div className="exports">
         <div>
           <strong>Use the result without JavaScript</strong>
           <p>
-            Download both modes. Set <code>data-theme="dark"</code> on the page
+            Download both modes. Set the page’s data-theme attribute to “dark”
             for dark mode.
           </p>
         </div>

@@ -5,11 +5,11 @@ const base = process.env.SITE || 'http://127.0.0.1:4177/';
 const evidence = [];
 await mkdir('.local', { recursive: true });
 for (const engine of [chromium, webkit]) {
-  const browser = await engine.launch(
-    engine === chromium && process.env.CHROME ? { channel: 'chrome' } : {},
-  );
-  try {
-    for (const width of [320, 390, 768, 1024, 1440, 2000]) {
+  for (const width of [320, 390, 768, 1024, 1440, 2000]) {
+    const browser = await engine.launch(
+      engine === chromium && process.env.CHROME ? { channel: 'chrome' } : {},
+    );
+    try {
       const reducedMotion =
         width === 768 || width === 320 ? 'reduce' : 'no-preference';
       const page = await browser.newPage({
@@ -150,14 +150,12 @@ for (const engine of [chromium, webkit]) {
           ) < 0.15,
         );
       }
-      const plateau = await page
-        .locator('.prints')
-        .evaluate((el) => ({
-          width: el.getBoundingClientRect().width,
-          count: new Set(
-            Array.from(el.children, (x) => x.getBoundingClientRect().left),
-          ).size,
-        }));
+      const plateau = await page.locator('.prints').evaluate((el) => ({
+        width: el.getBoundingClientRect().width,
+        count: new Set(
+          Array.from(el.children, (x) => x.getBoundingClientRect().left),
+        ).size,
+      }));
       assert.equal(
         plateau.count,
         plateau.width >= 402 ? 3 : plateau.width >= 264 ? 2 : 1,
@@ -175,9 +173,9 @@ for (const engine of [chromium, webkit]) {
         plateau,
       });
       await page.close();
+    } finally {
+      await browser.close();
     }
-  } finally {
-    await browser.close();
   }
 }
 await writeFile('.local/site.json', JSON.stringify(evidence, null, 2));
