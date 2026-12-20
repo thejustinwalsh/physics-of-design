@@ -1,6 +1,8 @@
 import { chromium, webkit } from 'playwright';
 import assert from 'node:assert/strict';
-for (const engine of [chromium, webkit]) {
+for (const engine of process.env.CHROMIUM_ONLY
+  ? [chromium]
+  : [chromium, webkit]) {
   const browser = await engine.launch(
     engine === chromium && process.env.CHROME ? { channel: 'chrome' } : {},
   );
@@ -31,8 +33,11 @@ for (const engine of [chromium, webkit]) {
         frames: Array.from(document.querySelectorAll('.lineup article')).map(
           (e) => [e.offsetWidth, e.scrollWidth],
         ),
-        links: Array.from(document.querySelectorAll('.lineup a')).map((e) =>
-          e.getAttribute('href'),
+        links: Array.from(document.querySelectorAll('#signal .lineup a')).map(
+          (e) => e.getAttribute('href'),
+        ),
+        press: Array.from(document.querySelectorAll('#press .lineup a')).map(
+          (a) => a.getAttribute('href'),
         ),
         token: document.querySelector('#signal').innerText.includes('250,452'),
       }));
@@ -45,6 +50,17 @@ for (const engine of [chromium, webkit]) {
       ]);
       assert.ok(facts.frames.every(([box, content]) => box + 1 >= content));
       assert.ok(facts.token);
+      assert.deepEqual(
+        facts.press,
+        ['sienna', 'umber', 'cobalt'].flatMap((k) => [
+          './press-' + k + '.html',
+          './press-' + k + '-first.html',
+        ]),
+      );
+      for (const href of facts.press)
+        assert.ok(
+          (await page.request.get(new URL(href, page.url()).href)).ok(),
+        );
       assert.deepEqual(errors, []);
     }
   } finally {

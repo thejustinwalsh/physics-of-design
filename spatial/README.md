@@ -40,6 +40,22 @@ const split = plan(500).choice?.id === 'split'
 
 Pass the usable content width. Author the minimum column sizes in preference order. A nonzero rail consumes one extra gap. Handle a null choice with reflow or scrolling. The React hook useWidth(ref) from @design-theory/spatial/react returns the observed content width, initially zero. projectFlowGap from the same layout entry projects spacing against measured regions with fixed wrapping.
 
+### Keep the first action in reach
+
+Use measureFold(row, {id:'phone', controls:[]}, button) from /layout at scroll origin after fonts settle. It reads the union of the row and nested button, viewport offsets and clipping ancestors, then checks the button center. Hidden or detached inputs return null. Measure again after copy, size or topology changes. A center hit cannot establish accessibility or detect every overlay.
+
+For offline planning, pipe the same observation shape to the CLI. Use one revision per measured source. The process returns a report even when a layout needs reflow. Inspect pass and each result.
+
+```sh
+echo '{"revision":"r1","observations":[{"id":"phone","height":640,"top":600,"bottom":670,"crossAxisFits":true,"controls":[{"id":"art","current":200,"min":100,"influence":1},{"id":"gap","current":24,"min":8,"influence":2,"cost":2}]}]}' | npx design-theory fold
+```
+
+The usable end is height minus insetBottom. Slack equals that end minus the target bottom. A deficit of 30 px above can be recovered by reducing art by 10 px and each of two gaps by 10 px. projectFold minimizes the sum of cost times squared reductions subject to the measured deficit and each control’s lower bound. Unsaturated reductions are proportional to influence divided by cost. A dimension beside the action has zero vertical influence. Costs express author preferences. They are not learned constants.
+
+A negative top margin relative to insetTop, cross-axis failure, a target taller than its frame or insufficient capacity requires changing layout. Keep the hit area intact. For nonlinear cases like a new line break, render a different arrangement and measure it separately. inspectFolds reports pass only for input measurements that already fit. Projected values are suggestions, never a pass. The CLI receives geometry only, so callers must check hit testing and clipping in their renderer.
+
+For a vertical flex stack, planStack({start, preceding, gap, target}) compares the original order with placing the action block first. Supply the stack’s document offset, previous block height, fixed gap and target observation relative to its own block. Preserve DOM and keyboard order together. A reflow result means neither unmodified order works. Always measure the result. See the [workshop example](https://github.com/thejustinwalsh/physics-of-design/tree/feat/spatial-sdk/spatial/eval/press).
+
 ## B · Type
 
 ```tsx

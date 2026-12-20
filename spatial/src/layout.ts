@@ -38,3 +38,5 @@ export function createLayout(options: readonly LayoutOption[]) {
     return { width, choice: choice ?? null, alternatives };
   };
 }
+
+export * from './fold.js';

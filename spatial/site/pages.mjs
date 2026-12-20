@@ -1,3 +1,4 @@
+import { pressStudy } from './press-study.mjs';
 import { signalStudy } from './signal-study.mjs';
 import { skillStudy } from './skill-study.mjs';
 import { readFile, writeFile, copyFile } from 'node:fs/promises';
@@ -343,7 +344,7 @@ async function evidence() {
   );
   return (
     title +
-    '<a class="study-jump" href="#signal">New · Three live festival timetables ↓</a> <br><a class="study-jump" href="#skill">Study 02 · Does the skill help? ↓</a>' +
+    '<a class="study-jump" href="#press">New · A print workshop in three editions ↓</a> <br><a class="study-jump" href="#signal">Study 03 · Three live festival timetables ↓</a> <br><a class="study-jump" href="#skill">Study 02 · Does the skill help? ↓</a>' +
     '<section class="garden" id="fits"><div class="flowers">' +
     chart('UI SDK alone', first, 'base') +
     chart('With Design Theory', plus, 'plus') +
@@ -400,6 +401,7 @@ async function evidence() {
     '/eval">Evaluation source ↗</a></p><h2>Which result travels?</h2><p>Give both agents a different brief. Freeze your checks before either build, keep one set of titles completely unseen, and publish both successes and failures. Would the fitter still help with Arabic, or with a variable font at 200% text size?</p></section>' +
     (await skillStudy()) +
     (await signalStudy()) +
+    (await pressStudy()) +
     link('proof', 'Try the actual panels')
   );
 }

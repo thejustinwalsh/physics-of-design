@@ -1,0 +1,65 @@
+{
+  "sienna": {
+    "condition": "React alone",
+    "elapsedSeconds": 247.78,
+    "tokens": {
+      "input_tokens": 512216,
+      "cached_input_tokens": 486675,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 9884,
+      "reasoning_output_tokens": 2108,
+      "total_tokens": 522100
+    },
+    "calls": 15,
+    "skillRead": false,
+    "readme": false,
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "foldCalls": 0,
+    "colorPairs": 0,
+    "browserCaptures": 3,
+    "runtimeSDK": false
+  },
+  "umber": {
+    "condition": "Optional SDK",
+    "elapsedSeconds": 255.04,
+    "tokens": {
+      "input_tokens": 439905,
+      "cached_input_tokens": 415044,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10443,
+      "reasoning_output_tokens": 3613,
+      "total_tokens": 450348
+    },
+    "calls": 14,
+    "skillRead": false,
+    "readme": false,
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "foldCalls": 0,
+    "colorPairs": 0,
+    "browserCaptures": 2,
+    "runtimeSDK": false
+  },
+  "cobalt": {
+    "condition": "SDK + skill",
+    "elapsedSeconds": 319.36,
+    "tokens": {
+      "input_tokens": 837401,
+      "cached_input_tokens": 802860,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 12526,
+      "reasoning_output_tokens": 3297,
+      "total_tokens": 849927
+    },
+    "calls": 22,
+    "skillRead": true,
+    "readme": true,
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "foldCalls": 4,
+    "colorPairs": 5,
+    "browserCaptures": 3,
+    "runtimeSDK": false
+  }
+}

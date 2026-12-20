@@ -91,3 +91,7 @@ The final extra-device replay in Node matched both original submission hashes an
 ### Full composition follow-up
 
 The [SIGNAL study](eval/sol/README.md) compares React alone, optional SDK with README, and optional SDK with the revised skill. It supersedes the earlier note that the draft was untested. The draft remains outside the shipped package. Only the guided session used the library, running the color solver at build time. All three achieved functional parity. The README submission used the fewest reported tokens, and the guided one used the most. The blind synthetic reviewer preferred different submissions on mobile and desktop. The earlier directed tasks and this composition trial have different baselines, agents, and token accounting. Keep their results separate.
+
+### Browser-assisted composition
+
+[PRESS ROOM](eval/press/README.md) adds first and final captures, a height constraint and unseen viewport checks to a fresh Sol trial. The explicitly invoked skill produced actual layout and palette tool use. Its first draft fit 8 of 10 cases in each browser. Both other drafts fit 5. After browser feedback it tied the optional SDK submission at 9 and consumed the most tokens. A blind synthetic reviewer preferred React alone overall. The separate runtime repair and later skill refinements are excluded from that comparison. The study records the interrupted WebKit check on the final repair separately.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { createTheme, themeCSS, type ThemeOptions } from './theme.js';
-import { createLayout } from './layout.js';
+import { createLayout, inspectFolds } from './layout.js';
 import { inspectLayout } from './debug.js';
 import { createVerification } from './verify.js';
 const [command, ...args] = process.argv.slice(2);
@@ -30,6 +30,8 @@ try {
     console.log(
       JSON.stringify(widths.map((width: number) => inspectLayout(plan, width))),
     );
+  } else if (command === 'fold') {
+    console.log(JSON.stringify(inspectFolds(await read())));
   } else if (command === 'verify') {
     const { scenarios, checks, revision, receipts } = await read();
     const result = createVerification(scenarios, checks)(revision, receipts);
@@ -37,7 +39,7 @@ try {
     if (!result.pass) process.exitCode = 1;
   } else
     throw Error(
-      'Use theme "seed" [--css] [--dark] [--high], layout or verify (JSON stdin)',
+      'Use theme "seed" [--css] [--dark] [--high], layout, fold or verify (JSON stdin)',
     );
 } catch (error) {
   console.error((error as Error).message);

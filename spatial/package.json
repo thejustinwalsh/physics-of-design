@@ -61,7 +61,8 @@
     "preview": "node serve.mjs",
     "test:site": "node test/site.mjs",
     "prepack": "tsc",
-    "test:pages": "node test/pages.mjs"
+    "test:pages": "node test/pages.mjs",
+    "verify": "npm run check && npm test && npm run build && node test/fold-browser.mjs && node eval/sol/page.mjs && npm run test:pages && npm run test:site"
   },
   "peerDependencies": {
     "@ui-sdk/core": "0.1.0-beta.26",

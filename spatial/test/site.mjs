@@ -4,7 +4,9 @@ import { mkdir, writeFile } from 'node:fs/promises';
 const base = process.env.SITE || 'http://127.0.0.1:4177/';
 const evidence = [];
 await mkdir('.local', { recursive: true });
-for (const engine of [chromium, webkit]) {
+for (const engine of process.env.CHROMIUM_ONLY
+  ? [chromium]
+  : [chromium, webkit]) {
   for (const width of [320, 390, 768, 1024, 1440, 2000]) {
     const browser = await engine.launch(
       engine === chromium && process.env.CHROME ? { channel: 'chrome' } : {},

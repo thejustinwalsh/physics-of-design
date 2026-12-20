@@ -1,14 +1,20 @@
 ---
 name: design-theory
-description: Generate audited light and dark CSS themes, plan content-based layout changes, fit live text and check renderer evidence with @design-theory/spatial.
+description: Fit the first useful action on screen, audit color and measure responsive React layouts with the installed Design Theory SDK.
 ---
 
-Use the existing brief and real content. Record the seed, text, fonts, modes, device constraints and intended contrast. Ask only for material missing direction. Start with CSS for fixed styles, known container thresholds and fluid bounds. Use the CLI for offline decisions. Only import runtime hooks for changing inputs.
+Start with the brief. Identify the first **complete usable action**, not just the hero or button. Design for the user's actual window height as well as width. Preserve expressiveness and content.
 
-- For a palette, run the installed design-theory theme "phrase or CSS color" and inspect source.method and failing checks. Generate again with --dark for dark surfaces and --high for a 7 to 1 text minimum. Use --css for plain variables. Preserve the seed separately from repaired roles. Test readable labels, offset focus, visible non-color cues, keyboard behavior and actual painted backgrounds.
-- For layout, pipe JSON with options and widths to design-theory layout. Order options by preference. Check both sides of each boundary. Null means no mode fits. Change constraints or allow flow. Never freeze the previous viewport.
-- For a changing plain text heading, use useType and useWidth from @design-theory/spatial/react. Measure after loading the actual fonts. Recheck changed words, enlargement, reduced motion and disposal in each renderer. Respect intentional wraps. Keep controls stationary through gestures.
-- For dependent choices, instantiate createDecisions once per session. Supply scalar dependencies, including the source version if rules depend on it. Never reuse stale renderer evidence.
-- To gate a build, pipe scenarios, checks, revision and receipts to design-theory verify. Require the current revision and complete true checks for each scenario. Record actual geometry from the browser, with provenance. Never invent readings.
+When the brief requires an action before scrolling, run the installed fold solver on the first real render and again after changes. Use the supplied browser measurements if present. For example, if the harness writes first/fold.json, run:
 
-See the package README for examples. A palette check covers declared opaque pairs. A model choice or a pass on a fixture is never proof of aesthetic quality.
+    node node_modules/@design-theory/spatial/lib/cli.js fold < first/fold.json
+
+Input is {revision,observations:[{id,height,top,bottom,crossAxisFits,controls:[]}]}. Use viewport-relative row bounds at scroll origin, available height, and optional insetTop/insetBottom. Give each normal, long-copy and resized case a unique id. Use current source identity for revision. Wait for fonts. Check the actual screenshot for occlusion and verify the whole row is reachable.
+
+Read slack in px. If negative, supply actual adjustable dimensions as controls [{id,current,min,influence,cost}]. Use influence 1 for artwork stacked above, 0 beside, or the count for repeated gaps. Higher positive cost protects a dimension. Choose meaningful minima. Solve again. Apply feasible values as responsive CSS. For reflow, move the action earlier, change flex direction or redistribute the graphic. Never clip content or shrink hit targets. Recheck the new measurements including changed text. A prediction cannot pass verification.
+
+For static opaque text colors use solveRole(ink,paper,4.5) from @design-theory/spatial/palette at build time. Check returned hex and pass on each actual surface. For changing headlines use fitText from /type after font load when natural wrapping is insufficient. Keep stable controls during dragging, keyboard and reduced motion. Use CSS for fixed rules. No runtime dependency is required. Report measured changes and remaining failures. Avoid unrelated package exploration.
+
+Probe the shortest supported window with your longest title, both sides of layout boundaries and a landscape tablet. When a taller screen passes, also test one line-height below the measured cutoff. For a vertical flex stack, planStack({start,preceding,gap,target}) from /layout compares the original and action-first orders. Use document offsets for start, measured height for preceding and row bounds relative to its own block for target. Keep reading and focus order together. If both orders fail, allow scrolling and report it. In the live DOM, use measureFold(row,{id,controls:[]},button) from /layout to check clipping, scroll origin and center hits. Retain the final receipt. Inspect full images only for visual judgment and failures.
+
+For a theme, run design-theory theme "seed" with --dark or --high when appropriate. Check source.method, failing checks and painted backgrounds before exporting --css. For width-only layout decisions use design-theory layout with options and widths. Null means reflow. For repeated decisions reuse createDecisions with explicit dependencies. For release checks run design-theory verify with scenarios, checks, revision and receipts. Reject stale results.

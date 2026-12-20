@@ -6,7 +6,9 @@ import { tokenize } from '../site/static.mjs';
 const root = process.env.SITE || 'http://127.0.0.1:4177/';
 const samples = JSON.parse(await readFile('site/samples.json'));
 const records = [];
-for (const engine of [chromium, webkit]) {
+for (const engine of process.env.CHROMIUM_ONLY
+  ? [chromium]
+  : [chromium, webkit]) {
   for (const width of [320, 768, 1280]) {
     const b = await engine.launch(
       engine === chromium && process.env.CHROME ? { channel: 'chrome' } : {},
@@ -123,6 +125,14 @@ for (const engine of [chromium, webkit]) {
           }
           assert.equal(await page.locator('.breakdown article').count(), 3);
           assert.equal(await page.locator('.study .metric').count(), 5);
+          await page.locator('.study-jump[href="#press"]').click();
+          assert.equal(await page.locator('#press .lineup img').count(), 3);
+          assert.match(await page.locator('#press').innerText(), /849,927/);
+          const press = await page.request.get(root + 'press-data.txt');
+          assert.deepEqual(
+            (await press.json()).usage,
+            JSON.parse(await readFile('eval/press/usage.json')),
+          );
           const data = await page.request.get(root + 'skill-results.txt');
           assert.deepEqual(await data.json(), snapshot);
           await page.locator('details summary').click();
@@ -211,7 +221,7 @@ for (const engine of [chromium, webkit]) {
         const count = await blocks.count();
         assert.equal(
           count,
-          { guide: 5, docs: 7, proof: 1, index: 10 }[name] ?? 0,
+          { guide: 5, docs: 8, proof: 1, index: 10 }[name] ?? 0,
         );
         if (count) {
           assert.equal(
