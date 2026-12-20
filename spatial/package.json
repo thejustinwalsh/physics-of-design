@@ -1,0 +1,97 @@
+{
+  "name": "@design-theory/spatial",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Composable spatial behaviors for UI SDK",
+  "license": "MIT",
+  "sideEffects": false,
+  "files": [
+    "lib",
+    "README.md",
+    "LICENSE",
+    "skills"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    },
+    "./layout": {
+      "types": "./lib/layout.d.ts",
+      "import": "./lib/layout.js"
+    },
+    "./type": {
+      "types": "./lib/type.d.ts",
+      "import": "./lib/type.js"
+    },
+    "./debug": {
+      "types": "./lib/debug.d.ts",
+      "import": "./lib/debug.js"
+    },
+    "./palette": {
+      "types": "./lib/palette.d.ts",
+      "import": "./lib/palette.js"
+    },
+    "./decisions": {
+      "types": "./lib/decisions.d.ts",
+      "import": "./lib/decisions.js"
+    },
+    "./verify": {
+      "types": "./lib/verify.d.ts",
+      "import": "./lib/verify.js"
+    },
+    "./react": {
+      "types": "./lib/react.d.ts",
+      "import": "./lib/react.js"
+    },
+    "./motion": {
+      "types": "./lib/motion.d.ts",
+      "import": "./lib/motion.js"
+    },
+    "./theme": {
+      "types": "./lib/theme.d.ts",
+      "import": "./lib/theme.js"
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "tsc && node --test test/*.test.mjs",
+    "check": "tsc --noEmit && tsc -p site/tsconfig.json",
+    "eval": "tsc && node eval/run.mjs",
+    "preview": "node serve.mjs",
+    "test:site": "node test/site.mjs",
+    "prepack": "tsc"
+  },
+  "peerDependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "dependencies": {
+    "colorjs.io": "^0.7.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.7",
+    "@babel/plugin-syntax-jsx": "^7.29.17",
+    "@babel/plugin-syntax-typescript": "^7.29.17",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@stylexjs/babel-plugin": "0.19.1",
+    "@stylexjs/stylex": "0.19.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "esbuild": "0.25.12",
+    "geist": "^1.4.2",
+    "playwright": "^1.64.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "typescript": "5.9.3"
+  },
+  "bin": {
+    "design-theory": "./lib/cli.js"
+  }
+}
