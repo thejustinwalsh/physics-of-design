@@ -6,10 +6,8 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
-    "allowJs": true
+    "allowJs": true,
+    "paths": { "@design-theory/spatial/react": ["../src/react.tsx"] }
   },
-  "include": [
-    "../src",
-    "./*.tsx"
-  ]
+  "include": ["../src", "../examples/react/*.tsx", "./*.tsx"]
 }

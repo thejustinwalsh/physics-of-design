@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { createHash } from 'node:crypto';
 import { createTheme } from './theme.js';
-import { createLayout, projectFold } from './layout.js';
+import { createLayout, projectFold, chooseArrangement } from './layout.js';
 import { solveRole } from './palette.js';
 import { createVerification } from './verify.js';
 
@@ -34,6 +34,20 @@ const control = z
     cost: z.number().positive().optional(),
   })
   .strict();
+const arrangement = z
+  .object({
+    id,
+    height: size,
+    top: z.number(),
+    bottom: z.number(),
+    crossAxisFits: z.boolean(),
+    minTarget: z.number().nonnegative(),
+    overflow: z.number().nonnegative(),
+    clear: z.boolean(),
+    insetTop: z.number().optional(),
+    insetBottom: z.number().optional(),
+  })
+  .strict();
 const row = z
   .object({
     id,
@@ -64,8 +78,14 @@ export const tools = {
   },
   design_explore: {
     description:
-      'Search layout and type options. Return one feasible handoff and counts. Inspect alternatives by ref.',
-    schema: z.object({ ref: id, change: change.optional() }).strict(),
+      'Propose widths and type, or pass measured arrangements for a height, obstruction and hit-target check.',
+    schema: z
+      .object({
+        ref: id,
+        change: change.optional(),
+        arrangements: z.array(arrangement).min(1).max(32).optional(),
+      })
+      .strict(),
   },
   design_measure: {
     description:
@@ -284,6 +304,22 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
     if (!Object.hasOwn(tools, name)) throw Error('Unknown tool');
     const args = tools[name].schema.parse(raw);
     const prev = args.ref ? get(args.ref) : undefined;
+    if (
+      name === 'design_explore' &&
+      prev &&
+      'arrangements' in args &&
+      args.arrangements
+    ) {
+      const input = tools.design_explore.schema.parse(args);
+      if (input.change) throw Error('Re-measure variants after a plan change');
+      const r = chooseArrangement(input.arrangements!, prev.plan.min);
+      return {
+        choice: r.choice,
+        fallback: r.choice ? undefined : r.fallback,
+        tested: r.results.length,
+        requiresVerification: true,
+      };
+    }
     if (
       name === 'design_plan' ||
       name === 'design_explore' ||

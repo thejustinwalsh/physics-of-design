@@ -116,3 +116,4 @@ for (const arm of ['base', 'plus'])
       arm +
       '</title><style>body{margin:0}</style><div id="root"></div><script type="module" src="./panel.js"></script></html>',
   );
+await import('./examples/react/build.mjs');

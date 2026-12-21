@@ -1,4 +1,6 @@
 'use client';
+import { measureFold } from './fold.js';
+import { chooseArrangement, type Arrangement } from './arrangements.js';
 import { useLayoutEffect, useState, type RefObject } from 'react';
 import { observeGrowth } from './motion.js';
 import { fitText, type TypeOptions } from './type.js';
@@ -53,4 +55,147 @@ export function useType(
     };
   }, [width, ref, text, min, max, lines, step, identity]);
   return result;
+}
+
+/** Apply the first fit to data-arrangement before paint. Variants are authored
+ * CSS on the same DOM, preserving focus, field values and tab order. */
+export function useArrangement(
+  ref: Ref,
+  identity: string,
+  modes: readonly string[],
+  minTarget = 44,
+) {
+  const names = JSON.stringify(modes);
+  useLayoutEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const doc = root.ownerDocument,
+      win = doc.defaultView!;
+    const variants: string[] = JSON.parse(names);
+    if (!variants.length || new Set(variants).size !== variants.length)
+      throw Error('Expected unique modes');
+    let live = true;
+    const update = () => {
+      if (!live || !root.isConnected) return;
+      const action = root.querySelector<HTMLElement>('[data-action]');
+      if (!action) {
+        delete root.dataset.reach;
+        return;
+      }
+      if (action.closest('[inert],[aria-disabled="true"],:disabled')) {
+        root.dataset.reach = 'disabled';
+        return;
+      }
+      const view = win.visualViewport;
+      const height = view?.height ?? win.innerHeight;
+      if (height <= 0) return;
+      const readings: Arrangement[] = [];
+      const original = root.dataset.arrangement;
+      try {
+        for (const id of variants) {
+          root.dataset.arrangement = id;
+          const measurement = measureFold(action, { id, controls: [] });
+          if (!measurement) continue;
+          const { observation } = measurement;
+          const b = action.getBoundingClientRect();
+          const controls = [
+            action,
+            ...root.querySelectorAll<HTMLElement>(
+              'button,input,select,textarea,a[href],[data-target]',
+            ),
+          ];
+          const min = Math.min(
+            ...controls
+              .filter((e) => e.getClientRects().length)
+              .map((e) => {
+                const r = e.getBoundingClientRect();
+                return Math.min(r.width, r.height);
+              }),
+          );
+          const nav = root.querySelector<HTMLElement>('[data-bottom-bar]');
+          const inset =
+            nav && win.getComputedStyle(nav).position === 'fixed'
+              ? Math.max(
+                  0,
+                  height +
+                    (view?.offsetTop ?? 0) -
+                    nav.getBoundingClientRect().top,
+                )
+              : 0;
+          if (inset >= height) continue;
+          const clear =
+            win.scrollY !== 0 ||
+            (measurement.atOrigin &&
+              measurement.reachable &&
+              !measurement.clipped &&
+              [
+                [0.1, 0.15],
+                [0.9, 0.15],
+                [0.1, 0.85],
+                [0.9, 0.85],
+              ].every(([x, y]) =>
+                action.contains(
+                  doc.elementFromPoint(
+                    b.left + b.width * x,
+                    b.top + b.height * y,
+                  ),
+                ),
+              ));
+          readings.push({
+            id,
+            height,
+            top: observation.top + win.scrollY,
+            bottom: observation.bottom + win.scrollY,
+            crossAxisFits: observation.crossAxisFits,
+            insetBottom: inset,
+            clear,
+            minTarget: min,
+            overflow: Math.max(
+              0,
+              root.scrollWidth - root.clientWidth,
+              doc.documentElement.scrollWidth - doc.documentElement.clientWidth,
+            ),
+          });
+          if (chooseArrangement(readings, minTarget).choice) break;
+        }
+        const result = readings.length
+          ? chooseArrangement(readings, minTarget)
+          : null;
+        root.dataset.arrangement =
+          result?.choice ?? result?.fallback ?? variants.at(-1)!;
+        root.dataset.reach = result?.choice
+          ? win.scrollY === 0
+            ? 'fit'
+            : 'projected'
+          : 'scroll';
+      } catch (error) {
+        if (original === undefined) delete root.dataset.arrangement;
+        else root.dataset.arrangement = original;
+        throw error;
+      }
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(root);
+    for (const node of root.querySelectorAll(
+      '[data-action],[data-measure],[data-bottom-bar]',
+    ))
+      observer.observe(node);
+    const atOrigin = () => {
+      if (win.scrollY === 0 && root.dataset.reach === 'projected') update();
+    };
+    win.addEventListener('scroll', atOrigin, { passive: true });
+    win.addEventListener('resize', update);
+    win.visualViewport?.addEventListener('resize', update);
+    doc.fonts.addEventListener('loadingdone', update);
+    doc.fonts.ready.then(update);
+    update();
+    return () => {
+      live = false;
+      observer.disconnect();
+      win.removeEventListener('scroll', atOrigin);
+      win.removeEventListener('resize', update);
+      win.visualViewport?.removeEventListener('resize', update);
+      doc.fonts.removeEventListener('loadingdone', update);
+    };
+  }, [ref, identity, names, minTarget]);
 }

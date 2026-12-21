@@ -209,7 +209,7 @@ export async function pages(markdown, samples) {
       'From a seed to<br><em>shipped CSS.</em>',
       'Use the CLI to decide once at build time. Add the React hooks only where the answer changes with the rendered page.',
     ) +
-      '<article class="manual guide-body"><h2>01 / Install locally</h2><p>Start with React 19.2. <a href="./design-theory-spatial-0.1.0.tgz" download>Download the package</a> into your project directory, then run this command. The companion is distributed here as a tarball.</p>' +
+      '<article class="manual guide-body"><h2>01 / Install locally</h2><p>Start with any web project. <a href="./design-theory-spatial-0.1.0.tgz" download>Download the package</a> into your project directory, then run this command. The core runs without React. In a React 19.2 app you can also use the hooks. Try the <a href="./night-signal.html">plain React demo</a> with no UI SDK installed.</p>' +
       (await code(samples.install)) +
       '<h2>02 / Give the agent a brief</h2><blockquote>Build a seed catalogue for a botanical garden. Use poppy and meadow greens. Keep the label legible on light and dark surfaces. Test long names at 320, 543, 544 and 768 px. Show me the measurements.</blockquote><p>Point your coding agent at the <a href="./agent.txt">included skill</a>. Ask it to save the audit before choosing colors. A phrase uses a local dictionary or a stable fallback. A CSS color gives direct control.</p>' +
       (await code({

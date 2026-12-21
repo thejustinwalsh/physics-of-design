@@ -5,6 +5,10 @@ import { contrastRatio } from '../lib/palette.js';
 import { tokenize } from '../site/static.mjs';
 const root = process.env.SITE || 'http://127.0.0.1:4177/';
 const samples = JSON.parse(await readFile('site/samples.json'));
+assert.equal(
+  samples.install.source,
+  'npm install ./design-theory-spatial-0.1.0.tgz',
+);
 const records = [];
 for (const engine of process.env.CHROMIUM_ONLY
   ? [chromium]
@@ -228,11 +232,15 @@ for (const engine of process.env.CHROMIUM_ONLY
             for (const c of colors)
               assert.ok(contrastRatio(bg, c) >= 4.5, c + ' on ' + bg);
         }
+        if (['index', 'guide', 'evidence'].includes(name))
+          assert.ok(
+            await page.locator('a[href="./night-signal.html"]').count(),
+          );
         const blocks = page.locator('.folio');
         const count = await blocks.count();
         assert.equal(
           count,
-          { guide: 5, docs: 10, proof: 1, index: 10 }[name] ?? 0,
+          { guide: 5, docs: 11, proof: 1, index: 10 }[name] ?? 0,
         );
         if (count) {
           assert.equal(

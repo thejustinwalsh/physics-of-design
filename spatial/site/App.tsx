@@ -119,8 +119,8 @@ function Hero({ hue }: { hue: number }) {
           room to <em>grow.</em>
         </h1>
         <p>
-          Turn a phrase into a color system, fit real type and test layouts with
-          UI SDK.
+          Turn a phrase into a color system, fit real type and test layouts in
+          React or any web framework.
         </p>
         <div {...stylex.props(styles.row)}>
           <a className="primary" href="#studio">
@@ -509,9 +509,9 @@ function App() {
           A field guide to <em>Design Theory.</em>
         </h2>
         <p>
-          A toolkit for coding agents and React developers who use UI SDK.
-          Generate CSS during a build or let the browser measure changing text
-          and layouts.
+          Generate CSS at build time or measure changing text in the browser.
+          See how <a href="./night-signal.html">Night Signal ↗</a> adapts to
+          the space available using plain React.
         </p>
         <nav>
           <a href="./theory.html">
@@ -567,7 +567,7 @@ function App() {
         <h2>
           Start <em>growing.</em>
         </h2>
-        <p>Install the local package with React 19.2 and UI SDK.</p>
+        <p>Use the core anywhere. Add React hooks or UI SDK probes as needed.</p>
         <a className="primary" download href={archive}>
           Download SDK ↓
         </a>

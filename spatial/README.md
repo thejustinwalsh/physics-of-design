@@ -1,6 +1,30 @@
 # Design Theory · Spatial SDK
 
-Independent UI SDK companion. Compose the headless functions in React or use the framework-free exports. There is no service, model or global stylesheet. Use the included archive with npm install ./design-theory-spatial-0.1.0.tgz and @ui-sdk/react and @ui-sdk/core 0.1.0-beta.26. React 19.2 or compatible required for hooks.
+Use Design Theory in an existing React app, a different web framework or a build script. Install the downloaded archive with `npm install ./design-theory-spatial-0.1.0.tgz`. The core and CLI work without React or UI SDK. Generated CSS needs no client library. Browser measurement requires a DOM. Pure calculations can take measurements from other renderers, including React Native, which needs its own measurement adapter.
+
+### Plain React
+
+Use React 19.2 for the optional hooks. This example keeps the same button mounted across reflows. Define each arrangement in your own CSS. For example, use a flex row for wide and a column for stacked.
+
+```tsx
+import { useRef } from 'react'
+import { useArrangement } from '@design-theory/spatial/react'
+
+function Task({ title, save }: { title: string, save: () => void }) {
+  const ref = useRef<HTMLElement>(null)
+  useArrangement(ref, title, ['wide', 'stacked'], 48)
+  return <section ref={ref}>
+    <h1 data-measure>{title}</h1>
+    <button data-action onClick={save}>Save</button>
+  </section>
+}
+```
+
+The hook sets data-arrangement to the first measured fit. Style [data-arrangement="wide"] and [data-arrangement="stacked"] on the section. Allow scrolling, set a minimum target size in CSS and avoid transitions on measured dimensions. Mark a fixed bottom bar inside the root with data-bottom-bar. Change the identity argument when content or task changes. Use data-reach to distinguish fit at scroll origin, projected while scrolled, disabled for an inactive action, and scroll when no fit was found. Test the final task in a browser, including keyboard input and zoom.
+
+For other frameworks, pass one observation per rendered arrangement in preference order to chooseArrangement from /layout. Include id, height, top, bottom, crossAxisFits, overflow in px, smallest control dimension as minTarget and clear from action hit tests. Pass the minimum allowed target as the second argument. The MCP design_explore tool accepts the same arrangements with a plan ref. A null choice calls for reflow or scrolling.
+
+Only the optional /ui-sdk input probe uses @ui-sdk/react and @ui-sdk/core (tested with 0.1.0-beta.26).
 
 ## Build-time workflow for agents
 

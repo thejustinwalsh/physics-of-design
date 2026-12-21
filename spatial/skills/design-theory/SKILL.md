@@ -1,11 +1,13 @@
 ---
 name: design-theory
-description: Fit the first useful action on screen, audit color and measure responsive React layouts with the installed Design Theory SDK.
+description: Fit the first useful action on screen, audit color and measure responsive web layouts with the installed Design Theory SDK.
 ---
 
 Start with the brief. Identify the first **complete usable action**, not just the hero or button. Design for the user's actual window height as well as width. Preserve expressiveness and content.
 
 When the Design Theory MCP server is connected, start with design_plan using intent and seed. Supply only relevant changes on a saved ref. Run design_explore for layout proposals. A handoff uses ordered widths and column counts, padding, gap and title size in CSS px. Keep the art direction. A null handoff calls for different constraints.
+
+Use the existing stack. Core math and generated CSS are framework-independent. In React DOM use useArrangement from /react for live reflow only when needed. Mark the primary data-action and any fixed data-bottom-bar. Supply authored modes in preference order and a changing task identity. For measured alternatives, call design_explore with ref and arrangements (id, height, top, bottom, crossAxisFits, overflow in px, minTarget in px, clear from hit tests). Render each mode separately first. A null choice needs reflow or scrolling. UI SDK is optional.
 
 Capture first and final renders through the project browser adapter. If design_measure advertises automatic capture, skip the separate browser command. Use design_measure with the plan or layout ref and stage. Inspect exceptions only. Use design_refine with a measurement ref and adjustable cases for geometric failures, then render again. Run design_verify on the latest measurement ref. For detail request one design_inspect section by ref. A five-case vertical diagram is available at design://drawing/{hash}/0 using the part after dt:. Preserve the final ref for revisions. Avoid pasting screenshots or receipts that add no evidence. Skip redundant CLI checks.
 

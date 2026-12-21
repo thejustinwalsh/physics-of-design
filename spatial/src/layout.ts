@@ -40,3 +40,4 @@ export function createLayout(options: readonly LayoutOption[]) {
 }
 
 export * from './fold.js';
+export * from './arrangements.js';

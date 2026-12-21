@@ -2,7 +2,7 @@
   "name": "@design-theory/spatial",
   "version": "0.1.0",
   "type": "module",
-  "description": "Composable spatial behaviors for UI SDK",
+  "description": "Framework-independent design tools, optional React hooks and UI SDK probes",
   "license": "MIT",
   "sideEffects": false,
   "files": [
@@ -66,13 +66,12 @@
     "test:site": "node test/site.mjs",
     "prepack": "tsc",
     "test:pages": "node test/pages.mjs",
-    "verify": "npm run check && npm test && npm run build && node test/fold-browser.mjs && node test/ui-sdk.mjs && node test/live-mcp.mjs && node eval/sol/page.mjs && npm run test:pages && npm run test:site"
+    "verify": "npm run check && npm test && npm run build && node test/install.mjs && node test/react-standalone.mjs && node test/fold-browser.mjs && node test/ui-sdk.mjs && node test/live-mcp.mjs && node eval/sol/page.mjs && npm run test:pages && npm run test:site"
   },
   "peerDependencies": {
     "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/react": "0.1.0-beta.26",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react": "^19.2.0"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -104,5 +103,16 @@
   "bin": {
     "design-theory": "./lib/cli.js",
     "design-theory-mcp": "./lib/mcp.js"
+  },
+  "peerDependenciesMeta": {
+    "@ui-sdk/core": {
+      "optional": true
+    },
+    "@ui-sdk/react": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
   }
 }
