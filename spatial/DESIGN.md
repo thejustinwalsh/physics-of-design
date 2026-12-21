@@ -35,3 +35,6 @@ Test whether the packaged workflow improves first submissions for a responsive i
 
 ## December 21 · Make the product tangible
 A developer should understand the agent workflow from the first screen. Keep the living botanical identity, demonstrate a real brief change from tight to spacious typography on an editable, responsive publication, and show what decisions go into the app. Respect explicit tracking, leading and measure. Reuse the same SDK equations through MCP, CLI and the specimen. Lead with the product and actual examples. Keep trial outcomes and open questions on their own pages. Preserve original trial submissions and uncertainty. Test controls, text expansion, resizing, motion preferences and repeat edits.
+
+## December 21 · Touch sliders
+Keep the botanical controls and UI SDK keyboard and agent behavior. Support a continuous one-finger drag starting on the thumb or rail, including when the finger wanders vertically. Keep the page still during the drag, release on lift or cancellation and preserve scrolling elsewhere. Test the shared control on phone and tablet layouts with touch input.

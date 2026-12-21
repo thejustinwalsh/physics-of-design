@@ -223,16 +223,6 @@ p {
 .petal {
   transform-origin: 0 0;
 }
-.head {
-  transform: scale(calc(0.35 + 0.77 * var(--open)))
-    rotate(calc((var(--open) - 0.5) * 24deg));
-}
-.tier1 {
-  transform: rotate(calc(var(--open) * 27deg));
-}
-.tier2 {
-  transform: rotate(calc(var(--open) * -42deg));
-}
 .petal {
   transform: scale(calc(0.12 + var(--growth, 1) * 0.88));
   transition: transform 0.94s cubic-bezier(0.25, 0.78, 0.3, 1.13) var(--delay);
@@ -309,8 +299,15 @@ output {
   width: 100%;
   min-width: 0;
 }
+/* UI SDK handles pointer capture. Keep the rail and its endpoints inside
+   the touch surface so a press slightly beyond either end still lands. */
 .control {
-  height: 40px;
+  height: 48px;
+  padding-inline: 10px;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
   display: flex;
   align-items: center;
   touch-action: none;
@@ -334,13 +331,42 @@ output {
   border-radius: 0;
   cursor: grab;
 }
+/* The pseudo-element belongs to the thumb, so UI SDK keeps the grab
+   offset. Enlarging the rail alone turns a near miss into a value jump. */
+.thumb::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  touch-action: none;
+}
+.thumb:has(input:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.range .thumb input {
+  pointer-events: none;
+}
+@media (any-pointer: coarse) {
+  .range .track, .range .indicator { height: 4px; }
+  .range .thumb { width: 24px; height: 24px; }
+  .thumb[data-dragging]::before {
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.14;
+  }
+}
 .thumb[data-dragging] {
   background: var(--ink);
   cursor: grabbing;
 }
 .ticks {
+  margin-inline: 10px;
   gap: 0;
-  margin-top: -4px;
+  /* Keep decorative marks out of the control’s touch band. */
+  pointer-events: none;
 }
 .ticks i {
   height: 4px;
@@ -1571,8 +1597,9 @@ th:first-child {
 .dial input {
   accent-color: #3b511a;
   cursor: ew-resize;
+  touch-action: none;
   padding: 0;
-  height: 32px;
+  height: 48px;
   background: none;
   border: 0;
   margin: 0;
@@ -2172,7 +2199,6 @@ body:has(#top){background:#faf9f4}
 .cover-type h2{color:#fff6db;font-family:News,serif;font-style:italic;letter-spacing:0;margin:0;width:100%;text-wrap:balance;overflow-wrap:anywhere;font-optical-sizing:auto}
 .cover-type p{margin:0;color:#fff8ee;width:100%;font-weight:400}
 .press .hero-controls{position:relative;inset:auto;background:none;border:0;border-top:1px solid #fff5;padding:14px 0 0;width:100%;box-shadow:none}
-.press .hero-controls .control{height:30px}
 .press .hero-controls .track{background:#fff4}
 .press .hero-controls .indicator,.press .hero-controls .thumb{background:var(--pigment)}
 .press .hero-controls .thumb{border-radius:50%;border:1px solid #fffd}
@@ -2247,7 +2273,6 @@ body:has(#top){background:#faf9f4}
 .press .imprint{color:#fff4d9}
 .press .hero-controls{--ink:var(--pigment);color:white}
 .press .hero-controls .thumb{box-shadow:0 0 0 2px var(--paper)}
-.press .hero-controls .control{height:42px}
 .press .hero-controls{padding-top:12px}
 .press .hero-controls input:focus-visible{outline-color:#fff}
 .press .cover-art{background:radial-gradient(ellipse at 95% 0%, color-mix(in oklab,var(--pigment) 15%,transparent), transparent 57%)}

@@ -54,61 +54,54 @@ const SeedHead = memo(function SeedHead() {
   );
 });
 /** Petal veins trace the same cubic from the receptacle to a serrated rim. */
-const Petals = memo(function Petals({ id }: { id: string }) {
+const Petals = memo(function Petals({ id, k }: { id: string; k: number }) {
+  const count = [15, 12, 9][k];
   return (
     <>
-      {seq(3).map((k) => {
-        const count = [15, 12, 9][k];
+      {seq(count).map((i) => {
+        const a = (i * 360) / count + 13 * k,
+          s = [1, 0.79, 0.56][k] * (1 + Math.sin(i * 34.45 + k) * 0.075);
         return (
-          <g key={k} className={'tier tier' + k}>
-            {seq(count).map((i) => {
-              const a = (i * 360) / count + 13 * k,
-                s = [1, 0.79, 0.56][k] * (1 + Math.sin(i * 34.45 + k) * 0.075);
-              return (
-                <g key={i} transform={'rotate(' + a + ') scale(' + s + ')'}>
-                  <g
-                    className="petal"
-                    style={
-                      {
-                        '--delay': ((i * 7) % count) * 24 + k * 60 + 'ms',
-                      } as CSSProperties
+          <g key={i} transform={'rotate(' + a + ') scale(' + s + ')'}>
+            <g
+              className="petal"
+              style={
+                {
+                  '--delay': ((i * 7) % count) * 24 + k * 60 + 'ms',
+                } as CSSProperties
+              }
+            >
+              <path
+                d="M0 0 C-6 -38 -62 -122 -37 -175 Q-29 -192 -17 -187 Q-5 -197 1 -190 Q11 -199 23 -189 Q49 -188 42 -140 C39 -86 11 -35 0 0"
+                fill={'url(#' + id + (i % 3) + ')'}
+                stroke="#913016"
+                strokeOpacity=".4"
+                strokeWidth=".7"
+              />
+              {seq(23).map((j) => {
+                const x = (j - 11) / 11,
+                  y = -190 + Math.pow(x, 4) * 16 + Math.sin(i + j * 61) * 4;
+                return (
+                  <path
+                    key={j}
+                    d={
+                      'M0 -10 C' +
+                      6 * x +
+                      ' -52 ' +
+                      (59 * x + 4) +
+                      ' -128 ' +
+                      x * 34 +
+                      ' ' +
+                      y
                     }
-                  >
-                    <path
-                      d="M0 0 C-6 -38 -62 -122 -37 -175 Q-29 -192 -17 -187 Q-5 -197 1 -190 Q11 -199 23 -189 Q49 -188 42 -140 C39 -86 11 -35 0 0"
-                      fill={'url(#' + id + (i % 3) + ')'}
-                      stroke="#913016"
-                      strokeOpacity=".4"
-                      strokeWidth=".7"
-                    />
-                    {seq(23).map((j) => {
-                      const x = (j - 11) / 11,
-                        y =
-                          -190 + Math.pow(x, 4) * 16 + Math.sin(i + j * 61) * 4;
-                      return (
-                        <path
-                          key={j}
-                          d={
-                            'M0 -10 C' +
-                            6 * x +
-                            ' -52 ' +
-                            (59 * x + 4) +
-                            ' -128 ' +
-                            x * 34 +
-                            ' ' +
-                            y
-                          }
-                          fill="none"
-                          stroke={j % 3 ? '#772409' : '#ffeca0'}
-                          strokeOpacity={j % 3 ? 0.29 : 0.62}
-                          strokeWidth={j % 3 ? 0.55 : 1.1}
-                        />
-                      );
-                    })}
-                  </g>
-                </g>
-              );
-            })}
+                    fill="none"
+                    stroke={j % 3 ? '#772409' : '#ffeca0'}
+                    strokeOpacity={j % 3 ? 0.29 : 0.62}
+                    strokeWidth={j % 3 ? 0.55 : 1.1}
+                  />
+                );
+              })}
+            </g>
           </g>
         );
       })}
@@ -124,6 +117,7 @@ export function Bloom({
   hue?: number;
   stem?: boolean;
 }) {
+  const open = value / 100;
   const id = 'b' + useId().replaceAll(':', '');
   const colors = useMemo(
     () =>
@@ -140,7 +134,6 @@ export function Bloom({
       className="bloom"
       aria-hidden
       viewBox={stem ? '0 0 540 530' : '0 0 464 464'}
-      style={{ '--open': value / 100 } as CSSProperties}
     >
       <defs>
         {colors.map((c, k) => (
@@ -208,8 +201,25 @@ export function Bloom({
           stem ? 'translate(278 215) rotate(14)' : 'translate(232 232)'
         }
       >
-        <g className="head">
-          <Petals id={id} />
+        {/* Change three transforms directly. An inherited CSS variable on the
+            SVG invalidated styles across every vein and seed during a drag. */}
+        <g
+          className="head"
+          style={{
+            transform: `scale(${0.35 + 0.77 * open}) rotate(${(open - 0.5) * 24}deg)`,
+          }}
+        >
+          {[0, 27, -42].map((angle, k) => (
+            <g
+              key={k}
+              className={'tier tier' + k}
+              style={
+                angle ? { transform: `rotate(${angle * open}deg)` } : undefined
+              }
+            >
+              <Petals id={id} k={k} />
+            </g>
+          ))}
           <SeedHead />
         </g>
       </g>
