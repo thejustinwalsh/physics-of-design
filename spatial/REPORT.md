@@ -95,3 +95,7 @@ The [SIGNAL study](eval/sol/README.md) compares React alone, optional SDK with R
 ### Browser-assisted composition
 
 [PRESS ROOM](eval/press/README.md) adds first and final captures, a height constraint and unseen viewport checks to a fresh Sol trial. The explicitly invoked skill produced actual layout and palette tool use. Its first draft fit 8 of 10 cases in each browser. Both other drafts fit 5. After browser feedback it tied the optional SDK submission at 9 and consumed the most tokens. A blind synthetic reviewer preferred React alone overall. The separate runtime repair and later skill refinements are excluded from that comparison. The study records the interrupted WebKit check on the final repair separately.
+
+### ORBIT and the UI SDK bridge
+
+[The four-condition ORBIT trial](eval/orbit/README.md) compares a common React and UI SDK baseline with Impeccable, Design Theory MCP and MCP with retained choices. The original checks reached a ceiling. A separate stress test exposed worse reach in both Design Theory submissions. Compact messages and actual state replay worked. The memory revision consumed more tokens than the baseline revision. No general quality or token advantage was established.

@@ -1,0 +1,153 @@
+[
+  {
+    "name": "plan",
+    "args": {
+      "intent": "Field instrument meets editorial ephemeris: bold acid yellow, charcoal, original plot graphics, persistent labeled navigation, compact short-phone controls",
+      "seed": "#d6ff38",
+      "column": 300,
+      "title": 48,
+      "gap": 16,
+      "min": 44
+    },
+    "bytes": 141,
+    "error": true
+  },
+  {
+    "name": "plan",
+    "args": {
+      "intent": "Field instrument meets editorial ephemeris: acid yellow, charcoal, original celestial plot, concise actions",
+      "seed": "#d6ff38",
+      "column": 300,
+      "title": 48,
+      "gap": 16,
+      "min": 44
+    },
+    "bytes": 264,
+    "error": false,
+    "result": {
+      "ref": "dt:0a3261fc8c5fb05961952faf",
+      "colors": {
+        "canvas": "#0d1005",
+        "surface": "#1d1f19",
+        "text": "#e3edca",
+        "muted": "#8d9776",
+        "border": "#666b5c",
+        "action": "#d6ff38",
+        "hover": "#bae000",
+        "onAction": "#000000",
+        "focus": "#00b871",
+        "accent": "#00995d"
+      },
+      "palettePass": true,
+      "min": 44
+    }
+  },
+  {
+    "name": "explore",
+    "args": {
+      "ref": "dt:0a3261fc8c5fb05961952faf"
+    },
+    "bytes": 165,
+    "error": false,
+    "result": {
+      "ref": "dt:5248c2986271fe23044236fc",
+      "reusedColor": true,
+      "tested": 125,
+      "viable": 100,
+      "handoff": {
+        "pad": 16,
+        "gap": 16,
+        "title": 48,
+        "columns": [
+          1,
+          2,
+          3
+        ],
+        "widths": [
+          360,
+          820,
+          1440
+        ]
+      }
+    }
+  },
+  {
+    "name": "measure",
+    "args": {
+      "ref": "dt:5248c2986271fe23044236fc",
+      "stage": "first"
+    },
+    "bytes": 104,
+    "error": false,
+    "result": {
+      "ref": "dt:1a8a95d49237b2345d0d6a1f",
+      "tested": 15,
+      "pass": true,
+      "exceptions": 0,
+      "unexpected": [],
+      "issues": []
+    }
+  },
+  {
+    "name": "measure",
+    "args": {
+      "ref": "dt:1a8a95d49237b2345d0d6a1f",
+      "stage": "final"
+    },
+    "bytes": 104,
+    "error": false,
+    "result": {
+      "ref": "dt:74d72ce9b0617bc3af732c83",
+      "tested": 15,
+      "pass": true,
+      "exceptions": 0,
+      "unexpected": [],
+      "issues": []
+    }
+  },
+  {
+    "name": "verify",
+    "args": {
+      "ref": "dt:74d72ce9b0617bc3af732c83"
+    },
+    "bytes": 54,
+    "error": false,
+    "result": {
+      "pass": true,
+      "passed": 15,
+      "required": 15,
+      "unexpected": 0
+    }
+  },
+  {
+    "name": "measure",
+    "args": {
+      "ref": "dt:74d72ce9b0617bc3af732c83",
+      "stage": "final"
+    },
+    "bytes": 104,
+    "error": false,
+    "result": {
+      "ref": "dt:1a3dc45f17e2a5e70a7fc33c",
+      "tested": 15,
+      "pass": true,
+      "exceptions": 0,
+      "unexpected": [],
+      "issues": []
+    }
+  },
+  {
+    "name": "verify",
+    "args": {
+      "ref": "dt:1a3dc45f17e2a5e70a7fc33c"
+    },
+    "bytes": 54,
+    "error": false,
+    "result": {
+      "pass": true,
+      "passed": 15,
+      "required": 15,
+      "unexpected": 0
+    }
+  }
+]

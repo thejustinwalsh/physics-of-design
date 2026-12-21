@@ -1,0 +1,122 @@
+[
+  {
+    "name": "plan",
+    "args": {
+      "intent": "Night field journal, exact visibility windows, charcoal celestial diagrams and acid-yellow wayfinding. Synthetic supplied interview: rapidly locate a target, save it and plan observing session.",
+      "seed": "#d6ff38",
+      "column": 300,
+      "title": 42,
+      "gap": 14,
+      "min": 44
+    },
+    "bytes": 141,
+    "error": true
+  },
+  {
+    "name": "plan",
+    "args": {
+      "intent": "Night field journal: rapid target finding, observing windows and an acid-yellow celestial atlas.",
+      "seed": "#d6ff38",
+      "column": 300,
+      "title": 42,
+      "gap": 14,
+      "min": 44
+    },
+    "bytes": 264,
+    "error": false,
+    "result": {
+      "ref": "dt:f33c5c39db91ac75929ddf9f",
+      "colors": {
+        "canvas": "#0d1005",
+        "surface": "#1d1f19",
+        "text": "#e3edca",
+        "muted": "#8d9776",
+        "border": "#666b5c",
+        "action": "#d6ff38",
+        "hover": "#bae000",
+        "onAction": "#000000",
+        "focus": "#00b871",
+        "accent": "#00995d"
+      },
+      "palettePass": true,
+      "min": 44
+    }
+  },
+  {
+    "name": "explore",
+    "args": {
+      "ref": "dt:f33c5c39db91ac75929ddf9f"
+    },
+    "bytes": 165,
+    "error": false,
+    "result": {
+      "ref": "dt:ddcd64be6fe867a13d56d329",
+      "reusedColor": true,
+      "tested": 150,
+      "viable": 120,
+      "handoff": {
+        "pad": 12,
+        "gap": 14,
+        "title": 42,
+        "columns": [
+          1,
+          2,
+          3
+        ],
+        "widths": [
+          360,
+          820,
+          1440
+        ]
+      }
+    }
+  },
+  {
+    "name": "measure",
+    "args": {
+      "ref": "dt:ddcd64be6fe867a13d56d329",
+      "stage": "first"
+    },
+    "bytes": 104,
+    "error": false,
+    "result": {
+      "ref": "dt:673807f3052a71a490a68be9",
+      "tested": 15,
+      "pass": true,
+      "exceptions": 0,
+      "unexpected": [],
+      "issues": []
+    }
+  },
+  {
+    "name": "measure",
+    "args": {
+      "ref": "dt:673807f3052a71a490a68be9",
+      "stage": "final"
+    },
+    "bytes": 104,
+    "error": false,
+    "result": {
+      "ref": "dt:d1d81b0ca6e6c018320fd22d",
+      "tested": 15,
+      "pass": true,
+      "exceptions": 0,
+      "unexpected": [],
+      "issues": []
+    }
+  },
+  {
+    "name": "verify",
+    "args": {
+      "ref": "dt:d1d81b0ca6e6c018320fd22d"
+    },
+    "bytes": 54,
+    "error": false,
+    "result": {
+      "pass": true,
+      "passed": 15,
+      "required": 15,
+      "unexpected": 0
+    }
+  }
+]

@@ -15,6 +15,49 @@ echo '{"scenarios":["phone"],"checks":["fits"],"revision":"r2","receipts":[]}' |
 
 The last command intentionally exits 1 because evidence is missing. Invalid requests exit 2. For changing inputs, the runtime entry points below are available independently.
 
+## Compact MCP workflow
+
+After installing the archive, start the stdio server from the app directory. Connect a local MCP client with command node and argument node_modules/@design-theory/spatial/lib/mcp.js. The installed binary is design-theory-mcp. No account or model required. The server offers six tools and a guide at design://guide. Only load details for the current task.
+
+```sh
+export DT_STORE=.local/design-theory
+export DT_BROWSER='{"sources":["App.tsx","data.json"],"required":["phone/atlas"],"search":["phone/atlas"]}'
+npx design-theory-mcp
+```
+
+Omit DT_STORE for session memory. Use a private directory per project for cross-session replay. The store includes design intent and geometry. Keep it out of version control. Omit DT_BROWSER if you only need planning. The host chooses trusted paths. Tools cannot select a URL, script or command. To enable one-call capture, set DT_CAPTURE to a trusted local Node runner such as browser.mjs. The server will execute that file with one stage argument on each design_measure request. Use only with reviewed project code.
+
+1. Start design_plan with intent and seed. Optional mode, widths, minimum column width (column), heading size (title), gap and target size (min) are editable. A ref and changed fields resume a prior brief.
+2. Call design_explore with ref and optional change. It enumerates padding, gaps, heading sizes and feasible one-to-three-column flex layouts, ordered by proximity to the supplied preferences. It uses a four-em heading allowance as a heuristic. Verify actual line breaks. A null handoff means no candidate met these constraints.
+3. Your browser runner writes first/metrics.json and final/metrics.json. Pass ref and stage to design_measure. The server consumes those observations. Without DT_CAPTURE it reads existing files. With DT_CAPTURE it requires a fresh file and unchanged sources. Save each returned reference.
+4. For a failing measurement use design_refine with ref and optional cases. Each case supplies id and controls as in the fold solver below. For a new decision use change instead. Re-render before checking again.
+5. Call design_verify with the current measurement ref. Missing, duplicate, unexpected or stale cases, incomplete checks and unknown primary contrast cannot pass. Checks cover measured fit, reach, minimum target, horizontal overflow, declared UI probes and primary foreground/background at 4.5 to 1.
+6. Use design_inspect with ref and section plan, alternatives, palette, failures, rows, drawing or history. Use offset and limit for detail. An SVG of five vertical spans is available at design://drawing/{hash}/0 using the reference without its dt: prefix.
+
+### UI SDK browser adapter
+
+Create the UI SDK agent before rendering. Limit it to safe test actions. In the browser harness, observeAction uses the mounted controls and a UI SDK input probe. It restores the previous value after checking the rendered effect. Use a synchronous controlled input or wait for app readiness. Also test real keyboard and pointer events. This example assumes the expected result has a stable test id.
+
+```ts
+import { createAgent } from '@ui-sdk/react/agent'
+import { observeAction } from '@design-theory/spatial/ui-sdk'
+
+const agent = createAgent({
+  allow: step => step.label === 'Search sky' && step.action === 'setValue'
+})
+// Mount the app here, then open its atlas at scroll origin.
+const row = await observeAction({
+  id: 'phone/atlas', row: resultRow, action: openButton,
+  targets: [searchField, openButton],
+  probe: {
+    agent, label: 'Search sky', value: 'Orion',
+    expect: () => Boolean(document.querySelector('[data-testid="pick-b"]'))
+  }
+})
+```
+
+Write JSON with revision, min and rows containing those observations. The revision is the lowercase SHA-256 of the source bytes concatenated in DT_BROWSER.sources order. Include every input that affects rendering. Case ids must match the configured matrix exactly. A receipt is a trusted local runner's report. It cannot attest to an untrusted producer or prove aesthetic quality. Gradients and transparent action backgrounds require further checks. See the [ORBIT runner and measured trial](https://github.com/thejustinwalsh/physics-of-design/tree/feat/spatial-sdk/spatial/eval/orbit).
+
 ## Theme generator
 
 ```ts

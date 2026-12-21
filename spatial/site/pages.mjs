@@ -1,3 +1,4 @@
+import { orbitStudy } from './orbit-study.mjs';
 import { pressStudy } from './press-study.mjs';
 import { signalStudy } from './signal-study.mjs';
 import { skillStudy } from './skill-study.mjs';
@@ -344,7 +345,7 @@ async function evidence() {
   );
   return (
     title +
-    '<a class="study-jump" href="#press">New · A print workshop in three editions ↓</a> <br><a class="study-jump" href="#signal">Study 03 · Three live festival timetables ↓</a> <br><a class="study-jump" href="#skill">Study 02 · Does the skill help? ↓</a>' +
+    '<a class="study-jump" href="#orbit">New · Four night sky apps ↓</a> <br><a class="study-jump" href="#press">Study 04 · A print workshop in three editions ↓</a> <br><a class="study-jump" href="#signal">Study 03 · Three live festival timetables ↓</a> <br><a class="study-jump" href="#skill">Study 02 · Does the skill help? ↓</a>' +
     '<section class="garden" id="fits"><div class="flowers">' +
     chart('UI SDK alone', first, 'base') +
     chart('With Design Theory', plus, 'plus') +
@@ -402,6 +403,7 @@ async function evidence() {
     (await skillStudy()) +
     (await signalStudy()) +
     (await pressStudy()) +
+    (await orbitStudy()) +
     link('proof', 'Try the actual panels')
   );
 }

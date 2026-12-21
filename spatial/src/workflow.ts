@@ -1,0 +1,471 @@
+import { z } from 'zod';
+import { createHash } from 'node:crypto';
+import { createTheme } from './theme.js';
+import { createLayout, projectFold } from './layout.js';
+import { solveRole } from './palette.js';
+import { createVerification } from './verify.js';
+
+const size = z.number().min(1).max(100000);
+const id = z.string().trim().min(1).max(120);
+const ids = z
+  .array(id)
+  .min(1)
+  .max(512)
+  .refine((x) => new Set(x).size === x.length);
+const choices = z
+  .object({
+    seed: id,
+    mode: z.enum(['light', 'dark']),
+    intent: z.string().trim().min(1).max(1200),
+    widths: z.array(size).min(1).max(32),
+    column: size,
+    title: size.min(12).max(180),
+    gap: size.max(120),
+    min: size.max(200),
+  })
+  .strict();
+const change = choices.partial();
+const control = z
+  .object({
+    id,
+    current: z.number().nonnegative(),
+    min: z.number().nonnegative(),
+    influence: z.number().nonnegative(),
+    cost: z.number().positive().optional(),
+  })
+  .strict();
+const row = z
+  .object({
+    id,
+    height: size,
+    top: z.number(),
+    bottom: z.number(),
+    crossAxisFits: z.boolean(),
+    reach: z.boolean(),
+    minTarget: z.number().nonnegative(),
+    overflow: z.number().nonnegative(),
+    search: z.boolean().optional(),
+    fg: z.string().optional(),
+    bg: z.string().optional(),
+    insetTop: z.number().optional(),
+    insetBottom: z.number().optional(),
+  })
+  .strict();
+export const receipt = z
+  .object({ revision: id, min: size, rows: z.array(row).min(1).max(512) })
+  .strict();
+export type Receipt = z.infer<typeof receipt>;
+type Plan = z.infer<typeof choices>;
+export const tools = {
+  design_plan: {
+    description:
+      'Start with intent + seed (phrase or hex). Returns roles and target px. Resume by ref with changes only.',
+    schema: change.extend({ ref: id.optional() }).strict(),
+  },
+  design_explore: {
+    description:
+      'Search layout and type options. Return one feasible handoff and counts. Inspect alternatives by ref.',
+    schema: z.object({ ref: id, change: change.optional() }).strict(),
+  },
+  design_measure: {
+    description:
+      'Read a fresh browser capture from the configured local adapter. Return exceptions and a receipt ref.',
+    schema: z
+      .object({ ref: id, stage: z.enum(['first', 'final']).default('final') })
+      .strict(),
+  },
+  design_refine: {
+    description:
+      'Project measured deficits through weighted adjustable dimensions or update a plan. Predictions require remeasurement.',
+    schema: z
+      .object({
+        ref: id,
+        change: change.optional(),
+        cases: z
+          .array(z.object({ id, controls: z.array(control).max(128) }).strict())
+          .max(64)
+          .optional(),
+      })
+      .strict(),
+  },
+  design_verify: {
+    description:
+      'Check the current revision, required screens and recorded checks. Fail closed on unknowns and stale evidence.',
+    schema: z.object({ ref: id }).strict(),
+  },
+  design_inspect: {
+    description:
+      'Read one section of a saved result. Pages are bounded. Use failures or alternatives before opening raw evidence.',
+    schema: z
+      .object({
+        ref: id,
+        section: z.enum([
+          'plan',
+          'palette',
+          'alternatives',
+          'failures',
+          'rows',
+          'history',
+          'drawing',
+        ]),
+        offset: z.number().int().min(0).max(1024).default(0),
+        limit: z.number().int().min(1).max(24).default(5),
+      })
+      .strict(),
+  },
+};
+export type Tool = keyof typeof tools;
+export const digest = (v: unknown) =>
+  createHash('sha256').update(JSON.stringify(v)).digest('hex');
+const defaults = {
+  mode: 'dark',
+  widths: [360, 820, 1440],
+  column: 300,
+  title: 40,
+  gap: 16,
+  min: 44,
+};
+function explore(p: Plan) {
+  const candidates = [];
+  for (const pad of [12, 16, 20, 24, 32])
+    for (const gap of new Set([8, 12, 16, 20, 24, p.gap]))
+      for (const title of new Set(
+        [0.8, 0.9, 1, 1.1, 1.2]
+          .map((n) => Math.max(12, Math.round(p.title * n)))
+          .concat(p.title),
+      )) {
+        const plan = createLayout(
+          [3, 2, 1].map((n) => ({
+            id: String(n),
+            columns: Array(n).fill(p.column),
+            gap,
+          })),
+        );
+        const counts = p.widths.map(
+          (w) => plan(Math.max(0, w - 2 * pad)).choice?.count ?? 0,
+        );
+        const narrow = Math.min(...p.widths) - 2 * pad;
+        // Authored proximity and a conservative heading measure proxy, never a proof of fit.
+        const feasible =
+          counts.every((n) => n > 0) && narrow >= p.min && title <= narrow / 4;
+        const deviation =
+          ((gap - p.gap) / p.gap) ** 2 +
+          ((title - p.title) / p.title) ** 2 +
+          ((pad - p.gap) / p.gap) ** 2;
+        candidates.push({
+          pad,
+          gap,
+          title,
+          columns: counts,
+          feasible,
+          deviation,
+        });
+      }
+  const viable = candidates
+    .filter((c) => c.feasible)
+    .sort((a, b) => a.deviation - b.deviation);
+  return {
+    tested: candidates.length,
+    viable: viable.length,
+    alternatives: viable,
+  };
+}
+function opaque(value?: string) {
+  if (!value) return;
+  if (/^#[a-f0-9]{6}$/i.test(value)) return value;
+  const m = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(value);
+  if (m && m.slice(1).every((c) => +c <= 255))
+    return (
+      '#' +
+      m
+        .slice(1)
+        .map((c) => (+c).toString(16).padStart(2, '0'))
+        .join('')
+    );
+}
+function analyze(r: Receipt, min: number, search: string[]) {
+  return r.rows.map((item) => {
+    const projection = projectFold({ ...item, controls: [] });
+    const fg = opaque(item.fg),
+      bg = opaque(item.bg);
+    const contrast = fg && bg ? solveRole(fg, bg, 4.5) : null;
+    const checks = {
+      fit: projection.status === 'fits',
+      reach: item.reach,
+      target: item.minTarget >= min,
+      overflow: item.overflow === 0,
+      search: item.search ?? (search.includes(item.id) ? null : true),
+      contrast: contrast
+        ? contrast.hex.toLowerCase() === fg!.toLowerCase() && contrast.pass
+        : null,
+    };
+    return {
+      id: item.id,
+      revision: r.revision,
+      checks,
+      slack: projection.slack,
+      repair:
+        checks.contrast === false && contrast?.pass ? contrast.hex : undefined,
+    };
+  });
+}
+type RecordData = {
+  plan: Plan;
+  parent?: string;
+  palette: ReturnType<typeof createTheme>;
+  layout?: ReturnType<typeof explore>;
+  measurement?: Receipt;
+  stage?: 'first' | 'final';
+  analysis?: ReturnType<typeof analyze>;
+  contract?: string;
+};
+export type Store = {
+  get: (ref: string) => RecordData | undefined;
+  put: (ref: string, data: RecordData) => void;
+};
+export function memoryStore(): Store {
+  const m = new Map<string, RecordData>();
+  return {
+    get: (k) => m.get(k),
+    put: (k, v) => {
+      m.set(k, v);
+    },
+  };
+}
+export type Adapter = {
+  read: (stage: 'first' | 'final') => Receipt;
+  revision: () => string;
+  required: string[];
+  search?: string[];
+};
+const geometry = (p: Plan) =>
+  digest([p.widths, p.column, p.title, p.gap, p.min]);
+export function workflow(store = memoryStore(), adapter?: Adapter) {
+  function get(ref: string) {
+    const v = store.get(ref);
+    if (!v || ref !== 'dt:' + digest(v).slice(0, 24))
+      throw Error('Unknown or changed reference');
+    return v;
+  }
+  function save(r: RecordData) {
+    const ref = 'dt:' + digest(r).slice(0, 24);
+    store.put(ref, r);
+    return ref;
+  }
+  if (adapter?.search?.some((id) => !adapter.required.includes(id)))
+    throw Error('Search must reference a required case');
+  const contract = adapter
+    ? digest([ids.parse(adapter.required), adapter.search ?? []])
+    : undefined;
+  const checked = (r: RecordData) => {
+    if (
+      !adapter ||
+      !r.measurement ||
+      !r.analysis ||
+      !r.stage ||
+      r.contract !== contract
+    )
+      throw Error('Measure with the current adapter first');
+    if (
+      adapter.revision() !== r.measurement.revision ||
+      digest(receipt.parse(adapter.read(r.stage))) !== digest(r.measurement)
+    )
+      throw Error('Stale capture. Measure current source again.');
+    return createVerification(adapter.required, [
+      'fit',
+      'reach',
+      'target',
+      'overflow',
+      'search',
+      'contrast',
+    ])(r.measurement.revision, r.analysis);
+  };
+  return function call(name: Tool, raw: unknown): unknown {
+    if (!Object.hasOwn(tools, name)) throw Error('Unknown tool');
+    const args = tools[name].schema.parse(raw);
+    const prev = args.ref ? get(args.ref) : undefined;
+    if (
+      name === 'design_plan' ||
+      name === 'design_explore' ||
+      (name === 'design_refine' && 'change' in args && args.change)
+    ) {
+      if ('cases' in args && args.cases)
+        throw Error('Change plans separately from projecting measurements');
+      const { ref } = args;
+      const delta =
+        name === 'design_plan'
+          ? change.parse(
+              Object.fromEntries(
+                Object.entries(args).filter(([k]) => k !== 'ref'),
+              ),
+            )
+          : (tools.design_explore.schema.parse(args).change ?? {});
+      const p = choices.parse({
+        ...defaults,
+        ...prev?.plan,
+        ...delta,
+      });
+      const reuseColor =
+        prev && prev.plan.seed === p.seed && prev.plan.mode === p.mode;
+      const palette = reuseColor
+        ? prev.palette
+        : createTheme(p.seed, { mode: p.mode });
+      const reuseLayout = !!prev?.layout && geometry(prev.plan) === geometry(p);
+      const layout = reuseLayout
+        ? prev!.layout
+        : name === 'design_plan'
+          ? undefined
+          : explore(p);
+      const next = { parent: ref, plan: p, palette, layout };
+      const result = {
+        ref: save(next),
+        ...(reuseColor
+          ? { reusedColor: true }
+          : { colors: palette.tokens, palettePass: palette.pass }),
+        ...(p.min !== prev?.plan.min ? { min: p.min } : {}),
+      };
+      if (!layout) return result;
+      if (reuseLayout) return { ...result, reusedLayout: true };
+      const c = layout.alternatives[0];
+      return {
+        ...result,
+        tested: layout.tested,
+        viable: layout.viable,
+        handoff: c
+          ? {
+              pad: c.pad,
+              gap: c.gap,
+              title: c.title,
+              columns: c.columns,
+              widths: p.widths,
+            }
+          : null,
+      };
+    }
+    if (!prev) throw Error('Start with design_plan');
+    if (name === 'design_measure') {
+      if (!adapter) throw Error('Configure a browser receipt adapter');
+      const { stage } = tools.design_measure.schema.parse(args);
+      const m = receipt.parse(adapter.read(stage));
+      if (m.revision !== adapter.revision())
+        throw Error('Stale browser receipt');
+      const analysis = analyze(
+        m,
+        Math.max(prev.plan.min, m.min),
+        adapter.search ?? [],
+      );
+      const next = {
+        ...prev,
+        parent: args.ref,
+        stage,
+        measurement: m,
+        analysis,
+        contract,
+      };
+      const gate = checked(next);
+      const failures = gate.results.filter((v) => v.status !== 'pass');
+      return {
+        ref: save(next),
+        tested: m.rows.length,
+        pass: gate.pass,
+        exceptions: failures.length,
+        unexpected: gate.unexpected.slice(0, 5),
+        issues: failures.slice(0, 5).map((v) => {
+          const a = analysis.find((x) => x.id === v.id);
+          return [
+            v.id,
+            v.status,
+            ...v.failed,
+            ...v.unknown,
+            ...(a && a.slack < 0 ? [Math.ceil(-a.slack)] : []),
+          ];
+        }),
+      };
+    }
+    if (name === 'design_verify') {
+      const g = checked(prev);
+      return {
+        pass: g.pass,
+        passed: g.results.filter((v) => v.status === 'pass').length,
+        required: g.results.length,
+        unexpected: g.unexpected.length,
+        ...(!g.pass ? { inspect: 'failures' } : {}),
+      };
+    }
+    if (name === 'design_refine') {
+      const a = tools.design_refine.schema.parse(args);
+      const g = checked(prev);
+      const inputs = new Map(a.cases?.map((c) => [c.id, c.controls]));
+      if (
+        inputs.size !== (a.cases?.length ?? 0) ||
+        [...inputs.keys()].some(
+          (k) => !prev.measurement!.rows.some((r) => r.id === k),
+        )
+      )
+        throw Error('Unknown or duplicate case');
+      return {
+        requiresMeasurement: true,
+        pass: g.pass,
+        proposals: prev
+          .measurement!.rows.filter((r) =>
+            inputs.size
+              ? inputs.has(r.id)
+              : g.results.some((v) => v.id === r.id && v.status !== 'pass'),
+          )
+          .slice(0, 8)
+          .map((item) => {
+            const x = projectFold({
+              ...item,
+              controls: inputs.get(item.id) ?? [],
+            });
+            const issues = g.results.find((v) => v.id === item.id);
+            return {
+              id: item.id,
+              geometry: x.status,
+              reason: x.reason,
+              values: x.values,
+              ink: prev.analysis!.find((v) => v.id === item.id)?.repair,
+              check: issues
+                ? [...issues.failed, ...issues.unknown]
+                : ['unexpected'],
+            };
+          }),
+      };
+    }
+    const { section, offset, limit } = tools.design_inspect.schema.parse(args);
+    if (section === 'plan') return prev.plan;
+    if (section === 'palette')
+      return {
+        tokens: prev.palette.tokens,
+        pass: prev.palette.pass,
+        checks: prev.palette.checks.slice(offset, offset + limit),
+      };
+    if (section === 'history') {
+      const path: string[] = [];
+      let ref = args.ref;
+      while (ref && path.length < offset + limit) {
+        path.push(ref);
+        ref = get(ref).parent;
+      }
+      return path.slice(offset);
+    }
+    if (section === 'alternatives')
+      return prev.layout?.alternatives.slice(offset, offset + limit) ?? [];
+    const g = checked(prev);
+    if (section === 'failures')
+      return [
+        ...g.results.filter((v) => v.status !== 'pass'),
+        ...g.unexpected.map((id) => ({ id, status: 'unexpected' })),
+      ].slice(offset, offset + limit);
+    const rows = prev.measurement!.rows.slice(offset, offset + limit);
+    if (section === 'drawing')
+      return rows.map((r) => ({
+        id: r.id,
+        axis: 'vertical px',
+        viewport: [0, r.height],
+        action: [r.top, r.bottom],
+        slack: r.height - (r.insetBottom ?? 0) - r.bottom,
+      }));
+    return rows;
+  };
+}

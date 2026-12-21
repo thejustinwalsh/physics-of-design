@@ -2124,3 +2124,7 @@ th:first-child {
  .lineup {flex-direction: column; gap: 36px;}
  .lineup article {width: 100%; max-width: 390px; margin: auto;}
 }
+@media (min-width:741px) and (max-width:1180px) {
+  .orbit-lineup { flex-wrap:wrap }
+  .orbit-lineup article { flex: 1 1 43% }
+}

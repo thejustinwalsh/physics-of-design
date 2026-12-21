@@ -128,6 +128,17 @@ for (const engine of process.env.CHROMIUM_ONLY
           await page.locator('.study-jump[href="#press"]').click();
           assert.equal(await page.locator('#press .lineup img').count(), 3);
           assert.match(await page.locator('#press').innerText(), /849,927/);
+          await page.locator('.study-jump[href="#orbit"]').click();
+          assert.equal(await page.locator('#orbit .lineup img').count(), 4);
+          const orbit = await page.request.get(root + 'orbit-results.txt');
+          assert.deepEqual(
+            (await orbit.json()).report,
+            JSON.parse(await readFile('eval/orbit/report.json')),
+          );
+          for (const href of await page
+            .locator('#orbit .lineup a')
+            .evaluateAll((links) => links.map((a) => a.href)))
+            assert.ok((await page.request.get(href)).ok());
           const press = await page.request.get(root + 'press-data.txt');
           assert.deepEqual(
             (await press.json()).usage,
@@ -221,7 +232,7 @@ for (const engine of process.env.CHROMIUM_ONLY
         const count = await blocks.count();
         assert.equal(
           count,
-          { guide: 5, docs: 8, proof: 1, index: 10 }[name] ?? 0,
+          { guide: 5, docs: 10, proof: 1, index: 10 }[name] ?? 0,
         );
         if (count) {
           assert.equal(

@@ -51,6 +51,10 @@
     "./theme": {
       "types": "./lib/theme.d.ts",
       "import": "./lib/theme.js"
+    },
+    "./ui-sdk": {
+      "types": "./lib/ui-sdk.d.ts",
+      "import": "./lib/ui-sdk.js"
     }
   },
   "scripts": {
@@ -62,7 +66,7 @@
     "test:site": "node test/site.mjs",
     "prepack": "tsc",
     "test:pages": "node test/pages.mjs",
-    "verify": "npm run check && npm test && npm run build && node test/fold-browser.mjs && node eval/sol/page.mjs && npm run test:pages && npm run test:site"
+    "verify": "npm run check && npm test && npm run build && node test/fold-browser.mjs && node test/ui-sdk.mjs && node test/live-mcp.mjs && node eval/sol/page.mjs && npm run test:pages && npm run test:site"
   },
   "peerDependencies": {
     "@ui-sdk/core": "0.1.0-beta.26",
@@ -71,6 +75,7 @@
     "react-dom": "^19.2.0"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "colorjs.io": "^0.7.1",
     "zod": "^4.6.7"
   },
@@ -97,6 +102,7 @@
     "typescript": "5.9.3"
   },
   "bin": {
-    "design-theory": "./lib/cli.js"
+    "design-theory": "./lib/cli.js",
+    "design-theory-mcp": "./lib/mcp.js"
   }
 }
