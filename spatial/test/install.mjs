@@ -47,3 +47,4 @@ return React.createElement('main',{ref},'demo');
 if(renderToString(React.createElement(App))!=='<main>demo</main>')throw Error('SSR failed');
 `);
 console.log('Clean imports: core alone, React SSR without UI SDK');
+await (await import('./activation.mjs')).activation(cwd);

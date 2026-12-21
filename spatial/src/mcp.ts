@@ -29,24 +29,45 @@ import {
 } from './workflow.js';
 
 const root = process.cwd();
-const path = process.env.DT_STORE;
+const path = process.env.DT_STORE ?? '.design-theory';
 function disk(dir: string): Store {
-  mkdirSync(dir, { recursive: true, mode: 0o700 });
+  function write(p: string, value: string) {
+    mkdirSync(dir, { recursive: true, mode: 0o700 });
+    if (!existsSync(join(dir, '.gitignore'))) {
+      try {
+        writeFileSync(join(dir, '.gitignore'), '*\n', {
+          flag: 'wx',
+          mode: 0o600,
+        });
+      } catch (e) {
+        if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e;
+      }
+    }
+    const tmp = p + '.' + randomUUID();
+    writeFileSync(tmp, value, { mode: 0o600, flag: 'wx' });
+    renameSync(tmp, p);
+  }
+  const head = (key: string) =>
+    join(dir, 'surface-' + createHash('sha256').update(key).digest('hex'));
   function file(key: string) {
     if (!/^dt:[a-f0-9]{24}$/.test(key)) throw Error('Invalid reference');
     return join(dir, key.slice(3) + '.json');
   }
   return {
+    latest(key) {
+      const p = head(key);
+      return existsSync(p) ? readFileSync(p, 'utf8') : undefined;
+    },
+    remember(key, ref) {
+      write(head(key), ref);
+    },
     get(key) {
       const p = file(key);
       if (!existsSync(p)) return;
       return JSON.parse(readFileSync(p, 'utf8'));
     },
     put(key, data) {
-      const p = file(key),
-        tmp = p + '.' + randomUUID();
-      writeFileSync(tmp, JSON.stringify(data), { mode: 0o600 });
-      renameSync(tmp, p);
+      write(file(key), JSON.stringify(data));
     },
   };
 }
@@ -77,7 +98,10 @@ function browser(): Adapter | undefined {
   };
 }
 const adapter = browser();
-const run = workflow(path ? disk(resolve(root, path)) : undefined, adapter);
+const run = workflow(
+  path && path !== ':memory:' ? disk(resolve(root, path)) : undefined,
+  adapter,
+);
 const runner = process.env.DT_CAPTURE;
 let active = false;
 async function capture(args: unknown, signal: AbortSignal) {
@@ -124,7 +148,16 @@ async function capture(args: unknown, signal: AbortSignal) {
     active = false;
   }
 }
-const server = new McpServer({ name: 'design-theory', version: '0.1.0' });
+const server = new McpServer(
+  { name: 'design-theory', version: '0.1.0' },
+  {
+    instructions:
+      'For UI creation, redesign, responsive layout, color or typography, start design_plan with a stable surface. Use design_explore unless a handoff was restored. Skip unrelated tasks.' +
+      (!adapter
+        ? ' Browser adapter absent. Check the rendered UI independently.'
+        : ' Measure before verification.'),
+  },
+);
 server.registerResource(
   'guide',
   'design://guide',
@@ -179,9 +212,11 @@ for (const name of Object.keys(tools) as Tool[]) {
     name,
     {
       description:
-        name === 'design_measure' && runner
-          ? 'Run the host-configured browser capture for first or final and return fresh exceptions by ref.'
-          : spec.description,
+        !adapter && (name === 'design_measure' || name === 'design_verify')
+          ? 'Unavailable without DT_BROWSER. Use independent browser checks.'
+          : name === 'design_measure' && runner
+            ? 'Run the host-configured browser capture for first or final and return fresh exceptions by ref.'
+            : spec.description,
       inputSchema: spec.schema,
       annotations: { openWorldHint: false, destructiveHint: false },
     },
@@ -191,7 +226,21 @@ for (const name of Object.keys(tools) as Tool[]) {
           await capture(args, extra.signal);
         return {
           content: [
-            { type: 'text' as const, text: JSON.stringify(run(name, args)) },
+            {
+              type: 'text' as const,
+              text: JSON.stringify(
+                name === 'design_plan'
+                  ? {
+                      ...(run(name, args) as object),
+                      browser: !adapter
+                        ? 'external'
+                        : runner
+                          ? 'capture'
+                          : 'receipts',
+                    }
+                  : run(name, args),
+              ),
+            },
           ],
         };
       } catch (e) {

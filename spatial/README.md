@@ -2,6 +2,14 @@
 
 Use Design Theory in an existing React app, a different web framework or a build script. Install the downloaded archive with `npm install ./design-theory-spatial-0.1.0.tgz`. The core and CLI work without React or UI SDK. Generated CSS needs no client library. Browser measurement requires a DOM. Pure calculations can take measurements from other renderers, including React Native, which needs its own measurement adapter.
 
+### Default agent setup
+
+Design Theory is the toolkit. MCP connects an agent to its six tools. Memory saves named decisions locally. The “MCP + memory” trial used an earlier version of this workflow.
+
+For Codex run `npx design-theory init` once from the project containing the installed package. It adds the MCP server to .codex/config.toml, a routing rule to AGENTS.md and the skill to .agents/skills/design-theory. It preserves existing instructions and stops on conflicting entries. No global settings change. Open a new Codex session in the trusted project. Run `npx design-theory doctor` to check the files and `codex mcp get design-theory` to check client discovery. Neither check proves model adoption. Look for a real design_plan call in the session.
+
+Ask for the design in ordinary language. For example, “Build a responsive museum ticket page with a warm red accent and a clear booking action.” Later ask “Keep the ticket layout and change the accent to violet.” The project instructions direct the agent to reopen the same surface. Other MCP clients can use the stdio command below and the packaged skill. For SDK-only use, skip init.
+
 ### Plain React
 
 Use React 19.2 for the optional hooks. This example keeps the same button mounted across reflows. Define each arrangement in your own CSS. For example, use a flex row for wide and a column for stacked.
@@ -44,16 +52,15 @@ The last command intentionally exits 1 because evidence is missing. Invalid requ
 After installing the archive, start the stdio server from the app directory. Connect a local MCP client with command node and argument node_modules/@design-theory/spatial/lib/mcp.js. The installed binary is design-theory-mcp. No account or model required. The server offers six tools and a guide at design://guide. Only load details for the current task.
 
 ```sh
-export DT_STORE=.local/design-theory
 export DT_BROWSER='{"sources":["App.tsx","data.json"],"required":["phone/atlas"],"search":["phone/atlas"]}'
 npx design-theory-mcp
 ```
 
-Omit DT_STORE for session memory. Use a private directory per project for cross-session replay. The store includes design intent and geometry. Keep it out of version control. Omit DT_BROWSER if you only need planning. The host chooses trusted paths. Tools cannot select a URL, script or command. To enable one-call capture, set DT_CAPTURE to a trusted local Node runner such as browser.mjs. The server will execute that file with one stage argument on each design_measure request. Use only with reviewed project code.
+The server stores local decisions under .design-theory in the project on first use. Set DT_STORE to a private directory for a custom location or :memory: for a disposable session. The store includes design intent and geometry. Keep it out of version control. Omit DT_BROWSER if you only need planning. The host chooses trusted paths. Tools cannot select a URL, script or command. To enable one-call capture, set DT_CAPTURE to a trusted local Node runner such as browser.mjs. The server will execute that file with one stage argument on each design_measure request. Use only with reviewed project code.
 
-1. Start design_plan with intent and seed. Optional mode, widths, minimum column width (column), heading size (title), gap and target size (min) are editable. A ref and changed fields resume a prior brief.
-2. Call design_explore with ref and optional change. It enumerates padding, gaps, heading sizes and feasible one-to-three-column flex layouts, ordered by proximity to the supplied preferences. It uses a four-em heading allowance as a heuristic. Verify actual line breaks. A null handoff means no candidate met these constraints.
-3. Your browser runner writes first/metrics.json and final/metrics.json. Pass ref and stage to design_measure. The server consumes those observations. Without DT_CAPTURE it reads existing files. With DT_CAPTURE it requires a fresh file and unchanged sources. Save each returned reference.
+1. Start design_plan with a stable surface slug, intent and seed. Reopen by surface and only changed values. Use fresh with a full brief for a deliberate reset. Supply a ref instead of surface to use an exact result. Unnamed calls require an explicit ref for reuse. Named memory tracks the latest plan or exploration. It never restores a verification pass. Optional mode, widths, minimum column width (column), heading size (title), gap and target size (min) are editable. A ref and changed fields resume a prior brief.
+2. If a handoff was restored, use it directly. Otherwise call design_explore with ref and optional change. It enumerates padding, gaps, heading sizes and feasible one-to-three-column flex layouts, ordered by proximity to the supplied preferences. It uses a four-em heading allowance as a heuristic. Verify actual line breaks. A null handoff means no candidate met these constraints.
+3. The plan reports browser support. For external, use independent browser checks and disclose that MCP verification is unavailable. For receipts or capture, your browser runner writes first/metrics.json and final/metrics.json. Pass ref and stage to design_measure. The server consumes those observations. Without DT_CAPTURE it reads existing files. With DT_CAPTURE it requires a fresh file and unchanged sources. Save each returned reference.
 4. For a failing measurement use design_refine with ref and optional cases. Each case supplies id and controls as in the fold solver below. For a new decision use change instead. Re-render before checking again.
 5. Call design_verify with the current measurement ref. Missing, duplicate, unexpected or stale cases, incomplete checks and unknown primary contrast cannot pass. Checks cover measured fit, reach, minimum target, horizontal overflow, declared UI probes and primary foreground/background at 4.5 to 1.
 6. Use design_inspect with ref and section plan, alternatives, palette, failures, rows, drawing or history. Use offset and limit for detail. An SVG of five vertical spans is available at design://drawing/{hash}/0 using the reference without its dt: prefix.

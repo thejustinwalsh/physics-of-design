@@ -207,11 +207,11 @@ export async function pages(markdown, samples) {
     intro(
       'III / Field guide',
       'From a seed to<br><em>shipped CSS.</em>',
-      'Use the CLI to decide once at build time. Add the React hooks only where the answer changes with the rendered page.',
+      'Design Theory is the toolkit. MCP connects your agent to it. Memory keeps the decisions for your next session.',
     ) +
-      '<article class="manual guide-body"><h2>01 / Install locally</h2><p>Start with any web project. <a href="./design-theory-spatial-0.1.0.tgz" download>Download the package</a> into your project directory, then run this command. The core runs without React. In a React 19.2 app you can also use the hooks. Try the <a href="./night-signal.html">plain React demo</a> with no UI SDK installed.</p>' +
+      '<article class="manual guide-body"><h2>01 / Install locally</h2><p>Start in your project root. <a href="./design-theory-spatial-0.1.0.tgz" download>Download the package</a> into your project directory, then run this command. The second command configures Codex for this project and adds the skill. Skip it if you only want the SDK. In a React 19.2 app you can also use the hooks. Try the <a href="./night-signal.html">plain React demo</a> with no UI SDK installed.</p>' +
       (await code(samples.install)) +
-      '<h2>02 / Give the agent a brief</h2><blockquote>Build a seed catalogue for a botanical garden. Use poppy and meadow greens. Keep the label legible on light and dark surfaces. Test long names at 320, 543, 544 and 768 px. Show me the measurements.</blockquote><p>Point your coding agent at the <a href="./agent.txt">included skill</a>. Ask it to save the audit before choosing colors. A phrase uses a local dictionary or a stable fallback. A CSS color gives direct control.</p>' +
+      '<h2>02 / Give the agent a brief</h2><blockquote>Build a seed catalogue for a botanical garden. Use poppy and meadow greens. Keep the label legible on light and dark surfaces. Test long names at 320, 543, 544 and 768 px. Show me the measurements.</blockquote><p>Open a new Codex session in the trusted project and give it the brief above. Look for design_plan and design_explore in the tool trace. Ask for a violet accent next. The same surface can recover its layout without a new search. See the <a href="./agent.txt">skill</a> and <a href="./docs.html">setup checks</a>.</p><p>For a standalone CSS export, run these commands. A phrase uses a local dictionary or a stable fallback. A CSS color gives direct control.</p>' +
       (await code({
         lang: 'sh',
         source:

@@ -1,15 +1,15 @@
 ---
 name: design-theory
-description: Fit the first useful action on screen, audit color and measure responsive web layouts with the installed Design Theory SDK.
+description: Use when building, styling, redesigning or fixing an app, website, dashboard, landing page or component, including responsive layout, typography, palette and accessibility work. Skip unrelated tasks.
 ---
 
-Start with the brief. Identify the first **complete usable action**, not just the hero or button. Design for the user's actual window height as well as width. Preserve expressiveness and content.
+Read the product brief and DESIGN.md when present. Preserve art direction, real content and the existing stack. Identify the primary task and its complete usable action.
 
-When the Design Theory MCP server is connected, start with design_plan using intent and seed. Supply only relevant changes on a saved ref. Run design_explore for layout proposals. A handoff uses ordered widths and column counts, padding, gap and title size in CSS px. Keep the art direction. A null handoff calls for different constraints.
+Use Design Theory over MCP by default. Before editing, call design_plan with a stable lowercase surface slug such as ticket-page, intent and seed (color or phrase). On revisions send the same surface and only changed fields. Use fresh only for an intentional reset. A ref alone branches from a known decision. Run design_explore with the returned ref unless a handoff was restored. The handoff gives widths, flex columns, padding, gap and title size in CSS px. Reflow if no handoff fits. Inspect palette or alternatives only when needed. Avoid pasting raw receipts. Never treat a plan as a measurement.
 
 Use the existing stack. Core math and generated CSS are framework-independent. In React DOM use useArrangement from /react for live reflow only when needed. Mark the primary data-action and any fixed data-bottom-bar. Supply authored modes in preference order and a changing task identity. For measured alternatives, call design_explore with ref and arrangements (id, height, top, bottom, crossAxisFits, overflow in px, minTarget in px, clear from hit tests). Render each mode separately first. A null choice needs reflow or scrolling. UI SDK is optional.
 
-Capture first and final renders through the project browser adapter. If design_measure advertises automatic capture, skip the separate browser command. Use design_measure with the plan or layout ref and stage. Inspect exceptions only. Use design_refine with a measurement ref and adjustable cases for geometric failures, then render again. Run design_verify on the latest measurement ref. For detail request one design_inspect section by ref. A five-case vertical diagram is available at design://drawing/{hash}/0 using the part after dt:. Preserve the final ref for revisions. Avoid pasting screenshots or receipts that add no evidence. Skip redundant CLI checks.
+The plan reports browser capability. For external, test in the available browser and disclose that MCP verification is unavailable. For receipts, run the project browser adapter before design_measure. For capture, call design_measure directly. Use the decision ref and stage first or final. Run design_refine on measured failures, render again, then design_verify on the latest measurement ref. Use design_inspect for exceptions. Save the final ref with the reported results. A revision always needs new renderer checks.
 
 Without MCP, when the brief requires an action before scrolling, run the installed fold solver on the first real render and again after changes. Use the supplied browser measurements if present. For example, if the harness writes first/fold.json, run:
 

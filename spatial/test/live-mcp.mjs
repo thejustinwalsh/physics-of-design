@@ -42,6 +42,7 @@ try {
     intent: 'Search the sky',
     seed: '#d6ff38',
   });
+  assert.equal(plan.browser,'capture');
   const layout = await call('explore', { ref: plan.ref });
   const measured = await call('measure', { ref: layout.ref, stage: 'first' });
   assert.equal(measured.tested, 15);

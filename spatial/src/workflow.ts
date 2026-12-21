@@ -73,8 +73,17 @@ type Plan = z.infer<typeof choices>;
 export const tools = {
   design_plan: {
     description:
-      'Start with intent + seed (phrase or hex). Returns roles and target px. Resume by ref with changes only.',
-    schema: change.extend({ ref: id.optional() }).strict(),
+      'Start UI work here. Name a stable surface, supply intent + seed on first use. Reopen by surface with only changes. Use fresh to reset.',
+    schema: change
+      .extend({
+        ref: id.optional(),
+        surface: z
+          .string()
+          .regex(/^[a-z0-9][a-z0-9._-]{0,63}$/)
+          .optional(),
+        fresh: z.boolean().optional(),
+      })
+      .strict(),
   },
   design_explore: {
     description:
@@ -230,6 +239,7 @@ function analyze(r: Receipt, min: number, search: string[]) {
   });
 }
 type RecordData = {
+  surface?: string;
   plan: Plan;
   parent?: string;
   palette: ReturnType<typeof createTheme>;
@@ -240,12 +250,19 @@ type RecordData = {
   contract?: string;
 };
 export type Store = {
+  latest: (surface: string) => string | undefined;
+  remember: (surface: string, ref: string) => void;
   get: (ref: string) => RecordData | undefined;
   put: (ref: string, data: RecordData) => void;
 };
 export function memoryStore(): Store {
   const m = new Map<string, RecordData>();
+  const heads = new Map<string, string>();
   return {
+    latest: (k) => heads.get(k),
+    remember: (k, v) => {
+      heads.set(k, v);
+    },
     get: (k) => m.get(k),
     put: (k, v) => {
       m.set(k, v);
@@ -270,6 +287,7 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
   function save(r: RecordData) {
     const ref = 'dt:' + digest(r).slice(0, 24);
     store.put(ref, r);
+    if (r.surface && !r.measurement) store.remember(r.surface, ref);
     return ref;
   }
   if (adapter?.search?.some((id) => !adapter.required.includes(id)))
@@ -303,7 +321,18 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
   return function call(name: Tool, raw: unknown): unknown {
     if (!Object.hasOwn(tools, name)) throw Error('Unknown tool');
     const args = tools[name].schema.parse(raw);
-    const prev = args.ref ? get(args.ref) : undefined;
+    const start =
+      name === 'design_plan' ? tools.design_plan.schema.parse(args) : undefined;
+    if (start?.ref && (start.surface || start.fresh))
+      throw Error('Choose either an explicit ref or a named surface');
+    const resumed =
+      start?.surface && !start.fresh ? store.latest(start.surface) : undefined;
+    const from = args.ref ?? resumed;
+    const prev = from ? get(from) : undefined;
+    if (resumed && prev?.surface !== start?.surface)
+      throw Error('Changed surface pointer');
+    if (start && !prev && (!start.intent || !start.seed))
+      throw Error('New surface. Supply intent and seed.');
     if (
       name === 'design_explore' &&
       prev &&
@@ -327,12 +356,14 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
     ) {
       if ('cases' in args && args.cases)
         throw Error('Change plans separately from projecting measurements');
-      const { ref } = args;
+      const ref = from;
       const delta =
         name === 'design_plan'
           ? change.parse(
               Object.fromEntries(
-                Object.entries(args).filter(([k]) => k !== 'ref'),
+                Object.entries(args).filter(
+                  ([k]) => !['ref', 'surface', 'fresh'].includes(k),
+                ),
               ),
             )
           : (tools.design_explore.schema.parse(args).change ?? {});
@@ -352,21 +383,26 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
         : name === 'design_plan'
           ? undefined
           : explore(p);
-      const next = { parent: ref, plan: p, palette, layout };
+      const surface = start?.surface ?? prev?.surface;
+      const next = { surface, parent: ref, plan: p, palette, layout };
+      // A named reopen is a read. Do not grow history or carry verification forward.
+      const unchanged = resumed && prev && digest(prev.plan) === digest(p);
       const result = {
-        ref: save(next),
+        ref: unchanged ? resumed : save(next),
+        ...(resumed ? { resumed: true } : {}),
         ...(reuseColor
           ? { reusedColor: true }
           : { colors: palette.tokens, palettePass: palette.pass }),
         ...(p.min !== prev?.plan.min ? { min: p.min } : {}),
       };
       if (!layout) return result;
-      if (reuseLayout) return { ...result, reusedLayout: true };
+      if (reuseLayout && !resumed) return { ...result, reusedLayout: true };
       const c = layout.alternatives[0];
       return {
         ...result,
-        tested: layout.tested,
-        viable: layout.viable,
+        ...(reuseLayout
+          ? { reusedLayout: true }
+          : { tested: layout.tested, viable: layout.viable }),
         handoff: c
           ? {
               pad: c.pad,

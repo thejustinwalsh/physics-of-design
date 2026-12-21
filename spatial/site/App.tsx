@@ -534,9 +534,9 @@ function App() {
           <article>
             <h3>In your build</h3>
             <p>
-              Ask an agent to generate a theme, compare layouts or check
-              measurements. Ship the CSS. Your visitors load no library for
-              these decisions.
+              Design Theory gives your agent six tools through MCP. It saves
+              choices in your project so the next session can pick up where
+              you left off. Ship the CSS without a client library.
             </p>
             <Sample name="generate" />
           </article>
@@ -567,7 +567,7 @@ function App() {
         <h2>
           Start <em>growing.</em>
         </h2>
-        <p>Use the core anywhere. Add React hooks or UI SDK probes as needed.</p>
+        <p>Connect your agent with MCP. React and UI SDK are optional.</p>
         <a className="primary" download href={archive}>
           Download SDK ↓
         </a>

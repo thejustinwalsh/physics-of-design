@@ -176,7 +176,8 @@ test('real stdio discovery, immutable persistent refs, failure isolation and cha
   try {
     let ref;
     await session(true, async (call) => {
-      const p = await call('plan', brief);
+      const p = await call('plan', { ...brief, surface: 'atlas' });
+      assert.equal(p.browser, 'receipts');
       const l = await call('explore', { ref: p.ref });
       ref = (await call('measure', { ref: l.ref })).ref;
     });
@@ -186,6 +187,12 @@ test('real stdio discovery, immutable persistent refs, failure isolation and cha
     await session(true, async (call) => {
       assert.equal((await call('verify', { ref })).pass, true);
       await call('drawing', { ref });
+      const reopened = await call('plan', { surface: 'atlas' });
+      assert.equal(reopened.reusedLayout, true);
+      assert.match(
+        await call('verify', { ref: reopened.ref }, true),
+        /Measure/,
+      );
       await writeFile(join(dir, 'file'), 'y');
       assert.match(await call('verify', { ref }, true), /Stale/);
       await call('inspect', { ref: '../../file', section: 'rows' }, true);

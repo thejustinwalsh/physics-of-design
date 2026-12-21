@@ -10,7 +10,14 @@ const read = async () => {
   return JSON.parse(body);
 };
 try {
-  if (command === 'theme') {
+  if (command === 'init' || command === 'doctor') {
+    if (args.length)
+      throw Error('Run design-theory init or doctor in the project directory');
+    const { setup } = await import('./setup.js');
+    const result = setup(command === 'doctor');
+    console.log(JSON.stringify(result));
+    if (!result.ready) process.exitCode = 1;
+  } else if (command === 'theme') {
     const [seed, ...flags] = args;
     if (!seed || flags.some((k) => !['--dark', '--css', '--high'].includes(k)))
       throw Error(
@@ -39,7 +46,7 @@ try {
     if (!result.pass) process.exitCode = 1;
   } else
     throw Error(
-      'Use theme "seed" [--css] [--dark] [--high], layout, fold or verify (JSON stdin)',
+      'Use init, doctor, theme "seed" [--css] [--dark] [--high], layout, fold or verify (JSON stdin)',
     );
 } catch (error) {
   console.error((error as Error).message);

@@ -33,6 +33,6 @@
   },
   "install": {
     "lang": "sh",
-    "source": "npm install ./design-theory-spatial-0.1.0.tgz"
+    "source": "npm install ./design-theory-spatial-0.1.0.tgz\nnpx design-theory init"
   }
 }

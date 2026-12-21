@@ -7,7 +7,7 @@ const root = process.env.SITE || 'http://127.0.0.1:4177/';
 const samples = JSON.parse(await readFile('site/samples.json'));
 assert.equal(
   samples.install.source,
-  'npm install ./design-theory-spatial-0.1.0.tgz',
+  'npm install ./design-theory-spatial-0.1.0.tgz\nnpx design-theory init',
 );
 const records = [];
 for (const engine of process.env.CHROMIUM_ONLY
