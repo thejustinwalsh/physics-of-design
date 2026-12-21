@@ -83,18 +83,30 @@ wire('extent', ' px', (extent) => {
         result.predicted[0].end +
         ' px';
 });
+import { typeStyles } from '../src/type.ts';
+const direction = byId('type-direction');
+direction.addEventListener('change', fit);
 const trial = byId('trial');
 function fit() {
   if (!trial.clientWidth) return;
-  const r = fitText(trial, { min: 16, max: 86, lines: 2 });
-  trial.style.fontSize = r.size + 'px';
+  const r = fitText(trial, {
+    min: 16,
+    max: 86,
+    lines: 2,
+    rhythm: { density: direction.value.toLowerCase(), weight: 400 },
+  });
+  Object.assign(trial.style, typeStyles(r.rhythm).title);
   byId('type-note').textContent =
     r.size +
     ' px · ' +
     r.lines +
     (r.lines === 1 ? ' line · ' : ' lines · ') +
     r.trials.length +
-    ' sizes measured';
+    ' sizes measured · ' +
+    r.rhythm.trackingEm +
+    'em tracking · ' +
+    r.rhythm.leading +
+    '× leading';
 }
 wire('measure', '%', (width) => {
   trial.style.width = width + '%';

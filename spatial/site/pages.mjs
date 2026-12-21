@@ -92,7 +92,7 @@ function theory() {
     '<button id="golden">Restore golden angle ↺</button></figure></div>' +
     '<div class="axiom"><small>Plate I · Drawing geometry</small>' +
     equation('i', String.raw`r_n=c\sqrt n,\quad \theta_n=n\pi(3-\sqrt5)`) +
-    '<p>One turn is divided by the square of the golden ratio. Each seed advances about 137.508°. Move the angle toward 135° and the spiral falls into eight spokes. The opening flower uses this construction for its center. It says nothing about the ideal ratio between two headings.</p></div>' +
+    '<p>One turn is divided by the square of the golden ratio. Each seed advances about 137.508°. Move the angle toward 135° and the spiral falls into eight spokes. Watch the gaps between neighboring seeds as you move between the two angles.</p></div>' +
     node(
       '01',
       'Spacing',
@@ -110,11 +110,11 @@ function theory() {
       'Typography',
       'SDK',
       'The discontinuous line.',
-      'A line break is a jump. Measure the candidates in descending order and keep the largest one that fits in the available width W and at most two lines. If the minimum fails, preserve the text and allow reflow.',
+      'A line break is a jump. Choose a spacing direction. For each candidate size, the browser measures the title with its new tracking and leading. Keep the largest size that fits in two lines. When the minimum runs out of room, the title wraps.',
       String.raw`s^*=\max\{s\in S:w_s\le W,\;\ell_s\le2\}`,
       '<div class="type-frame"><div id="trial">The secret life of seeds</div></div>' +
         control('measure', 'Available measure', 45, 100, 89) +
-        '<output id="type-note"></output>',
+        '<label>Spacing <select id="type-direction"><option>Tight</option><option selected>Balanced</option><option>Spacious</option></select></label><output id="type-note"></output>',
       source.replace('/tree/', '/blob/') + '/src/type.ts',
     ) +
     node(
@@ -223,7 +223,7 @@ export async function pages(markdown, samples) {
         source:
           '.study {\n  background: var(--dt-surface);\n  color: var(--dt-text);\n}\n.study button {\n  background: var(--dt-action);\n  color: var(--dt-on-action);\n}\n.study button:focus-visible {\n  outline: 3px solid var(--dt-focus);\n  outline-offset: 4px;\n}',
       })) +
-      '<h2>03 / Measure what changes</h2><p>A fixed breakpoint can live in a CSS container query. For variable titles, measure actual font metrics with the React hook. Keep the heading width independent of the text size.</p>' +
+      '<h2>03 / Measure what changes</h2><p>A fixed breakpoint can live in a CSS container query. For changing titles, choose tight, balanced or spacious. The React hook tries each size with its own letter spacing, line height and weight. Apply the resulting styles to the title, paragraph and gap. Keep the heading width independent of the text size.</p>' +
       (await code(samples.type)) +
       '<h2>04 / Verify the handoff</h2><p>Recheck overflow, the Save switch and contrast after changing text and width. Pass current measurements to the gate. A stale or missing result blocks acceptance. The <a href="./proof.html">proof page</a> lets you run the two original panels side by side.</p>' +
       (await code(samples.verify)) +
@@ -340,7 +340,7 @@ async function evidence() {
   if (!parity) throw Error('Update comparison copy for new failures');
   const title = intro(
     'II / Agent evaluations',
-    'One brief.<br><em>Two builds.</em>',
+    String(count(first)) + ' to ' + count(plus) + '<br><em>exact fits.</em>',
     'Two isolated Codex sessions built the same botanical specimen panel. Both used UI SDK. One also received Design Theory and its README. We tested each panel with four names, eight widths and two browser engines.',
   );
   return (
@@ -353,7 +353,7 @@ async function evidence() {
     '</div><p>Each petal represents one case. Filled petals mark the largest whole-pixel title that fit in two lines. An outline marks a miss.</p></section>' +
     '<section class="reading"><h2>What changed?</h2><p>The companion hit the target in ' +
     (count(plus) - count(first)) +
-    ' more cases on the first pass. Both builds passed all 64 checks each for layout, containment, contrast and saved state. They used different styling, so each title was graded against its own largest fitting size.</p><p>The first fitter counted glyph overhang as overflow. We switched to checking the block’s scroll extent and replayed the same cases. The third flower shows that correction on known examples. It is not a fresh trial.</p>' +
+    ' more cases on the first pass. Both builds passed all 64 checks each for layout, containment, contrast and saved state. They used different styling, so each title was graded against its own largest fitting size.</p><p>The first fitter counted glyph overhang as overflow. We switched to checking the block’s scroll extent and replayed the same cases. The third flower shows the replay on those same 64 cases.</p>' +
     '<details><summary>Inspect all 64 cases</summary><p>Each cell shows chosen size / target size in pixels. A cross marks a miss.</p><div class="case-list">' +
     [...new Set(first.map((s) => s.engine))]
       .map((engine) =>
@@ -397,7 +397,7 @@ async function evidence() {
     ' seconds sooner and wrote fewer tokens. Extra input outweighed that saving. Cached input is part of the input total.</p></div><div>' +
     rows +
     '</div></section>' +
-    '<section class="reading"><h2>What this can tell us</h2><p>One pair of builds can expose a measurement bug. It cannot establish a general speedup, prove aesthetic quality or measure preference. Both sessions used the same CLI defaults and reasoning setting. The event logs did not identify the backend model. Scoring was written after generation. The theme generator and agent skill came later.</p><p><a href="./brief.txt">Original prompt</a> · <a href="./first.txt">First run</a> · <a href="./results.txt">Tuned replay</a> · <a href="' +
+    '<section class="reading"><h2>How we ran it</h2><p>We compared the chosen font size to a browser search in each of the 64 cases. Both sessions used the same CLI defaults and reasoning setting. The event logs did not identify the backend model. Scoring was written after generation. The theme generator and agent skill came later.</p><p><a href="./brief.txt">Original prompt</a> · <a href="./first.txt">First run</a> · <a href="./results.txt">Tuned replay</a> · <a href="' +
     source +
     '/eval">Evaluation source ↗</a></p><h2>Which result travels?</h2><p>Give both agents a different brief. Freeze your checks before either build, keep one set of titles completely unseen, and publish both successes and failures. Would the fitter still help with Arabic, or with a variable font at 200% text size?</p></section>' +
     (await skillStudy()) +

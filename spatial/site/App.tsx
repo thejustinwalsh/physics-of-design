@@ -10,13 +10,13 @@ import {
 } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import { createAgent } from '@ui-sdk/react/agent';
+import { Press, Examples } from './Press';
+import { typeStyles, type Density } from '../src/type';
 import { grid, hatch } from './home-patterns';
 import { Range, Toggle, Segments } from './Controls';
 import { Input } from '@ui-sdk/react/input';
 import { Sample, type SampleName } from './Code';
 import { Studio } from './Studio';
-import { createTheme } from '../src/theme';
-import { describeColor } from '../src/palette';
 import { Bloom } from './Bloom';
 import {
   createLayout,
@@ -35,7 +35,6 @@ const styles = stylex.create({
     marginInline: 'auto',
     paddingInline: 'clamp(16px, 5vw, 86px)',
   },
-  row: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 },
 });
 const names = [
   'Layout',
@@ -58,10 +57,11 @@ function Header() {
     <header className="library-head">
       <Mark />
       <nav>
+        <a href="#studio">Colors</a>
+        <a href="#examples">Apps</a>
+        <a href="./docs.html">Docs</a>
         <a href="./theory.html">Theory</a>
-        <a href="./evidence.html">Evidence</a>
-        <a href="./guide.html">Guide</a>
-        <a href="./docs.html">API</a>
+        <a href="./guide.html">Get started ↗</a>
       </nav>
     </header>
   );
@@ -104,48 +104,6 @@ function Tendril({ index }: { index: number }) {
         ))}
       </g>
     </svg>
-  );
-}
-function Hero({ hue }: { hue: number }) {
-  const [value, set] = useState(72);
-  const frame = useRef<HTMLDivElement>(null);
-  useGrowth(frame);
-  return (
-    <section className="intro">
-      <div className="copy">
-        <h1>
-          Give interfaces
-          <br />
-          room to <em>grow.</em>
-        </h1>
-        <p>
-          Turn a phrase into a color system, fit real type and test layouts in
-          React or any web framework.
-        </p>
-        <div {...stylex.props(styles.row)}>
-          <a className="primary" href="#studio">
-            Generate a theme <span>↓</span>
-          </a>
-          <a href="#install" className="plain">
-            Get started ↗
-          </a>
-        </div>
-      </div>
-      <div className="drawing" ref={frame}>
-        <div className="paper" style={grid} />
-        <i className="cross tl" />
-        <i className="cross br" />
-        <i className="cross tr" />
-        <i className="cross bl" />
-        <div className="hero-flower">
-          <Bloom value={value} hue={hue} stem />
-        </div>
-        <div className="index">FIG. 01</div>
-        <div className="hero-controls">
-          <Range label="Bloom" value={value} set={set} />
-        </div>
-      </div>
-    </section>
   );
 }
 function Poster({
@@ -238,14 +196,14 @@ function Layout() {
     </Poster>
   );
 }
-function Typography() {
+function Typography({ density }: { density: Density }) {
   const [text, set] = useState('Wildflower');
   const [italic, change] = useState(true);
   const ref = useRef<HTMLDivElement>(null);
   const fit = useType(
     ref,
     text,
-    { min: 18, max: 152, lines: 1, step: 2 },
+    { min: 18, max: 152, lines: 1, step: 2, rhythm: { density, weight: 450 } },
     String(italic),
   );
   return (
@@ -258,13 +216,16 @@ function Typography() {
       <div className="typeproof">
         <div
           className={'sample ' + (italic ? 'italic' : '')}
-          style={{ fontSize: fit?.size ?? 18 }}
+          style={fit?.rhythm ? typeStyles(fit.rhythm).title : { fontSize: 18 }}
           ref={ref}
         >
           {text}
         </div>
       </div>
       <div className="tray">
+        <a className="type-link" href="#cover-title">
+          Spacing · {density} ↗
+        </a>
         <label htmlFor="title" className="row">
           Title{' '}
           <output>
@@ -454,7 +415,7 @@ function Verification() {
   return (
     <Poster
       i={5}
-      title="Prove it still fits."
+      title="Catch a broken label."
       body="Run three browser checks against a two-line label. Change the text to invalidate the evidence, then measure again."
       code="verify"
     >
@@ -494,40 +455,39 @@ function Verification() {
 }
 function App() {
   const [seed, apply] = useState('Poppy meadow');
-  const hue = useMemo(
-    () => describeColor(createTheme(seed).source.seed).oklch.h ?? 0,
-    [seed],
-  );
+  const [density, setDensity] = useState<Density>('tight');
   return (
     <main id="top" {...stylex.props(styles.main)}>
       <Header />
-      <Hero hue={hue} />
-      <Studio themeName={seed} apply={apply} />
-      <section className="trail">
-        <small>Beyond the specimens</small>
-        <h2>
-          A field guide to <em>Design Theory.</em>
-        </h2>
-        <p>
-          Generate CSS at build time or measure changing text in the browser.
-          See how <a href="./night-signal.html">Night Signal ↗</a> adapts to
-          the space available using plain React.
-        </p>
-        <nav>
-          <a href="./theory.html">
-            <small>I / Theory</small>Explore the equations ↗
-          </a>
-          <a href="./evidence.html">
-            <small>II / Evidence</small>Compare the agents ↗
-          </a>
-          <a href="./proof.html">
-            <small>II.1 / Proof</small>Run both panels ↗
-          </a>
-          <a href="./guide.html">
-            <small>III / Guide</small>Build with the SDK ↗
-          </a>
-        </nav>
-      </section>
+      <Press density={density} set={setDensity} />
+      <div className="steps">
+        <article>
+          <small>01 / Brief</small>
+          <h3>“Make the text spacious.”</h3>
+          <p>
+            Give your agent a direction. It adjusts the space between letters,
+            lines and paragraphs together.
+          </p>
+        </article>
+        <article>
+          <small>02 / Fit</small>
+          <h3>“Will it fit on a phone?”</h3>
+          <p>
+            The browser measures your actual words in the chosen font. A long
+            title can wrap without shrinking the rest of the page.
+          </p>
+        </article>
+        <article>
+          <small>03 / Revise</small>
+          <h3>“Keep the layout. Go violet.”</h3>
+          <p>
+            Your agent can reopen the saved layout and recalculate color pairs.
+            The next browser check uses the updated page.
+          </p>
+        </article>
+      </div>
+      <Examples />
+      <Studio themeName={seed} apply={apply} density={density} />
       <section className="paths">
         <h2>Where does it run?</h2>
         <div>
@@ -535,8 +495,8 @@ function App() {
             <h3>In your build</h3>
             <p>
               Design Theory gives your agent six tools through MCP. It saves
-              choices in your project so the next session can pick up where
-              you left off. Ship the CSS without a client library.
+              choices in your project so the next session can pick up where you
+              left off. Ship the CSS without a client library.
             </p>
             <Sample name="generate" />
           </article>
@@ -552,20 +512,45 @@ function App() {
         </div>
       </section>
       <div className="division">
-        <span>Six behaviors</span>
+        <span>Inside the SDK</span>
         <div style={hatch} />
         <span>A — F</span>
       </div>
       <Layout />
-      <Typography />
+      <Typography density={density} />
       <Inspection />
       <Color />
       <Decisions />
       <Verification />
+      <section className="trail">
+        <small>Resources</small>
+        <h2>
+          Go <em>deeper.</em>
+        </h2>
+        <p>
+          Generate CSS at build time or measure changing text in the browser.
+          See how <a href="./night-signal.html">Night Signal ↗</a> adapts to the
+          space available using plain React.
+        </p>
+        <nav>
+          <a href="./theory.html">
+            <small>Theory</small>Explore the equations ↗
+          </a>
+          <a href="./evidence.html">
+            <small>Benchmarks</small>Compare the agents ↗
+          </a>
+          <a href="./proof.html">
+            <small>Live comparison</small>Run both panels ↗
+          </a>
+          <a href="./guide.html">
+            <small>Get started</small>Build with the SDK ↗
+          </a>
+        </nav>
+      </section>
       <section id="install">
         <Bloom hue={51} />
         <h2>
-          Start <em>growing.</em>
+          Add <em>Design Theory.</em>
         </h2>
         <p>Connect your agent with MCP. React and UI SDK are optional.</p>
         <a className="primary" download href={archive}>

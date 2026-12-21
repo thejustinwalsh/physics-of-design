@@ -79,6 +79,11 @@ function browser(): Adapter | undefined {
       sources: z.array(z.string().min(1)).min(1),
       required: z.array(z.string()).min(1),
       search: z.array(z.string()).optional(),
+      typography: z
+        .array(z.string())
+        .min(1)
+        .refine((v) => new Set(v).size === v.length)
+        .optional(),
     })
     .strict()
     .parse(JSON.parse(process.env.DT_BROWSER));

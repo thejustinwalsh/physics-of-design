@@ -133,14 +133,29 @@ For a vertical flex stack, planStack({start, preceding, gap, target}) compares t
 ## B · Type
 
 ```tsx
-import {useType} from '@design-theory/spatial/react'
-import {useRef} from 'react'
-function Heading({text}:{text:string}){
- const ref = useRef<HTMLHeadingElement>(null)
- const fit = useType(ref,text,{min:18,max:64,lines:2})
- return <h2 ref={ref} style={{fontSize:fit?.size,overflowWrap:'anywhere'}}>{text}</h2>
+import { useType } from '@design-theory/spatial/react'
+import { typeStyles } from '@design-theory/spatial/type'
+import { useRef } from 'react'
+
+function Story({ title, text }: { title: string, text: string }) {
+  const ref = useRef<HTMLHeadingElement>(null)
+  const fit = useType(ref, title, {
+    min: 18, max: 72, lines: 2,
+    rhythm: { density: 'spacious', weight: 550 }
+  })
+  const css = fit?.rhythm && typeStyles(fit.rhythm)
+  return <section style={{ display: 'flex', flexDirection: 'column', ...css?.group }}>
+    <h2 ref={ref} style={{ margin: 0, overflowWrap: 'anywhere', ...css?.title }}>{title}</h2>
+    <p style={{ margin: 0, ...css?.body }}>{text}</p>
+  </section>
 }
 ```
+
+Send `{"title":56,"type":{"density":"tight"}}` to `design-theory type` on stdin or set `type` on `design_plan`. The default is balanced. Choose spacious for looser tracking, more leading, shorter lines and a larger heading gap. Explicit values win. Use px for title, body and gap, em for trackingEm and bodyTrackingEm, ratios for leading and bodyLeading, ch for measureCh. Set type to {} to clear overrides on a revision.
+
+`typeRhythm(title, options, lines)` uses size, weight and the log ratio of title to body. The direction offsets are editable heuristics. Apply `typeStyles(handoff.type)` for a planned size. For responsive fits pass the original options as rhythm so the hook recalculates spacing for every candidate. Set maxHeight in px to constrain the heading. Use typographyCSS for static output. Supply fonts in the app.
+
+To verify adjacent heading and paragraph siblings, include case IDs in both DT_BROWSER.required and DT_BROWSER.typography. After fonts settle attach `readTypography(heading, paragraph)` as row.type. Checks cover tracking, leading, gap, heading weight, body size and clipping at the rendered title size. Check line targets and prose width in the application.
 
 Use a block with an independent width and plain horizontal text. Use relative tracking. Pass a fourth identity string when externally changing font settings. Keep natural wrapping when fit is false. fitText(element,options) in /type reads a temporary DOM probe. createType(options)(width,size=>({lines,width})) accepts your renderer. Recheck actual output after font load.
 

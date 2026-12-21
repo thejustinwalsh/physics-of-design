@@ -32,3 +32,6 @@ Invite independent replications of unresolved questions and failures, distinguis
 ## Matched skill trial
 
 Test whether the packaged workflow improves first submissions for a responsive inspector, an editable headline and a cached preview release. Keep SDK and README access identical. Vary only the skill within each pair. Retain activation, latency, token usage, SDK calls and executable acceptance results separately. Do not infer visual preference or general intelligence.
+
+## December 21 · Make the product tangible
+A developer should understand the agent workflow from the first screen. Keep the living botanical identity, demonstrate a real brief change from tight to spacious typography on an editable, responsive publication, and show what decisions go into the app. Respect explicit tracking, leading and measure. Reuse the same SDK equations through MCP, CLI and the specimen. Lead with the product and actual examples. Keep trial outcomes and open questions on their own pages. Preserve original trial submissions and uncertainty. Test controls, text expansion, resizing, motion preferences and repeat edits.

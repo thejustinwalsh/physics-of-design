@@ -51,6 +51,18 @@ for (const engine of process.env.CHROMIUM_ONLY
           width,
         );
         if (name === 'theory') {
+          const spacing = page.locator('#type-direction');
+          const tracking = () =>
+            page
+              .locator('#trial')
+              .evaluate(
+                (e) => parseFloat(getComputedStyle(e).letterSpacing) || 0,
+              );
+          await spacing.selectOption('Tight');
+          const tight = await tracking();
+          await spacing.selectOption('Spacious');
+          assert.ok((await tracking()) > tight);
+          await spacing.selectOption('Balanced');
           assert.equal(await page.locator('.katex math').count(), 6);
           assert.equal(
             await page.evaluate(() => document.fonts.check('20px KaTeX_Main')),

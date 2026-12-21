@@ -66,7 +66,7 @@
     "test:site": "node test/site.mjs",
     "prepack": "tsc",
     "test:pages": "node test/pages.mjs",
-    "verify": "npm run check && npm test && npm run build && node test/install.mjs && node test/react-standalone.mjs && node test/fold-browser.mjs && node test/ui-sdk.mjs && node test/live-mcp.mjs && node eval/sol/page.mjs && npm run test:pages && npm run test:site"
+    "verify": "npm run check && npm test && npm run build && node test/install.mjs && node test/react-standalone.mjs && node test/press-type.mjs && node test/fold-browser.mjs && node test/ui-sdk.mjs && node test/live-mcp.mjs && node eval/sol/page.mjs && npm run test:pages && npm run test:site"
   },
   "peerDependencies": {
     "@ui-sdk/core": "0.1.0-beta.26",

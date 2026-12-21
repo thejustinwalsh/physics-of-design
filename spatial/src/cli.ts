@@ -17,6 +17,26 @@ try {
     const result = setup(command === 'doctor');
     console.log(JSON.stringify(result));
     if (!result.ready) process.exitCode = 1;
+  } else if (command === 'type') {
+    const { typeRhythm, typeStyles, textDirection } =
+      await import('./rhythm.js');
+    const { rhythmSchema } = await import('./workflow.js');
+    const { z } = await import('zod');
+    const { title, intent, lines, type } = z
+      .object({
+        title: z.number().positive(),
+        intent: z.string().optional(),
+        lines: z.number().int().positive().optional(),
+        type: rhythmSchema.optional(),
+      })
+      .strict()
+      .parse(await read());
+    const result = typeRhythm(
+      title,
+      { density: textDirection(intent ?? ''), ...type },
+      lines,
+    );
+    console.log(JSON.stringify({ type: result, styles: typeStyles(result) }));
   } else if (command === 'theme') {
     const [seed, ...flags] = args;
     if (!seed || flags.some((k) => !['--dark', '--css', '--high'].includes(k)))
@@ -46,7 +66,7 @@ try {
     if (!result.pass) process.exitCode = 1;
   } else
     throw Error(
-      'Use init, doctor, theme "seed" [--css] [--dark] [--high], layout, fold or verify (JSON stdin)',
+      'Use init, doctor, theme "seed" [--css] [--dark] [--high], type, layout, fold or verify (JSON stdin)',
     );
 } catch (error) {
   console.error((error as Error).message);

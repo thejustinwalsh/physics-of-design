@@ -1,14 +1,25 @@
+export * from './rhythm.js';
+import { typeRhythm, type RhythmOptions } from './rhythm.js';
 import { length } from './layout.js';
 export type TypeOptions = {
   min: number;
   max: number;
   lines?: number;
   step?: number;
+  rhythm?: RhythmOptions;
+  maxHeight?: number;
 };
-export type Reading = { lines: number; width: number };
+export type Reading = { lines: number; width: number; height?: number };
 /** Descending finite search includes both endpoints and tolerates discontinuous shaping. */
-export function createType({ min, max, lines = 1, step = 1 }: TypeOptions) {
+export function createType({
+  min,
+  max,
+  lines = 1,
+  step = 1,
+  maxHeight,
+}: TypeOptions) {
   if (!(
+    (maxHeight === undefined || length(maxHeight) > 0) &&
     length(min) > 0 &&
     length(max) >= min &&
     length(step) > 0 &&
@@ -25,9 +36,23 @@ export function createType({ min, max, lines = 1, step = 1 }: TypeOptions) {
       const r = read(size);
       if (!Number.isInteger(r.lines) || r.lines < 1)
         throw Error('Unmeasured type');
-      const trial = { size, width: length(r.width), lines: r.lines };
+      if (
+        maxHeight !== undefined &&
+        (r.height === undefined || !length(r.height))
+      )
+        throw Error('Expected measured height');
+      const trial = {
+        size,
+        width: length(r.width),
+        lines: r.lines,
+        ...(r.height !== undefined ? { height: length(r.height) } : {}),
+      };
       trials.push(trial);
-      if (trial.width <= width && trial.lines <= lines)
+      if (
+        trial.width <= width &&
+        trial.lines <= lines &&
+        (maxHeight === undefined || r.height! <= maxHeight)
+      )
         return { fit: true, ...trial, trials };
     }
     return { fit: false, ...trials[trials.length - 1], trials };
@@ -46,10 +71,14 @@ export function fitText(element: HTMLElement, options: TypeOptions) {
     throw Error('Expected mounted plain text');
   const css = view.getComputedStyle(element);
   const width =
-    element.clientWidth -
-    parseFloat(css.paddingLeft) -
-    parseFloat(css.paddingRight);
-  if (width <= 0) throw Error('No available width');
+    parseFloat(css.width) -
+    (css.boxSizing === 'border-box'
+      ? parseFloat(css.borderLeftWidth) +
+        parseFloat(css.borderRightWidth) +
+        parseFloat(css.paddingLeft) +
+        parseFloat(css.paddingRight)
+      : 0);
+  if (!Number.isFinite(width) || width <= 0) throw Error('No available width');
   const probe = element.cloneNode(false) as HTMLElement;
   probe.removeAttribute('id');
   probe.setAttribute('aria-hidden', 'true');
@@ -63,6 +92,10 @@ export function fitText(element: HTMLElement, options: TypeOptions) {
     'font-feature-settings',
     'font-kerning',
     'font-optical-sizing',
+    'font-size-adjust',
+    'word-spacing',
+    'text-indent',
+    'line-break',
     'text-transform',
     'text-align',
     'direction',
@@ -92,7 +125,10 @@ export function fitText(element: HTMLElement, options: TypeOptions) {
     margin: 0,
     padding: 0,
     border: 0,
-    lineHeight: '1.2',
+    lineHeight:
+      css.lineHeight === 'normal'
+        ? 'normal'
+        : String(parseFloat(css.lineHeight) / parseFloat(css.fontSize)),
     transition: 'none',
     animation: 'none',
     transform: 'none',
@@ -101,19 +137,104 @@ export function fitText(element: HTMLElement, options: TypeOptions) {
   probe.textContent = element.textContent;
   doc.body.append(probe);
   try {
-    return createType(options)(width, (size) => {
+    const result = createType(options)(width, (size) => {
+      if (options.rhythm) {
+        const r = typeRhythm(size, options.rhythm);
+        s.letterSpacing = r.trackingEm + 'em';
+        s.lineHeight = String(r.leading);
+        s.fontWeight = String(r.weight);
+      }
       s.fontSize = size + 'px';
       // Line boxes may include glyph overhang or collapsed whitespace. Use the same scroll extent as the containing block.
-      const lines = Math.round(
-        probe.getBoundingClientRect().height /
-          parseFloat(view.getComputedStyle(probe).lineHeight),
-      );
+      const height = () => probe.getBoundingClientRect().height;
+      const h = height();
+      const lh = view.getComputedStyle(probe).lineHeight;
+      let lineHeight = parseFloat(lh);
+      if (lh === 'normal') {
+        const wrap = s.whiteSpace;
+        s.whiteSpace = 'nowrap';
+        lineHeight = height();
+        s.whiteSpace = wrap;
+      }
+      const lines = Math.round(h / lineHeight);
+      if (options.rhythm && lines > 2)
+        s.lineHeight = String(typeRhythm(size, options.rhythm, lines).leading);
       return {
         lines,
+        height: height(),
         width: width + Math.max(0, probe.scrollWidth - probe.clientWidth),
       };
     });
+    return {
+      ...result,
+      rhythm: options.rhythm
+        ? typeRhythm(result.size, options.rhythm, result.lines)
+        : undefined,
+    };
   } finally {
     probe.remove();
   }
+}
+
+/** Read plain, untransformed sibling blocks after fonts settle. A CSS line
+ * box count is valid only for uniform explicit leading and an auto-height title. */
+export function readTypography(title: HTMLElement, body: HTMLElement) {
+  const view = title.ownerDocument.defaultView;
+  if (
+    !view ||
+    !title.isConnected ||
+    !body.isConnected ||
+    !title.parentElement ||
+    title.parentElement !== body.parentElement ||
+    title.children.length ||
+    !title.textContent?.trim() ||
+    !body.textContent?.trim()
+  )
+    throw Error('Expected mounted heading and body siblings');
+  const a = view.getComputedStyle(title),
+    b = view.getComputedStyle(body);
+  const metrics = (el: HTMLElement, style: CSSStyleDeclaration) => {
+    if (
+      !el.getClientRects().length ||
+      !el.clientWidth ||
+      style.visibility !== 'visible' ||
+      style.lineHeight === 'normal' ||
+      style.transform !== 'none'
+    )
+      throw Error('Expected visible text with explicit leading');
+    const size = parseFloat(style.fontSize),
+      leading = parseFloat(style.lineHeight);
+    const height =
+      el.getBoundingClientRect().height -
+      parseFloat(style.paddingTop) -
+      parseFloat(style.paddingBottom) -
+      parseFloat(style.borderTopWidth) -
+      parseFloat(style.borderBottomWidth);
+    if (!height || !leading || !size) throw Error('Cannot measure text');
+    return {
+      size,
+      leading: leading / size,
+      tracking: (parseFloat(style.letterSpacing) || 0) / size,
+      lines: Math.round(height / leading),
+    };
+  };
+  const h = metrics(title, a),
+    p = metrics(body, b);
+  return {
+    title: h.size,
+    lines: h.lines,
+    weight: Number(a.fontWeight),
+    trackingEm: h.tracking,
+    leading: h.leading,
+    body: p.size,
+    bodyLeading: p.leading,
+    bodyTrackingEm: p.tracking,
+    gap:
+      body.getBoundingClientRect().top - title.getBoundingClientRect().bottom,
+    intact: [title, body].every(
+      (el) =>
+        el.scrollWidth <= el.clientWidth + 1 &&
+        el.scrollHeight <= el.clientHeight + 1,
+    ),
+  };
 }

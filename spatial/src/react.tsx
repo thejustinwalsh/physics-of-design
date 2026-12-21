@@ -32,10 +32,11 @@ export function useGrowth(ref: Ref, once = true) {
 export function useType(
   ref: Ref,
   text: string,
-  { min, max, lines, step }: TypeOptions,
+  { min, max, lines, step, rhythm, maxHeight }: TypeOptions,
   identity = '',
 ) {
   const width = useWidth(ref);
+  const settings = JSON.stringify(rhythm);
   const [result, set] = useState<ReturnType<typeof fitText>>();
   useLayoutEffect(() => {
     const el = ref.current;
@@ -43,7 +44,16 @@ export function useType(
     let live = true;
     const update = () => {
       if (live && el.isConnected && el.clientWidth)
-        set(fitText(el, { min, max, lines, step }));
+        set(
+          fitText(el, {
+            min,
+            max,
+            lines,
+            step,
+            maxHeight,
+            rhythm: settings ? JSON.parse(settings) : undefined,
+          }),
+        );
     };
     const fonts = el.ownerDocument.fonts;
     update();
@@ -53,7 +63,7 @@ export function useType(
       live = false;
       fonts.removeEventListener('loadingdone', update);
     };
-  }, [width, ref, text, min, max, lines, step, identity]);
+  }, [width, ref, text, min, max, lines, step, identity, settings, maxHeight]);
   return result;
 }
 

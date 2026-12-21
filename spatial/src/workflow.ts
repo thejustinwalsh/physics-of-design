@@ -1,3 +1,4 @@
+import { densities, textDirection, typeRhythm } from './rhythm.js';
 import { z } from 'zod';
 import { createHash } from 'node:crypto';
 import { createTheme } from './theme.js';
@@ -12,6 +13,19 @@ const ids = z
   .min(1)
   .max(512)
   .refine((x) => new Set(x).size === x.length);
+export const rhythmSchema = z
+  .object({
+    density: z.enum(densities).optional(),
+    weight: size.max(1000).optional(),
+    body: size.max(1000).optional(),
+    trackingEm: z.number().min(-0.2).max(1).optional(),
+    leading: z.number().min(0.8).max(3).optional(),
+    bodyTrackingEm: z.number().min(-0.2).max(1).optional(),
+    bodyLeading: z.number().min(1).max(4).optional(),
+    measureCh: size.min(10).max(160).optional(),
+    gap: z.number().min(0).max(10000).optional(),
+  })
+  .strict();
 const choices = z
   .object({
     seed: id,
@@ -21,6 +35,7 @@ const choices = z
     column: size,
     title: size.min(12).max(180),
     gap: size.max(120),
+    type: rhythmSchema.optional(),
     min: size.max(200),
   })
   .strict();
@@ -48,6 +63,20 @@ const arrangement = z
     insetBottom: z.number().optional(),
   })
   .strict();
+const typography = z
+  .object({
+    title: size.max(10000),
+    lines: size.int(),
+    weight: size.max(1000),
+    trackingEm: z.number(),
+    leading: z.number().min(0.1),
+    body: size.max(1000),
+    bodyLeading: z.number().positive(),
+    bodyTrackingEm: z.number(),
+    gap: z.number(),
+    intact: z.boolean(),
+  })
+  .strict();
 const row = z
   .object({
     id,
@@ -56,6 +85,7 @@ const row = z
     bottom: z.number(),
     crossAxisFits: z.boolean(),
     reach: z.boolean(),
+    type: typography.optional(),
     minTarget: z.number().nonnegative(),
     overflow: z.number().nonnegative(),
     search: z.boolean().optional(),
@@ -73,7 +103,7 @@ type Plan = z.infer<typeof choices>;
 export const tools = {
   design_plan: {
     description:
-      'Start UI work here. Name a stable surface, supply intent + seed on first use. Reopen by surface with only changes. Use fresh to reset.',
+      'Start UI work here. Name a stable surface, supply intent + seed on first use. Reopen by surface with only changes. Set type.density for tight, balanced or spacious text. Use fresh to reset.',
     schema: change
       .extend({
         ref: id.optional(),
@@ -174,9 +204,11 @@ function explore(p: Plan) {
           (w) => plan(Math.max(0, w - 2 * pad)).choice?.count ?? 0,
         );
         const narrow = Math.min(...p.widths) - 2 * pad;
-        // Authored proximity and a conservative heading measure proxy, never a proof of fit.
+        const type = typeRhythm(title, p.type);
+        // Four nominal ems, three tracking intervals. Real wraps still require the renderer.
+        const allowance = title * (4 + 3 * type.trackingEm);
         const feasible =
-          counts.every((n) => n > 0) && narrow >= p.min && title <= narrow / 4;
+          counts.every((n) => n > 0) && narrow >= p.min && allowance <= narrow;
         const deviation =
           ((gap - p.gap) / p.gap) ** 2 +
           ((title - p.title) / p.title) ** 2 +
@@ -185,6 +217,7 @@ function explore(p: Plan) {
           pad,
           gap,
           title,
+          type,
           columns: counts,
           feasible,
           deviation,
@@ -212,13 +245,44 @@ function opaque(value?: string) {
         .join('')
     );
 }
-function analyze(r: Receipt, min: number, search: string[]) {
+function analyze(
+  r: Receipt,
+  min: number,
+  search: string[],
+  plan: Plan,
+  requiredType: string[],
+) {
   return r.rows.map((item) => {
     const projection = projectFold({ ...item, controls: [] });
     const fg = opaque(item.fg),
       bg = opaque(item.bg);
     const contrast = fg && bg ? solveRole(fg, bg, 4.5) : null;
+    const t = item.type;
+    const expected = t ? typeRhythm(t.title, plan.type, t.lines) : undefined;
+    const off =
+      t && expected
+        ? (
+            [
+              'trackingEm',
+              'leading',
+              'weight',
+              'gap',
+              'body',
+              'bodyTrackingEm',
+              'bodyLeading',
+            ] as const
+          ).filter(
+            (k) =>
+              Math.abs(expected[k] - t[k]) >
+              (k === 'gap' || k === 'body' ? 0.51 : 0.001),
+          )
+        : undefined;
     const checks = {
+      typography: !requiredType.includes(item.id)
+        ? true
+        : t && off
+          ? t.intact && !off.length
+          : null,
       fit: projection.status === 'fits',
       reach: item.reach,
       target: item.minTarget >= min,
@@ -232,6 +296,9 @@ function analyze(r: Receipt, min: number, search: string[]) {
       id: item.id,
       revision: r.revision,
       checks,
+      ...(off?.length && requiredType.includes(item.id)
+        ? { typeMismatch: off }
+        : {}),
       slack: projection.slack,
       repair:
         checks.contrast === false && contrast?.pass ? contrast.hex : undefined,
@@ -274,9 +341,10 @@ export type Adapter = {
   revision: () => string;
   required: string[];
   search?: string[];
+  typography?: string[];
 };
 const geometry = (p: Plan) =>
-  digest([p.widths, p.column, p.title, p.gap, p.min]);
+  digest([p.widths, p.column, p.title, p.gap, p.min, p.type]);
 export function workflow(store = memoryStore(), adapter?: Adapter) {
   function get(ref: string) {
     const v = store.get(ref);
@@ -292,8 +360,14 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
   }
   if (adapter?.search?.some((id) => !adapter.required.includes(id)))
     throw Error('Search must reference a required case');
+  if (adapter?.typography?.some((k) => !adapter.required.includes(k)))
+    throw Error('Typography must reference a required case');
   const contract = adapter
-    ? digest([ids.parse(adapter.required), adapter.search ?? []])
+    ? digest([
+        ids.parse(adapter.required),
+        adapter.search ?? [],
+        adapter.typography ?? [],
+      ])
     : undefined;
   const checked = (r: RecordData) => {
     if (
@@ -316,6 +390,7 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
       'overflow',
       'search',
       'contrast',
+      'typography',
     ])(r.measurement.revision, r.analysis);
   };
   return function call(name: Tool, raw: unknown): unknown {
@@ -366,18 +441,31 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
                 ),
               ),
             )
-          : (tools.design_explore.schema.parse(args).change ?? {});
+          : change.parse((args as { change?: unknown }).change ?? {});
+      const cue = delta.intent ? textDirection(delta.intent) : undefined;
+      const type =
+        delta.type && !Object.keys(delta.type).length
+          ? {}
+          : {
+              ...prev?.plan.type,
+              ...(cue ? { density: cue } : {}),
+              ...delta.type,
+            };
       const p = choices.parse({
         ...defaults,
         ...prev?.plan,
         ...delta,
+        type,
       });
       const reuseColor =
         prev && prev.plan.seed === p.seed && prev.plan.mode === p.mode;
       const palette = reuseColor
         ? prev.palette
         : createTheme(p.seed, { mode: p.mode });
-      const reuseLayout = !!prev?.layout && geometry(prev.plan) === geometry(p);
+      const reuseLayout =
+        !!prev?.layout &&
+        prev.plan.type !== undefined &&
+        geometry(prev.plan) === geometry(p);
       const layout = reuseLayout
         ? prev!.layout
         : name === 'design_plan'
@@ -408,6 +496,7 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
               pad: c.pad,
               gap: c.gap,
               title: c.title,
+              type: c.type,
               columns: c.columns,
               widths: p.widths,
             }
@@ -425,6 +514,8 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
         m,
         Math.max(prev.plan.min, m.min),
         adapter.search ?? [],
+        prev.plan,
+        adapter.typography ?? [],
       );
       const next = {
         ...prev,
@@ -439,6 +530,7 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
       return {
         ref: save(next),
         tested: m.rows.length,
+        typeCases: adapter.typography?.length ?? 0,
         pass: gate.pass,
         exceptions: failures.length,
         unexpected: gate.unexpected.slice(0, 5),
@@ -449,6 +541,7 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
             v.status,
             ...v.failed,
             ...v.unknown,
+            ...(a?.typeMismatch ?? []),
             ...(a && a.slack < 0 ? [Math.ceil(-a.slack)] : []),
           ];
         }),

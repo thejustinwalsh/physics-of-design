@@ -1,3 +1,4 @@
+import { typeStyles, type Density } from '../src/type';
 import { LiveCSS } from './Code';
 import { useRef, useState, useMemo, type CSSProperties } from 'react';
 import { createTheme, themeCSS, type ThemeOptions } from '../src/theme';
@@ -26,10 +27,23 @@ function download(name: string, body: string) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
-function Specimen({ theme, title }: { theme: Theme; title: string }) {
+function Specimen({
+  theme,
+  title,
+  density,
+}: {
+  theme: Theme;
+  title: string;
+  density: Density;
+}) {
   const [saved, save] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const fit = useType(ref, title, { min: 24, max: 86, lines: 2 });
+  const fit = useType(ref, title, {
+    min: 24,
+    max: 86,
+    lines: 2,
+    rhythm: { density, weight: 450 },
+  });
   const tokens = theme.tokens;
   const hue = describeColor(theme.source.seed).oklch.h ?? 0;
   const css = Object.fromEntries(
@@ -49,7 +63,9 @@ function Specimen({ theme, title }: { theme: Theme; title: string }) {
           <div
             className="book-title"
             ref={ref}
-            style={{ fontSize: fit?.size ?? 32 }}
+            style={
+              fit?.rhythm ? typeStyles(fit.rhythm).title : { fontSize: 32 }
+            }
           >
             {title}
           </div>
@@ -70,9 +86,11 @@ function Specimen({ theme, title }: { theme: Theme; title: string }) {
 }
 export function Studio({
   themeName,
+  density,
   apply,
 }: {
   themeName: string;
+  density: Density;
   apply: (s: string) => void;
 }) {
   const [draft, edit] = useState(themeName),
@@ -115,12 +133,12 @@ export function Studio({
   return (
     <section id="studio" ref={stage}>
       <div className="division">
-        <span>Theme generator</span>
+        <span>Color generator</span>
         <div />
         <span>01</span>
       </div>
       <h2>
-        One seed, <em>two themes.</em>
+        One color, <em>two themes.</em>
       </h2>
       <div className="workbench">
         <div className="settings">
@@ -191,7 +209,7 @@ export function Studio({
           </p>
         </div>
         <div className="live">
-          <Specimen theme={t} title={themeName} />
+          <Specimen density={density} theme={t} title={themeName} />
           <div className="ramp">
             {t.ramp.map((v, i) => (
               <span key={i} title={v} style={{ background: v }} />
