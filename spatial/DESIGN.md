@@ -38,3 +38,6 @@ A developer should understand the agent workflow from the first screen. Keep the
 
 ## December 21 · Touch sliders
 Keep the botanical controls and UI SDK keyboard and agent behavior. Support a continuous one-finger drag starting on the thumb or rail, including when the finger wanders vertically. Keep the page still during the drag, release on lift or cancellation and preserve scrolling elsewhere. Test the shared control on phone and tablet layouts with touch input.
+
+## Whole product walkthrough
+Show developers how a coding agent uses Design Theory from a concrete botanical publication brief through layout, typography, color and motion. Put the working artifact beside the brief and make a revision visibly reuse earlier decisions. Separate real recorded MCP work from live browser measurements and local memory. Keep touch, keyboard, reduced motion, reflow and export intact.

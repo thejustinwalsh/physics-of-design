@@ -57,7 +57,7 @@ function Header() {
     <header className="library-head">
       <Mark />
       <nav>
-        <a href="#studio">Colors</a>
+        <a href="#walkthrough">Decisions</a>
         <a href="#examples">Apps</a>
         <a href="./docs.html">Docs</a>
         <a href="./theory.html">Theory</a>
@@ -460,32 +460,6 @@ function App() {
     <main id="top" {...stylex.props(styles.main)}>
       <Header />
       <Press density={density} set={setDensity} />
-      <div className="steps">
-        <article>
-          <small>01 / Brief</small>
-          <h3>“Make the text spacious.”</h3>
-          <p>
-            Give your agent a direction. It adjusts the space between letters,
-            lines and paragraphs together.
-          </p>
-        </article>
-        <article>
-          <small>02 / Fit</small>
-          <h3>“Will it fit on a phone?”</h3>
-          <p>
-            The browser measures your actual words in the chosen font. A long
-            title can wrap without shrinking the rest of the page.
-          </p>
-        </article>
-        <article>
-          <small>03 / Revise</small>
-          <h3>“Keep the layout. Go violet.”</h3>
-          <p>
-            Your agent can reopen the saved layout and recalculate color pairs.
-            The next browser check uses the updated page.
-          </p>
-        </article>
-      </div>
       <Examples />
       <Studio themeName={seed} apply={apply} density={density} />
       <section className="paths">

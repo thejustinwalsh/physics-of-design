@@ -1,3 +1,4 @@
+import { coverPlans } from './site/cover-plans.mjs';
 import { staticExamples } from './site/static.mjs';
 import { build } from 'esbuild';
 import { transformAsync } from '@babel/core';
@@ -67,6 +68,7 @@ const bundle = await build({
   jsx: 'automatic',
   define: {
     __SAMPLES__: JSON.stringify(samples),
+    __COVER_PLANS__: JSON.stringify(await coverPlans()),
     'process.env.NODE_ENV': '"production"',
   },
   plugins: [
