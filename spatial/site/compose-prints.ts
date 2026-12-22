@@ -9,7 +9,9 @@ import {
   contrastRatio,
 } from '../src/index';
 import {
+  flowers,
   prints,
+  printTitle,
   type Edition,
   type Mode,
   type Report,
@@ -31,7 +33,11 @@ const gallery = createLayout([
   { id: 'Portrait', columns: [0] },
 ]);
 
-export type PrintFits = Map<string, ReturnType<typeof fitText>>;
+type CaptionGroup = {
+  height: number;
+  titles: ReturnType<typeof fitText>[];
+};
+export type PrintFits = Map<string, CaptionGroup>;
 
 // The agent sets the preferred prominence of the print. Test actual line breaks,
 // then solve the remaining vertical deficit with bounded changes to art and gaps.
@@ -40,9 +46,11 @@ export function compose(
   edition: Edition,
   fits: PrintFits,
 ): Report {
+  // Evict only between compositions. All candidate fits must remain
+  // available for the final commit, even during a continuous resize.
+  if (fits.size >= 64) fits.clear();
   const document = live.ownerDocument;
   const window = document.defaultView!;
-  const { scrollY } = window;
   const width = live.parentElement!.clientWidth,
     height = window.innerHeight;
   const pad = Math.min(handoff.pad, Math.floor(width * 0.05));
@@ -73,7 +81,7 @@ export function compose(
     artHeight: number,
     space: number,
     artFirst = false,
-    commit = false,
+    commit?: CaptionGroup,
   ) {
     // Each trial gets its own boxes. Hit testing forces a paint lifecycle
     // update, so recycling the visible plate here would expose rejected fits.
@@ -100,29 +108,50 @@ export function compose(
           ? Math.max(28, Math.floor(height * 0.145))
           : handoff.title,
       );
-      // This plate has a single heading face, rhythm and line limit. Share a
-      // shaping search across art/gap trials, never a hit test or fold reading.
+      // Fit the whole collection at this measure. A different line break
+      // must not move the index or change which arrangement clears the fold.
+      const caption = title.parentElement!;
       const key = JSON.stringify([
-        title.textContent,
         window.getComputedStyle(title).width,
         max,
+        edition.long,
       ]);
-      let fit = fits.get(key);
-      if (!fit) {
-        fit = fitText(title, {
-          min: 28,
-          max,
-          step: 2,
-          lines: 2,
-          rhythm: input.type,
+      let group = commit ?? fits.get(key);
+      if (!group) {
+        // Only the disposable trial may cycle through alternate content.
+        caption.style.minHeight = '';
+        let tallest = 0;
+        const titles = flowers.map((flower) => {
+          title.textContent = printTitle(flower.name, edition.long);
+          copy.textContent = flower.copy;
+          const candidate = fitText(title, {
+            min: 28,
+            max,
+            step: 2,
+            lines: 2,
+            rhythm: input.type,
+          });
+          apply(candidate);
+          tallest = Math.max(tallest, caption.getBoundingClientRect().height);
+          return candidate;
         });
-        if (fits.size >= 64) fits.clear();
-        fits.set(key, fit);
+        title.textContent = printTitle(
+          flowers[edition.index].name,
+          edition.long,
+        );
+        copy.textContent = flowers[edition.index].copy;
+        group = { height: tallest, titles };
+        fits.set(key, group);
       }
-      const style = typeStyles(fit.rhythm!);
-      Object.assign(title.style, style.title);
-      Object.assign(copy.style, style.body);
-      Object.assign(title.parentElement!.style, style.group);
+      function apply(candidate: ReturnType<typeof fitText>) {
+        const style = typeStyles(candidate.rhythm!);
+        Object.assign(title.style, style.title);
+        Object.assign(copy.style, style.body);
+        Object.assign(caption.style, style.group);
+      }
+      const fit = group.titles[edition.index];
+      apply(fit);
+      caption.style.minHeight = group.height + 'px';
       const typography = readTypography(title, copy);
       const reading = measureFold(action, { id, controls: [] });
       if (!reading) throw Error('Expected the mounted download action');
@@ -155,18 +184,22 @@ export function compose(
           return Math.min(r.width, r.height);
         }),
       );
+      // Fixed probes are already at the origin. The live button can be in
+      // a scrolled frame. Measure fold distance in document coordinates.
+      const offset = commit ? window.scrollY : 0;
       const row = {
         ...reading.observation,
-        top: bounds.top + scrollY,
-        bottom: bounds.bottom + scrollY,
+        top: bounds.top + offset,
+        bottom: bounds.bottom + offset,
         height,
         insetBottom: pad,
         clear,
         minTarget,
         overflow,
       };
-      const pass =
-        chooseArrangement([row], plan.min).choice !== null &&
+      const [placement] = chooseArrangement([row], plan.min).results;
+      const fitsLayout =
+        placement.fits &&
         typography.intact &&
         typography.lines === fit.lines &&
         fit.fit;
@@ -184,10 +217,17 @@ export function compose(
         top: row.top,
         bottom: row.bottom,
         height,
-        pass,
+        pass: fitsLayout && placement.pass,
         gap: space,
       };
-      return { t, typography, attempts: fit.trials.length, row };
+      return {
+        t,
+        group,
+        fitsLayout,
+        typography,
+        attempts: fit.trials.length,
+        row,
+      };
     } finally {
       if (!commit) root.remove();
     }
@@ -208,7 +248,7 @@ export function compose(
       final = render(first, start, gap, artFirst);
       trials.push(final.t);
     }
-    if (!final.t.pass && first !== 'Triptych') {
+    if (!final.fitsLayout && first !== 'Triptych') {
       const projection = projectFold({
         ...final.row,
         controls: [
@@ -227,7 +267,7 @@ export function compose(
         trials.push(final.t);
       }
     }
-    if (!final.t.pass) {
+    if (!final.fitsLayout) {
       // A landscape frame can put art and copy on one baseline. This
       // changes the influence of artwork on action position to zero.
       if (width - 2 * pad >= input.column + 238 + gap) {
@@ -245,7 +285,7 @@ export function compose(
         );
         final = render('Pocket', pocketHeight, 14, artFirst);
         trials.push(final.t);
-        if (!final.t.pass && final.t.slack < 0) {
+        if (!final.fitsLayout && final.t.slack < 0) {
           const next = projectFold({
             ...final.row,
             controls: [
@@ -276,13 +316,13 @@ export function compose(
   const alternative = solve(!edition.artFirst).final.t;
   const chosen = solve(edition.artFirst);
   // Remeasure the actual interactive nodes with the winning geometry.
-  const selected = edition.draft ? original.t : chosen.final.t;
+  const { t: selected, group } = edition.draft ? original : chosen.final;
   const final = render(
     selected.id,
     selected.art,
     selected.gap,
     !edition.draft && edition.artFirst,
-    true,
+    group,
   );
   return {
     edition,

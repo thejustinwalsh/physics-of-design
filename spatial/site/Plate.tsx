@@ -1,7 +1,13 @@
 import { memo, useLayoutEffect, useRef, type CSSProperties } from 'react';
 import { Bloom } from './Bloom';
 import { compose, type PrintFits } from './compose-prints';
-import { flowers, prints, type Edition, type Report } from './print-data';
+import {
+  flowers,
+  prints,
+  printTitle,
+  type Edition,
+  type Report,
+} from './print-data';
 
 const Illustration = memo(Bloom);
 const colors = prints.plan.colors;
@@ -49,6 +55,14 @@ export const Plate = memo(function Plate({
   const { index, long, guides } = edition;
   const f = flowers[index],
     num = '0' + (index + 1);
+  // Reset the preview only when changing devices, never on a flower click.
+  useLayoutEffect(() => {
+    if (viewport !== undefined)
+      root.current!.ownerDocument.defaultView!.scrollTo({
+        top: 0,
+        behavior: 'instant',
+      });
+  }, [viewport]);
   useLayoutEffect(() => {
     const el = root.current!;
     const doc = el.ownerDocument;
@@ -98,7 +112,6 @@ export const Plate = memo(function Plate({
       view.cancelAnimationFrame(frame);
       frame = view.requestAnimationFrame(update);
     };
-    view.scrollTo({ top: 0, behavior: 'instant' });
     const refresh = () => {
       fits.current.clear();
       update();
@@ -140,7 +153,7 @@ export const Plate = memo(function Plate({
         <span>Night Garden &nbsp; / &nbsp; Vol. 08</span>
       </div>
       <div className="collection">
-        <div className="plate-art" key={index}>
+        <div className="plate-art">
           <svg
             className="engraving"
             viewBox="-280 -280 560 560"
@@ -158,7 +171,13 @@ export const Plate = memo(function Plate({
               />
             ))}
           </svg>
-          <Illustration form={f.name} stem hue={f.hue} value={f.open} />
+          <Illustration
+            key={index}
+            form={f.name}
+            stem
+            hue={f.hue}
+            value={f.open}
+          />
           <span>Fig. {num}</span>
           <i>{f.latin}</i>
         </div>
@@ -167,7 +186,7 @@ export const Plate = memo(function Plate({
             Botanical prints &nbsp; / &nbsp; {num} of 03
           </div>
           <div className="caption">
-            <h1>{long ? f.name + ' in the last light of summer' : f.name}</h1>
+            <h1>{printTitle(f.name, long)}</h1>
             <p>{f.copy}</p>
           </div>
           <button

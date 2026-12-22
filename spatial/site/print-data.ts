@@ -48,6 +48,9 @@ export const flowers = [
     copy: 'A study in violet. A ring of slender petals opens around a constellation of tiny gold seeds.',
   },
 ];
+export const printTitle = (name: string, long: boolean) =>
+  long ? name + ' in the last light of summer' : name;
+
 export type Mode = 'Triptych' | 'Spread' | 'Portrait' | 'Pocket' | 'Facing';
 export type Edition = {
   index: number;

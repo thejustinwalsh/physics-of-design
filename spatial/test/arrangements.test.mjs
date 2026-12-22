@@ -78,3 +78,21 @@ test('MCP prefers measured arrangements without turning a projection into verifi
     /unique/,
   );
 });
+
+test('keep geometry distinct from reach when an overlay blocks a control', () => {
+  const blocked = { ...roomy, clear: false };
+  const { choice, results } = chooseArrangement([blocked, compact], 48);
+  assert.equal(choice, 'compact');
+  assert.equal(results[0].fits, true);
+  assert.equal(results[0].pass, false);
+  for (const invalid of [
+    { height: 590 },
+    { overflow: 1 },
+    { minTarget: 44 },
+    { crossAxisFits: false },
+  ])
+    assert.equal(
+      chooseArrangement([{ ...blocked, ...invalid }], 48).results[0].fits,
+      false,
+    );
+});

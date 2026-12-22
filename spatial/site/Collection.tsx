@@ -279,10 +279,9 @@ export const Collection = memo(function Collection() {
         <div>
           <strong>Fit the actual words</strong>
           <p>
-            The browser fits each title in Newsreader, testing 2px steps from{' '}
-            {prints.result.handoff.title}px for type or{' '}
-            {Math.round(prints.result.handoff.title * 0.6)}px for art. Tracking
-            and line height follow the type scale.
+            The browser fits all three titles in Newsreader at 2px steps. It
+            reserves space for the tallest caption so the flower buttons stay
+            put as you browse.
           </p>
         </div>
         <div>

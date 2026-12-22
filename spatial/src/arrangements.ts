@@ -29,11 +29,15 @@ export function chooseArrangement(
       throw Error('Invalid observation');
     const fit = projectFold({ ...v, controls: [] });
     const usable = v.minTarget >= target && !v.overflow && v.crossAxisFits;
+    // A transient obstruction can invalidate a hit test without changing
+    // placement. Keep both facts so persistent controls can stay anchored.
+    const fits = usable && fit.status === 'fits';
     return {
       id: v.id,
       slack: fit.slack,
       usable,
-      pass: usable && v.clear && fit.status === 'fits',
+      fits,
+      pass: fits && v.clear,
     };
   });
   const choice = results.find((r) => r.pass);

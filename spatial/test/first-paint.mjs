@@ -33,6 +33,7 @@ function watch() {
     changes: [],
     shifts: [],
     firstFonts: [],
+    previewFrames: 0,
   });
   if (PerformanceObserver.supportedEntryTypes.includes('layout-shift')) {
     new PerformanceObserver((list) => {
@@ -72,6 +73,7 @@ function watch() {
     '.field-window',
     '.print-room',
     '.plate-art',
+    '.print-list button',
     '[data-action]',
     '.manual',
     'footer',
@@ -98,6 +100,19 @@ function watch() {
           top += node.offsetTop;
         }
         boxes[selector + i] = [left, top, el.offsetWidth, el.offsetHeight];
+      });
+    }
+    // WebKit can suspend animation frames in an offscreen iframe. Sample
+    // the inner buttons on the host's clock as soon as the portal mounts.
+    const doc = document.querySelector('#layout iframe')?.contentDocument;
+    const buttons = doc?.querySelectorAll('#root .print-list button');
+    if (buttons?.length && doc.defaultView.printReport) {
+      records.previewFrames++;
+      buttons.forEach((button, i) => {
+        const r = button.getBoundingClientRect();
+        const key = 'previewButton' + i;
+        boxes[key] = [r.x, r.y, r.width, r.height];
+        if (first && !first[key]) first[key] = boxes[key];
       });
     }
     if (!first) {
@@ -173,6 +188,14 @@ for (const engine of [chromium, webkit]) {
             ),
             leftovers: document.querySelectorAll('.print-room').length,
           }));
+          if (name === 'index') {
+            const preview = await frame.evaluate(() => window.framesSeen);
+            assert.ok(
+              await page.evaluate(() => window.framesSeen.previewFrames >= 2),
+            );
+            assert.deepEqual(preview.changes, []);
+            assert.deepEqual(preview.shifts, []);
+          }
           assert.equal(state.leftovers, 1);
           assert.equal(state.size, state.rendered);
         }

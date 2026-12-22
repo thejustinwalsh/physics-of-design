@@ -68,3 +68,11 @@ Keep the botanical artwork, motion and live measurements. On cold loads, reserve
 Run `node test/first-paint.mjs` against a built preview using the same `SITE` as the rest of `npm run verify`. The test delays assets, records layout boxes from the first frame with text, checks the initial fonts and compares the reported print size to the rendered heading. Chromium also reports viewport shifts. Use flow coordinates for the artwork so that a deliberate transform can animate without moving adjacent text.
 
 On the 390 × 900 Chrome replay with delayed assets, the homepage previously grew from 13,016 to 14,059 CSS pixels, the guide from 3,852 to 4,283 and the API page from 15,319 to 16,575. Each opened at its settled height after the change. These figures describe that browser run. The regression test compares frames within a load so that content and font changes can produce new dimensions.
+
+## Flower selection
+
+At fixed viewport, title setting and priority, keep each flower button under the pointer from the first visible composition through every selection, including a scrolled preview. Preserve all three botanical prints and the petal animation. Change the layout when the viewport or explicit layout settings change. Check both the inner buttons and the outer controls.
+
+The MCP plan for `night-garden-prints` restored the existing type and layout handoff. The browser measures the maximum caption height over all editions for each title width, size limit and length setting. The shared arrangement result separates geometric fit from verified reach. A blocked action fails the reach check while a transient obstruction leaves the flower picker in place.
+
+In the 1440 × 900 preview, a deliberately obstructed first hit test reproduced a switch from Facing to Triptych on selection. Dahlia moved from x=492 to x=1,237 CSS pixels. The fixed preview kept x=1,237 throughout. At 390 × 844 the previous selection reset a 118px scroll offset. The fixed preview preserved that offset. Run `node test/print-selection.mjs` against the built preview to check each thumbnail in screen coordinates through pointer, touch and keyboard selection.

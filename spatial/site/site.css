@@ -3007,7 +3007,9 @@ body:has(#top){background:#faf9f4}
   );
 }
 .print-crop {
-  overflow: hidden;
+  /* The transformed iframe has a larger unscaled layout box. Focus in
+     WebKit can scroll a hidden-overflow wrapper to that invisible edge. */
+  overflow: clip;
   box-shadow:
     0 8px 22px #37122619,
     0 1px 2px #37122615;
