@@ -60,6 +60,28 @@ try {
   };
   await p.goto(url);
   await check();
+  const petals = await cover
+    .locator('.hero-flower .petal')
+    .evaluateAll((nodes) =>
+      nodes.map((el) => {
+        const style = getComputedStyle(el);
+        return [
+          style.animationName,
+          style.animationDuration,
+          Math.round(parseFloat(style.animationDelay) * 1000),
+        ];
+      }),
+    );
+  assert.deepEqual(
+    petals,
+    [15, 12, 9].flatMap((n, tier) =>
+      Array.from({ length: n }, (_, i) => [
+        'flower',
+        '1.48s',
+        ((i * 7) % n) * 24 + tier * 60,
+      ]),
+    ),
+  );
   assert.deepEqual(
     await p.locator('.provenance samp').allTextContents(),
     plans.map((x) => x.ref),

@@ -70,3 +70,44 @@ export async function coverPlans() {
     await rm(cwd, { recursive: true, force: true });
   }
 }
+
+export const printBrief = {
+  surface: 'night-garden-prints',
+  intent:
+    'Compose the three original Cosmos, Dahlia and Aster prints as an expressive Night Garden print edition. Keep a large italic title, the botanical art and full download action in view across phone, iPad and desktop, even when a title gets longer.',
+  seed: '#ff7443',
+  mode: 'dark',
+  column: 320,
+  gap: 24,
+  widths: [390, 820, 1440],
+  title: 96,
+  type: {
+    density: 'tight',
+    weight: 450,
+    body: 17,
+    measureCh: 40,
+  },
+};
+export async function printPlan() {
+  const client = new Client({ name: 'night-garden-prints', version: '1' });
+  try {
+    await client.connect(
+      new StdioClientTransport({
+        command: process.execPath,
+        args: [resolve('lib/mcp.js')],
+        env: { DT_STORE: ':memory:' },
+      }),
+    );
+    async function call(name, args) {
+      const out = await client.callTool({ name, arguments: args });
+      if (out.isError) throw Error(out.content[0].text);
+      return JSON.parse(out.content[0].text);
+    }
+    const plan = await call('design_plan', printBrief);
+    const result = await call('design_explore', { ref: plan.ref });
+    if (!result.handoff) throw Error('No print plan');
+    return { input: printBrief, plan, result };
+  } finally {
+    await client.close();
+  }
+}

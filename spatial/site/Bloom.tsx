@@ -54,15 +54,33 @@ const SeedHead = memo(function SeedHead() {
   );
 });
 /** Petal veins trace the same cubic from the receptacle to a serrated rim. */
-const Petals = memo(function Petals({ id, k }: { id: string; k: number }) {
-  const count = [15, 12, 9][k];
+const Petals = memo(function Petals({
+  id,
+  k,
+  form,
+}: {
+  id: string;
+  k: number;
+  form?: string;
+}) {
+  const count = (
+    form === 'Dahlia'
+      ? [25, 20, 16]
+      : form === 'Aster'
+        ? [26, 21, 14]
+        : [15, 12, 9]
+  )[k];
+  const breadth = form === 'Dahlia' ? 0.72 : form === 'Aster' ? 0.41 : 1;
   return (
     <>
       {seq(count).map((i) => {
         const a = (i * 360) / count + 13 * k,
           s = [1, 0.79, 0.56][k] * (1 + Math.sin(i * 34.45 + k) * 0.075);
         return (
-          <g key={i} transform={'rotate(' + a + ') scale(' + s + ')'}>
+          <g
+            key={i}
+            transform={'rotate(' + a + ') scale(' + s * breadth + ' ' + s + ')'}
+          >
             <g
               className="petal"
               style={
@@ -112,10 +130,12 @@ export function Bloom({
   value = 74,
   hue = 38,
   stem = false,
+  form,
 }: {
   value?: number;
   hue?: number;
   stem?: boolean;
+  form?: string;
 }) {
   const open = value / 100;
   const id = 'b' + useId().replaceAll(':', '');
@@ -217,7 +237,7 @@ export function Bloom({
                 angle ? { transform: `rotate(${angle * open}deg)` } : undefined
               }
             >
-              <Petals id={id} k={k} />
+              <Petals id={id} k={k} form={form} />
             </g>
           ))}
           <SeedHead />

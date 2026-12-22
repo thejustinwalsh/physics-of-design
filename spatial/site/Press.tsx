@@ -5,6 +5,7 @@ import {
   useLayoutEffect,
   useSyncExternalStore,
 } from 'react';
+import { Collection } from './Collection';
 import { Bloom } from './Bloom';
 import { Segments, Range } from './Controls';
 import { useType, useWidth } from '../src/react';
@@ -230,8 +231,8 @@ export function Press({
           </h1>
           <p>
             Design Theory gives coding agents the measurements to pull off
-            ambitious layouts. Keep the headline big, the colors vivid and the
-            buy button in reach.
+            ambitious layouts. Fit the real headline, protect the artwork and
+            keep the main action in reach across screens.
           </p>
           <div className="press-links">
             <a className="primary" href="./guide.html">
@@ -279,6 +280,7 @@ export function Press({
           </div>
         </div>
       </section>
+      <Collection />
       <section id="walkthrough" className="ledger">
         <div className="ledger-head">
           <div>

@@ -1,4 +1,4 @@
-import { coverPlans } from './site/cover-plans.mjs';
+import { coverPlans, printPlan } from './site/cover-plans.mjs';
 import { staticExamples } from './site/static.mjs';
 import { build } from 'esbuild';
 import { transformAsync } from '@babel/core';
@@ -22,6 +22,8 @@ for (const [file, as] of [
   ['eval/results.json', 'results.txt'],
   ['site/index.html', 'index.html'],
   ['site/site.css', 'site.css'],
+  ['site/prints.html', 'prints.html'],
+  ['site/prints.css', 'prints.css'],
   ['site/LICENSE-ui-sdk', 'LICENSE-ui-sdk.txt'],
   ['site/NOTICE.txt', 'NOTICE.txt'],
   ['node_modules/geist/LICENSE.txt', 'LICENSE-geist.txt'],
@@ -59,6 +61,7 @@ await build({
 const bundle = await build({
   entryPoints: {
     app: 'site/App.tsx',
+    prints: 'site/Prints.tsx',
     evidence: 'site/evidence.js',
     proof: 'site/proof.js',
     panel: 'site/panel.jsx',
@@ -73,6 +76,7 @@ const bundle = await build({
   minify: true,
   jsx: 'automatic',
   define: {
+    __PRINT_PLAN__: JSON.stringify(await printPlan()),
     __SAMPLES__: JSON.stringify(samples),
     __COVER_PLANS__: JSON.stringify(await coverPlans()),
     'process.env.NODE_ENV': '"production"',
@@ -116,6 +120,9 @@ function visit(file) {
 visit('dist/app.js');
 await mkdir('.local', { recursive: true });
 await writeFile('.local/initial.json', JSON.stringify([...initial]));
+initial.clear();
+visit('dist/prints.js');
+await writeFile('.local/print-modules.json', JSON.stringify([...initial]));
 for (const key of ['evidence', 'proof', 'panel']) visit('dist/' + key + '.js');
 for (const arm of ['base', 'plus'])
   await writeFile(

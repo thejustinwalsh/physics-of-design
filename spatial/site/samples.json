@@ -1,7 +1,7 @@
 {
   "layout": {
     "lang": "ts",
-    "source": "import { createLayout } from '@design-theory/spatial/layout'\n\n// Measure unwrapped artwork, name, price and action after fonts load.\nfunction order(ruler: Element, width: number) {\n  const columns = Array.from(ruler.children,\n    el => Math.ceil(el.getBoundingClientRect().width))\n  const plan = createLayout([\n    { id: 'inline', columns, gap: 8 },\n    { id: 'split', columns: [0] }\n  ])\n  const padding = 2 * 12\n  const { choice, alternatives } = plan(Math.max(0, width - padding))\n  return { mode: choice?.id, minWidth: alternatives[0].minimum + padding }\n}"
+    "source": "import { measureFold, projectFold } from '@design-theory/spatial/layout'\n\n// Stacked print with one gap above and one below the artwork.\nfunction fitPrint(action: HTMLElement, art: HTMLElement,\n  gap: number, insetBottom: number) {\n  const first = measureFold(action, {\n    id: 'print', insetBottom, controls: []\n  })\n  if (!first) return null\n  const current = art.offsetHeight\n  return projectFold({\n    ...first.observation,\n    controls: [\n      { id: 'art', current, min: Math.min(235, current),\n        influence: 1, cost: 3 },\n      { id: 'gap', current: gap, min: 12, influence: 2 }\n    ]\n  })\n}\n// Apply the proposed values, then call measureFold again."
   },
   "type": {
     "lang": "tsx",

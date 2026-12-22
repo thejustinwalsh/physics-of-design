@@ -165,145 +165,6 @@ const plan = createLayout([
   { id: 'Pair', columns: [126, 126], gap: 12 },
   { id: 'Stack', columns: [0] },
 ]);
-function Layout() {
-  const [width, set] = useState(320);
-  const [name, rename] = useState('Iris');
-  const [added, buy] = useState(false);
-  const plate = useRef<HTMLDivElement>(null);
-  const ruler = useRef<HTMLDivElement>(null);
-  const limit = Math.min(540, Math.floor(useWidth(plate)) || 540);
-  const floor = Math.min(190, limit - 1);
-  const active = Math.max(floor, Math.min(width, limit));
-  const label = name.trim() || 'Iris';
-  const [columns, save] = useState([44, 36, 34, 66]);
-  useLayoutEffect(() => {
-    const targets = Array.from(ruler.current!.children);
-    const read = () =>
-      save(targets.map((el) => Math.ceil(el.getBoundingClientRect().width)));
-    const observer = new ResizeObserver(read);
-    targets.forEach((el) => observer.observe(el));
-    read();
-    return () => observer.disconnect();
-  }, [label]);
-  const { choice, alternatives } = createLayout([
-    { id: 'inline', columns, gap: 8 },
-    { id: 'split', columns: [0] },
-  ])(Math.max(0, active - 24));
-  const min = alternatives[0].minimum + 24;
-  const split = choice?.id === 'split';
-  const edit = (v: string) => {
-    rename(v);
-    buy(false);
-  };
-  return (
-    <Poster
-      i={0}
-      title="Give the name room to grow."
-      body="Try a longer flower name. We measure it in the shop’s font and mark the narrowest width that fits the whole order in one row. Tap Test to see what one pixel changes."
-      result={`The name uses ${columns[1]}px. The rest needs ${min - columns[1]}px. Switch to one row at ${min}px.`}
-      code="layout"
-    >
-      <div
-        className="order-stage"
-        ref={plate}
-        style={{ minHeight: columns[1] > 320 ? 360 : 246 }}
-      >
-        <svg className="linework" viewBox="0 0 480 240" fill="none" aria-hidden>
-          {[-1, 1].map((side) => (
-            <g
-              key={side}
-              transform={
-                side === 1 ? 'translate(478 232) rotate(179)' : 'translate(2 8)'
-              }
-            >
-              {Array.from({ length: 17 }, (_, i) => (
-                <path
-                  key={i}
-                  d={`M-70 214 Q${i * 7 - 100} ${i * 12 - 64} 142 -47 Q${i * 6 + 22} ${i * 7 - 25} -70 214`}
-                />
-              ))}
-            </g>
-          ))}
-        </svg>
-        <div ref={ruler} aria-hidden className="order-rule">
-          <i className="illustration" />
-          <span className="variety">{label}</span>
-          <span className="cost">$28</span>
-          <span className="add">Add</span>
-        </div>
-        <div className="order-frame" style={{ width: active }}>
-          <div className="order" data-min={min} data-mode={choice?.id}>
-            <div className="identity">
-              <i className="illustration">
-                <Bloom
-                  hue={label === 'Iris' ? 313 : 29}
-                  value={added ? 100 : 80}
-                />
-              </i>
-              <span className="variety">{label}</span>
-            </div>
-            <div className="purchase">
-              <span className="cost">$28</span>
-              <button
-                className="add"
-                aria-pressed={added}
-                aria-label={added ? 'Remove from bag' : 'Add to bag'}
-                onClick={() => buy(!added)}
-              >
-                {added ? '✓' : 'Add'}
-              </button>
-            </div>
-          </div>
-          <div className="dimension">
-            <span>{active} px</span>
-          </div>
-        </div>
-      </div>
-      <div className="tray">
-        <div className="rename">
-          <label>
-            Flower name
-            <Input
-              aria-label="Flower name"
-              maxLength={28}
-              value={name}
-              onValueChange={edit}
-            />
-          </label>
-          <button
-            onClick={() =>
-              edit(label === 'Iris' ? 'Queen of the Night' : 'Iris')
-            }
-          >
-            {label === 'Iris' ? 'Try longer' : 'Try shorter'}
-          </button>
-        </div>
-        <Range
-          label="Frame width"
-          min={floor}
-          marker={min}
-          max={limit}
-          value={active}
-          set={set}
-          suffix=" px"
-        />
-        <div className="test-edge">
-          <output aria-live="polite">
-            {split ? 'Two rows' : 'One row'} · {Math.abs(active - min)}px{' '}
-            {split ? 'short' : 'free'}
-          </output>
-          {min <= limit && min > floor ? (
-            <button onClick={() => set(split ? min : min - 1)}>
-              Test {split ? min : min - 1}px
-            </button>
-          ) : (
-            <span>Needs {min}px</span>
-          )}
-        </div>
-      </div>
-    </Poster>
-  );
-}
 function Typography({ density }: { density: Density }) {
   const [text, set] = useState('Wildflower');
   const [italic, change] = useState(true);
@@ -370,11 +231,12 @@ function Inspection() {
       read(inspectBounds(ref.current, child.current));
   }, [size, width]);
   const info = inspectLayout(plan, box?.width ?? 0);
+  const minPercent = Math.min(99, Math.ceil((110 / (width || 550)) * 100));
   return (
     <Poster
       i={2}
-      title="See the next break."
-      body="A print needs 126px and a gutter needs 12px. Drag the drawing. The inspector reads the rendered width and gives you two sizes to test, one pixel apart."
+      title="Inspect the print index."
+      body="The original three-print study. Move the guide to find the two widths an agent should test for each change in the index."
       result={
         info.growBy !== null
           ? `Check ${Math.round((box?.width ?? 0) + info.growBy) - 1}px and ${Math.round((box?.width ?? 0) + info.growBy)}px for the switch to ${info.next}.`
@@ -383,17 +245,33 @@ function Inspection() {
       code="inspect"
     >
       <div className="diagram" ref={ref} style={grid}>
-        <div className="region" ref={child} style={{ width: size + '%' }}>
+        <div
+          className="region"
+          ref={child}
+          style={{ width: Math.max(minPercent, size) + '%' }}
+        >
           <output>{box?.width.toFixed(1)} px</output>
-          {Array.from({ length: info.choice!.count }, (_, i) => (
-            <i key={i} style={hatch}>
-              <Bloom value={65 + i * 14} hue={[20, 323, 38][i]} />
-            </i>
-          ))}
+          <div
+            className="prints"
+            style={{ '--count': info.choice!.count } as CSSProperties}
+          >
+            {['Cosmos', 'Dahlia', 'Aster'].map((name, i) => (
+              <div key={name}>
+                <Bloom hue={[29, 78, 310][i]} value={[73, 98, 55][i]} />
+                <span>{name}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
       <div className="tray">
-        <Range label="Region width" min={20} max={100} value={size} set={set} />
+        <Range
+          label="Region width"
+          min={minPercent}
+          max={100}
+          value={Math.max(minPercent, size)}
+          set={set}
+        />
         <output>
           {info.choice?.id} ·{' '}
           {info.growBy !== null
@@ -614,7 +492,6 @@ function App() {
       <Header />
       <Press density={density} set={setDensity} />
 
-      <Layout />
       <Studio themeName={seed} apply={apply} density={density} />
       <section className="paths">
         <h2>Where does it run?</h2>
@@ -640,7 +517,7 @@ function App() {
         </div>
       </section>
       <div className="division">
-        <span>Put the measurements to work</span>
+        <span>Inspect the individual tools</span>
         <div style={hatch} />
         <span>B — F</span>
       </div>

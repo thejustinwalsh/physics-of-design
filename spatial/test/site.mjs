@@ -70,7 +70,7 @@ for (const engine of process.env.CHROMIUM_ONLY
         document.querySelector('.book-title').textContent.startsWith('oklch'),
       );
       await page.locator('.audit summary').click();
-      assert.equal(await page.locator('tbody tr').count(), 16);
+      assert.equal(await page.locator('.audit tbody tr').count(), 16);
       await check();
       const [download] = await Promise.all([
         page.waitForEvent('download'),
@@ -109,7 +109,7 @@ for (const engine of process.env.CHROMIUM_ONLY
       await page.locator('.poster summary').first().click();
       await check();
       if ([390, 768, 1440].includes(width)) {
-        for (const selector of ['.hero-controls', '.p0', '.p2', '.p3']) {
+        for (const selector of ['.hero-controls', '.p2', '.p3']) {
           const track = selector + ' .track';
           await center(track);
           const a = await page.locator(track).boundingBox();
@@ -153,44 +153,20 @@ for (const engine of process.env.CHROMIUM_ONLY
         );
       }
       assert.equal(await page.locator('.decision-readout output').count(), 6);
-      const order = page.locator('.order');
-      const measure = () =>
-        order.evaluate((el) => ({
-          min: Number(el.dataset.min),
-          mode: el.dataset.mode,
-          width: el.clientWidth,
-          overflow: el.scrollWidth - el.clientWidth,
-        }));
-      await page.locator('.p0').getByRole('slider').press('End');
-      const plateau = await measure();
-      assert.equal(plateau.mode, 'inline');
-      assert.equal(await page.locator('#field,#examples').count(), 0);
-      const testEdge = page.locator('.test-edge button');
-      await testEdge.click();
-      const below = await measure();
-      assert.equal(below.mode, 'split');
-      assert.equal(below.width, plateau.min - 1);
-      await testEdge.click();
-      const edge = await measure();
-      assert.equal(edge.mode, 'inline');
-      assert.equal(edge.width, plateau.min);
-      assert.equal(edge.overflow, 0);
-      await page.getByRole('button', { name: 'Try longer' }).click();
-      const next = await measure();
-      assert.ok(next.min > plateau.min + 80);
-      assert.equal(next.mode, next.width >= next.min ? 'inline' : 'split');
-      assert.equal(next.overflow, 0);
-      await page.getByLabel('Flower name').fill('W'.repeat(28));
-      await page.locator('.p0').getByRole('slider').press('Home');
-      assert.equal((await measure()).mode, 'split');
-      const bounds = await order.boundingBox();
-      const controls = await page.locator('.p0 .tray').boundingBox();
-      assert.ok(bounds.y + bounds.height + 27 <= controls.y);
-      assert.equal((await measure()).overflow, 0);
-      await order.getByRole('button').click();
+      assert.equal(await page.locator('#field,#examples,.order').count(), 0);
+      const index = page.locator('#inspection .prints');
+      assert.deepEqual(await index.locator('span').allTextContents(), [
+        'Cosmos',
+        'Dahlia',
+        'Aster',
+      ]);
+      const plateau = await index.evaluate((el) => ({
+        width: el.getBoundingClientRect().width,
+        count: Number(el.style.getPropertyValue('--count')),
+      }));
       assert.equal(
-        await order.getByRole('button').getAttribute('aria-pressed'),
-        'true',
+        plateau.count,
+        plateau.width >= 402 ? 3 : plateau.width >= 264 ? 2 : 1,
       );
       await check();
       await page.evaluate(() => window.unmountSpatial());
@@ -204,9 +180,6 @@ for (const engine of process.env.CHROMIUM_ONLY
         reducedMotion,
         ...result,
         plateau,
-        below,
-        edge,
-        next,
       });
       await page.close();
     } finally {

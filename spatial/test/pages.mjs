@@ -194,7 +194,7 @@ for (const engine of process.env.CHROMIUM_ONLY
         if (name === 'index') {
           await page.locator('.hero-controls').waitFor();
           await page
-            .locator('.poster details')
+            .locator('.poster details, .collection-demo details')
             .evaluateAll((items) => items.forEach((e) => (e.open = true)));
           const all = await page.locator('.folio code').allTextContents();
           assert.deepEqual(

@@ -52,3 +52,7 @@ Keep Night Garden, its motion and the responsive print layout. Remove scripted d
 ## Night Garden revision
 
 Keep the botanical cover and its controls. Move the yellow ticket comparison to a dedicated study page. Show why measuring a real label matters by changing an order at the exact width where its price and button would stop fitting. Keep feedback stable under a finger. Motion follows the change in measured state and respects reduced motion. Treat the chosen flower names and visual treatment as art direction.
+
+## Night Garden print collection
+
+Restore Cosmos, Dahlia and Aster. Lead with the full collection right after the hero. Let readers browse and download an illustrated print, compare phone, iPad and desktop and stress the headline. Preserve the expressive artwork, readable type and complete action. Let the agent supply art direction and possible compositions. Use the recorded MCP plan, trial each feasible arrangement in its own rendered viewport, project necessary space reductions and remeasure. Surface both rejected and adopted geometry. Keep the original three-print width exercise as an optional inspection detail. No invented conversation or preference score.

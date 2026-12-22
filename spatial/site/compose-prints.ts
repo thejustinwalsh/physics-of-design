@@ -1,0 +1,241 @@
+import {
+  chooseArrangement,
+  createLayout,
+  fitText,
+  measureFold,
+  projectFold,
+  readTypography,
+  typeStyles,
+  contrastRatio,
+} from '../src/index';
+import {
+  prints,
+  type Edition,
+  type Mode,
+  type Report,
+  type Trial,
+} from './print-data';
+
+const {
+  input,
+  plan,
+  result: { handoff },
+} = prints;
+const gallery = createLayout([
+  {
+    id: 'Triptych',
+    columns: [input.column * 1.65, input.column, 182],
+    gap: handoff.gap,
+  },
+  { id: 'Spread', columns: [input.column, 238], gap: handoff.gap },
+  { id: 'Portrait', columns: [0] },
+]);
+
+// The agent sets the preferred prominence of the print. Test actual line breaks,
+// then solve the remaining vertical deficit with bounded changes to art and gaps.
+export function compose(root: HTMLElement, edition: Edition): Report {
+  const find = (sel: string) => root.querySelector<HTMLElement>(sel)!;
+  const title = find('h1'),
+    copy = find('.caption p'),
+    art = find('.plate-art'),
+    action = find('[data-action]');
+  const width = root.clientWidth,
+    height = window.innerHeight;
+  const pad = Math.min(handoff.pad, Math.floor(width * 0.05));
+  root.style.setProperty('--pad', pad + 'px');
+  const available = gallery(Math.max(0, width - 2 * pad));
+  const first = available.choice!.id as Mode;
+  const gap = handoff.gap;
+  const master = Math.round(Math.min(width * 1.38, 1120));
+
+  function render(
+    id: Mode,
+    artHeight: number,
+    space: number,
+    artFirst = false,
+  ) {
+    root.dataset.priority = artFirst ? 'art' : 'type';
+    root.dataset.mode = id;
+    root.style.setProperty('--height', artHeight + 'px');
+    root.style.setProperty('--space', space + 'px');
+    const fit = fitText(title, {
+      min: 28,
+      max: Math.min(
+        artFirst ? Math.round(handoff.title * 0.6) : handoff.title,
+        id === 'Facing'
+          ? Math.max(28, Math.floor(height * 0.145))
+          : handoff.title,
+      ),
+      step: 2,
+      lines: 2,
+      rhythm: input.type,
+    });
+    const style = typeStyles(fit.rhythm!);
+    Object.assign(title.style, style.title);
+    Object.assign(copy.style, style.body);
+    Object.assign(title.parentElement!.style, style.group);
+    const typography = readTypography(title, copy);
+    const reading = measureFold(action, { id, controls: [] });
+    if (!reading) throw Error('Expected the mounted download action');
+    const bounds = action.getBoundingClientRect();
+    const clear =
+      reading.reachable &&
+      !reading.clipped &&
+      [
+        [0.1, 0.15],
+        [0.9, 0.15],
+        [0.1, 0.85],
+        [0.9, 0.85],
+      ].every(([x, y]) =>
+        action.contains(
+          document.elementFromPoint(
+            bounds.x + bounds.width * x,
+            bounds.y + bounds.height * y,
+          ),
+        ),
+      );
+    const overflow = Math.max(
+      0,
+      root.scrollWidth - width,
+      title.scrollWidth - title.clientWidth,
+      copy.scrollWidth - copy.clientWidth,
+    );
+    const minTarget = Math.min(
+      ...Array.from(root.querySelectorAll<HTMLElement>('button'), (el) => {
+        const r = el.getBoundingClientRect();
+        return Math.min(r.width, r.height);
+      }),
+    );
+    const row = {
+      ...reading.observation,
+      top: bounds.top + scrollY,
+      bottom: bounds.bottom + scrollY,
+      height,
+      insetBottom: pad,
+      clear,
+      minTarget,
+      overflow,
+    };
+    const pass =
+      chooseArrangement([row], plan.min).choice !== null &&
+      typography.intact &&
+      fit.fit;
+    const t: Trial = {
+      id,
+      art: art.offsetHeight,
+      artWidth: art.offsetWidth,
+      size: typography.title,
+      lines: typography.lines,
+      slack: height - pad - row.bottom,
+      clear,
+      overflow,
+      minTarget,
+      crossAxisFits: row.crossAxisFits,
+      top: row.top,
+      bottom: row.bottom,
+      height,
+      pass,
+      gap: space,
+    };
+    return { t, typography, attempts: fit.trials.length, row };
+  }
+  const original = render('Portrait', master, gap);
+  function solve(artFirst: boolean) {
+    const start =
+      first === 'Triptych'
+        ? Math.max(520, Math.min(900, height - 150))
+        : first === 'Spread'
+          ? Math.round(width * (artFirst ? 1.03 : 0.81))
+          : master;
+    const minArt =
+      first === 'Spread' ? Math.min(start, 375) : Math.min(235, start);
+    const trials = [original.t];
+    let final = original;
+    if (first !== 'Portrait' || artFirst) {
+      final = render(first, start, gap, artFirst);
+      trials.push(final.t);
+    }
+    if (!final.t.pass && first !== 'Triptych') {
+      const projection = projectFold({
+        ...final.row,
+        controls: [
+          { id: 'art', current: start, min: minArt, influence: 1, cost: 3 },
+          { id: 'space', current: gap, min: 12, influence: 2, cost: 1 },
+        ],
+      });
+      if (projection.values && projection.status === 'adjust') {
+        const [art, gutter] = projection.values;
+        final = render(
+          first,
+          Math.floor(art.value),
+          Math.floor(gutter.value),
+          artFirst,
+        );
+        trials.push(final.t);
+      }
+    }
+    if (!final.t.pass) {
+      // A landscape frame can put art and copy on one baseline. This
+      // changes the influence of artwork on action position to zero.
+      if (width - 2 * pad >= input.column + 238 + gap) {
+        final = render(
+          'Facing',
+          Math.max(180, Math.min(740, height - 110)),
+          12,
+          artFirst,
+        );
+        trials.push(final.t);
+      } else {
+        const pocketHeight = Math.max(
+          128,
+          Math.min(285, Math.floor(height * 0.3)),
+        );
+        final = render('Pocket', pocketHeight, 14, artFirst);
+        trials.push(final.t);
+        if (!final.t.pass && final.t.slack < 0) {
+          const next = projectFold({
+            ...final.row,
+            controls: [
+              {
+                id: 'art',
+                current: pocketHeight,
+                min: 92,
+                influence: 1,
+                cost: 3,
+              },
+              { id: 'space', current: 14, min: 8, influence: 2, cost: 1 },
+            ],
+          });
+          if (next.values) {
+            final = render(
+              'Pocket',
+              Math.floor(next.values[0].value),
+              Math.floor(next.values[1].value),
+              artFirst,
+            );
+            trials.push(final.t);
+          }
+        }
+      }
+    }
+    return { trials, final };
+  }
+  const alternative = solve(!edition.artFirst).final.t;
+  // Reapply the master after the other priority has changed the DOM.
+  if (first === 'Portrait' && !edition.artFirst)
+    render('Portrait', master, gap);
+  const chosen = solve(edition.artFirst);
+  const final = edition.draft ? render('Portrait', master, gap) : chosen.final;
+  return {
+    edition,
+    trials: chosen.trials,
+    alternative,
+    current: final.t,
+    ratio: contrastRatio(plan.colors.onAction, plan.colors.action),
+    width,
+    height,
+    tracking: final.typography.trackingEm,
+    attempts: final.attempts,
+    pass: final.t.pass,
+  };
+}

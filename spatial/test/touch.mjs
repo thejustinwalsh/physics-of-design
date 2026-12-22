@@ -50,7 +50,7 @@ try {
             requestAnimationFrame(() => requestAnimationFrame(() => r())),
           ),
       );
-    for (const selector of ['.hero-controls', '.p0', '.p2', '.p3']) {
+    for (const selector of ['.hero-controls', '.p2', '.p3']) {
       const root = p.locator(selector),
         thumb = root.locator('.thumb'),
         input = root.getByRole('slider'),
