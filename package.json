@@ -8,7 +8,19 @@
     "design": "./dist/cli.js"
   },
   "exports": {
-    ".": "./dist/index.js"
+    ".": "./dist/index.js",
+    "./motion": {
+      "types": "./dist/motion-runtime.d.ts",
+      "default": "./dist/motion-runtime.js"
+    },
+    "./layout": {
+      "types": "./dist/layout-runtime.d.ts",
+      "default": "./dist/layout-runtime.js"
+    },
+    "./browser": {
+      "types": "./dist/browser-runtime.d.ts",
+      "default": "./dist/browser-runtime.js"
+    }
   },
   "scripts": {
     "build": "tsc && chmod +x dist/cli.js",
@@ -24,12 +36,8 @@
     "verify:all": "node scripts/verify.mjs --all",
     "native:provision": "sh scripts/provision-native.sh",
     "native:start": "node scripts/native-session.mjs",
-    "selector:provision": "sh scripts/provision-selector.sh",
-    "selector:smoke": "DESIGN_SEMIF_BIN=./scripts/semif-local.sh node scripts/selector-smoke.mjs",
-    "evaluate:agent": "DESIGN_SEMIF_BIN=./scripts/semif-local.sh node scripts/evaluate-agent.mjs",
+    "evaluate:agent": "node scripts/evaluate-agent.mjs",
     "evaluate:ratings": "node scripts/prepare-ratings.mjs artifacts/evaluation-v2",
-    "selector:provision:tiny": "sh scripts/provision-tiny-selector.sh",
-    "selector:probe": "DESIGN_SEMIF_BIN=./scripts/semif-local.sh DESIGN_PROBE_READOUT=balanced node scripts/probe-selector.mjs",
     "tuning:specimens": "node scripts/tuning-specimens.mjs",
     "context:budget": "node scripts/context-budget.mjs",
     "evidence:export": "node scripts/export-evidence.mjs",
@@ -50,7 +58,7 @@
     "validation:proof": "npm run build && node scripts/prove-validation-machine.mjs",
     "evidence:extension": "node scripts/export-design-theory-evidence.mjs",
     "typography:proof": "npm run build && node scripts/prove-typography.mjs",
-    "test:migrations": "node codemods/2026-10-25-nullable-glyph-ink/test.mjs",
+    "test:migrations": "node --test codemods/*/test.mjs",
     "field:proof": "npm run build && node scripts/prove-design-field.mjs",
     "dom:proof": "node scripts/prove-dom-surfaces.mjs",
     "gallery:interactions": "GALLERY_CAPTURE=0 node scripts/prove-gallery-interactions.mjs",

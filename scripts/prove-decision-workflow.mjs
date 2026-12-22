@@ -5,18 +5,7 @@ import { runDecisionWorkflow } from '../dist/decision-workflow.js';
 const input = JSON.parse(
   await readFile('examples/workflow/editorial.json', 'utf8'),
 );
-const useSelector = process.argv.includes('--selector');
 const directory = process.env.DESIGN_WORKFLOW_OUTPUT ?? 'artifacts/workflow';
-if (useSelector)
-  input.selector = {
-    gguf: process.env.DESIGN_GGUF ?? 'artifacts/runtime/Qwen3.5-4B-Q4_K_M.gguf',
-    profile: 'qwen3.5-4b',
-    readout: 'single',
-    maxPromptTokens: 4096,
-    auditDirectory: `${directory}/selector`,
-  };
-else
-  for (const stage of input.workflow.stages) stage.selection = 'mathematical';
 await mkdir(directory, { recursive: true });
 const started = performance.now();
 const first = await runDecisionWorkflow(input);
@@ -25,10 +14,10 @@ await writeFile(
   JSON.stringify(first, null, 2) + '\n',
 );
 assert.equal(first.status, 'proposed');
-assert.equal(first.statistics.neuralCalls, useSelector ? 2 : 0);
+assert.equal(first.statistics.neuralCalls, 0);
 assert.equal(first.statistics.testSelectorCalls, 0);
-assert.equal(first.statistics.completedReadoutPasses, useSelector ? 2 : 0);
-assert.equal(first.statistics.checkpointHashes, useSelector ? 1 : 0);
+assert.equal(first.statistics.completedReadoutPasses, 0);
+assert.equal(first.statistics.checkpointHashes, 0);
 const firstMs = performance.now() - started;
 const replayStarted = performance.now();
 const replay = await runDecisionWorkflow({
@@ -54,7 +43,7 @@ assert.equal(partial.statistics.selectorCalls, 0);
 const report = {
   createdAt: new Date().toISOString(),
   implementation: 'Executable dependency-ordered design-stage machine',
-  realNeuralReadouts: useSelector,
+  realNeuralReadouts: false,
   firstMs,
   replayMs,
   statistics: first.statistics,
@@ -76,7 +65,7 @@ const report = {
     statistics: partial.statistics,
   },
   scope:
-    'Two sequential, conditioned design decisions with bounded mathematical exploration. Optional real local model chooses a mathematical alternative at each stage. Renderer checks remain pending. This is a protocol/reuse demonstration, not a design-quality or throughput benchmark.',
+    'Two sequential, conditioned design decisions with bounded mathematical exploration. Renderer checks remain pending. This is a protocol/reuse demonstration, not a design-quality or throughput benchmark.',
 };
 await writeFile(
   `${directory}/replay.json`,

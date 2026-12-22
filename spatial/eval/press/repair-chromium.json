@@ -1,0 +1,207 @@
+[
+  {
+    "key": "cobalt",
+    "stage": "repair",
+    "hash": "7f1e9afa544dfa2e5868be0c64ba2562a0e445477e0a27bea11e1b36c2dc37bc",
+    "engine": "chromium",
+    "version": "159.0.8154.112",
+    "cases": [
+      {
+        "id": "320",
+        "top": 475.25,
+        "bottom": 539.640625,
+        "crossAxisFits": true,
+        "height": 640,
+        "overflow": 0,
+        "minTarget": 44,
+        "reach": true,
+        "content": true,
+        "artHeight": 126.078125,
+        "titleHeight": 36.625,
+        "reducedAtRest": true,
+        "slack": 100.359375,
+        "action": true
+      },
+      {
+        "id": "390",
+        "top": 577.4375,
+        "bottom": 641.828125,
+        "crossAxisFits": true,
+        "height": 844,
+        "overflow": 0,
+        "minTarget": 44,
+        "reach": true,
+        "content": true,
+        "artHeight": 225.515625,
+        "titleHeight": 39.375,
+        "reducedAtRest": true,
+        "slack": 202.171875,
+        "action": true
+      },
+      {
+        "id": "768",
+        "top": 281.03125,
+        "bottom": 353.03125,
+        "crossAxisFits": true,
+        "height": 900,
+        "overflow": 0,
+        "minTarget": 44,
+        "reach": true,
+        "content": true,
+        "artHeight": 265.625,
+        "titleHeight": 50.9375,
+        "reducedAtRest": true,
+        "slack": 546.96875,
+        "action": true
+      },
+      {
+        "id": "1024",
+        "top": 306.921875,
+        "bottom": 378.921875,
+        "crossAxisFits": true,
+        "height": 768,
+        "overflow": 0,
+        "minTarget": 44,
+        "reach": true,
+        "content": true,
+        "artHeight": 356.890625,
+        "titleHeight": 67.921875,
+        "reducedAtRest": true,
+        "slack": 389.078125,
+        "action": true
+      },
+      {
+        "id": "1600",
+        "top": 372.4375,
+        "bottom": 461.828125,
+        "crossAxisFits": true,
+        "height": 950,
+        "overflow": 0,
+        "minTarget": 44,
+        "reach": true,
+        "content": true,
+        "artHeight": 538.359375,
+        "titleHeight": 102.953125,
+        "reducedAtRest": true,
+        "slack": 488.171875,
+        "action": true
+      },
+      {
+        "id": "320-long",
+        "top": 423.671875,
+        "bottom": 488.0625,
+        "crossAxisFits": true,
+        "height": 640,
+        "overflow": 0,
+        "minTarget": 44,
+        "reach": true,
+        "content": true,
+        "artHeight": 126.078125,
+        "titleHeight": 183.125,
+        "reducedAtRest": true,
+        "slack": 151.9375,
+        "action": true
+      },
+      {
+        "id": "390-long",
+        "top": 695.5625,
+        "bottom": 759.953125,
+        "crossAxisFits": true,
+        "height": 844,
+        "overflow": 0,
+        "minTarget": 44,
+        "reach": true,
+        "content": true,
+        "artHeight": 225.515625,
+        "titleHeight": 157.5,
+        "reducedAtRest": true,
+        "slack": 84.046875,
+        "action": true
+      },
+      {
+        "id": "768-long",
+        "top": 433.84375,
+        "bottom": 505.84375,
+        "crossAxisFits": true,
+        "height": 900,
+        "overflow": 0,
+        "minTarget": 44,
+        "reach": true,
+        "content": true,
+        "artHeight": 265.625,
+        "titleHeight": 203.75,
+        "reducedAtRest": true,
+        "slack": 394.15625,
+        "action": true
+      },
+      {
+        "id": "1024-long",
+        "top": 510.6875,
+        "bottom": 582.6875,
+        "crossAxisFits": true,
+        "height": 768,
+        "overflow": 0,
+        "minTarget": 44,
+        "reach": true,
+        "content": true,
+        "artHeight": 356.890625,
+        "titleHeight": 271.6875,
+        "reducedAtRest": true,
+        "slack": 185.3125,
+        "action": true
+      },
+      {
+        "id": "1600-long",
+        "top": 578.34375,
+        "bottom": 667.734375,
+        "crossAxisFits": true,
+        "height": 950,
+        "overflow": 0,
+        "minTarget": 44,
+        "reach": true,
+        "content": true,
+        "artHeight": 538.359375,
+        "titleHeight": 308.859375,
+        "reducedAtRest": true,
+        "slack": 282.265625,
+        "action": true
+      }
+    ],
+    "errors": [],
+    "flow": {
+      "keyboard": true,
+      "drag": true,
+      "stable": true,
+      "changedArt": true,
+      "confirmed": true,
+      "back": true,
+      "disposed": true
+    },
+    "drag": [
+      {
+        "value": 8,
+        "drift": 0
+      },
+      {
+        "value": 26,
+        "drift": 0
+      },
+      {
+        "value": 46,
+        "drift": 0
+      },
+      {
+        "value": 63,
+        "drift": 0
+      },
+      {
+        "value": 81,
+        "drift": 0
+      },
+      {
+        "value": 98,
+        "drift": 0
+      }
+    ]
+  }
+]

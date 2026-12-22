@@ -119,6 +119,31 @@ async function main() {
             ...fullResult,
             pointer: '/workflow',
           };
+        if (command === 'palette candidates')
+          for (const [index, candidate] of (
+            view.summary as { candidates: Record<string, unknown>[] }
+          ).candidates.entries())
+            candidate.system = {
+              ...fullResult,
+              pointer: `/candidates/${index}/system`,
+            };
+        if (command === 'composition plan' && r.bento) {
+          const bento = (
+            view.summary as {
+              bento: {
+                program: unknown;
+                candidates: Record<string, unknown>[];
+              };
+            }
+          ).bento;
+          if ((r.bento as { program: unknown }).program)
+            bento.program = { ...fullResult, pointer: '/bento/program' };
+          for (const [index, candidate] of bento.candidates.entries())
+            candidate.placement = {
+              ...fullResult,
+              pointer: `/bento/candidates/${index}`,
+            };
+        }
       }
       process.stdout.write(
         JSON.stringify({
@@ -136,10 +161,6 @@ async function main() {
       resolveFiles ? await resolveDesignFileReferences(value) : value,
       {
         signal: cancellation.signal,
-        onProgress: (progress) =>
-          process.stderr.write(
-            JSON.stringify({ type: 'design.progress', ...progress }) + '\n',
-          ),
       },
     );
   if (jsonl) {

@@ -1,0 +1,621 @@
+{
+  "baseline": {
+    "seconds": 493.05,
+    "total": 855108,
+    "input": 109736,
+    "output": 6661,
+    "reasoning": 29015,
+    "read": 709696,
+    "write": 0,
+    "attempts": 6,
+    "steps": 57,
+    "tools": 95,
+    "toolErrors": 10,
+    "passed": 138,
+    "checks": 138,
+    "completed": 6,
+    "firstAttemptPasses": 6,
+    "allPassed": 6,
+    "readSkill": 0
+  },
+  "guided": {
+    "seconds": 627.61,
+    "total": 1318722,
+    "input": 179538,
+    "output": 8369,
+    "reasoning": 35891,
+    "read": 1094924,
+    "write": 0,
+    "attempts": 6,
+    "steps": 79,
+    "tools": 128,
+    "toolErrors": 9,
+    "passed": 138,
+    "checks": 138,
+    "completed": 6,
+    "firstAttemptPasses": 6,
+    "allPassed": 6,
+    "readSkill": 6
+  },
+  "pairs": [
+    {
+      "cohort": "A",
+      "name": "inspector",
+      "passDelta": 0,
+      "tokenDelta": 137226,
+      "secondsDelta": -115.64
+    },
+    {
+      "cohort": "A",
+      "name": "headline",
+      "passDelta": 0,
+      "tokenDelta": 77852,
+      "secondsDelta": 145.72
+    },
+    {
+      "cohort": "A",
+      "name": "release",
+      "passDelta": 0,
+      "tokenDelta": -6203,
+      "secondsDelta": -3.9
+    },
+    {
+      "cohort": "B",
+      "name": "inspector",
+      "passDelta": 0,
+      "tokenDelta": 247362,
+      "secondsDelta": 101.91
+    },
+    {
+      "cohort": "C",
+      "name": "inspector",
+      "passDelta": 0,
+      "tokenDelta": -26003,
+      "secondsDelta": -10.23
+    },
+    {
+      "cohort": "C",
+      "name": "headline",
+      "passDelta": 0,
+      "tokenDelta": 33380,
+      "secondsDelta": 16.7
+    }
+  ],
+  "rows": [
+    {
+      "cohort": "A",
+      "name": "inspector",
+      "arm": "without_skill",
+      "skill": false,
+      "attempts": 1,
+      "seconds": 147.25,
+      "steps": 6,
+      "tools": 13,
+      "toolErrors": 2,
+      "total": 81574,
+      "input": 16057,
+      "output": 932,
+      "reasoning": 713,
+      "read": 63872,
+      "write": 0,
+      "passed": 20,
+      "checks": 20,
+      "failed": [],
+      "calls": {
+        "chromium": {
+          "createLayout": 1,
+          "length": 24,
+          "inspectLayout": 10
+        },
+        "webkit": {
+          "createLayout": 1,
+          "length": 24,
+          "inspectLayout": 10
+        }
+      },
+      "sha256": "3d093586e3668b12a14ab5fee4d8e683294f13c8966ac763ccd6f65788fc03b2"
+    },
+    {
+      "cohort": "A",
+      "name": "inspector",
+      "arm": "with_skill",
+      "skill": true,
+      "attempts": 1,
+      "seconds": 31.61,
+      "steps": 14,
+      "tools": 25,
+      "toolErrors": 2,
+      "total": 218800,
+      "input": 37071,
+      "output": 1703,
+      "reasoning": 2090,
+      "read": 177936,
+      "write": 0,
+      "passed": 20,
+      "checks": 20,
+      "failed": [],
+      "calls": {
+        "chromium": {
+          "createLayout": 10,
+          "length": 150,
+          "inspectLayout": 10
+        },
+        "webkit": {
+          "createLayout": 10,
+          "length": 150,
+          "inspectLayout": 10
+        }
+      },
+      "sha256": "69d4854f50f73f0cc5d6bd24ec25043a320b240e7f9b477d9cabbce182147202"
+    },
+    {
+      "cohort": "A",
+      "name": "headline",
+      "arm": "without_skill",
+      "skill": false,
+      "attempts": 1,
+      "seconds": 61.41,
+      "steps": 7,
+      "tools": 11,
+      "toolErrors": 1,
+      "total": 106228,
+      "input": 13341,
+      "output": 1175,
+      "reasoning": 8640,
+      "read": 83072,
+      "write": 0,
+      "passed": 26,
+      "checks": 26,
+      "failed": [],
+      "calls": {
+        "chromium": {
+          "solveRole": 7,
+          "describeColor": 14,
+          "contrastRatio": 159,
+          "relativeLuminance": 318,
+          "fitText": 7,
+          "createType": 7,
+          "length": 128,
+          "swatch": 152
+        },
+        "webkit": {
+          "solveRole": 7,
+          "describeColor": 14,
+          "contrastRatio": 159,
+          "relativeLuminance": 318,
+          "fitText": 7,
+          "createType": 7,
+          "length": 128,
+          "swatch": 152
+        }
+      },
+      "sha256": "792a6d475c8ad148a85bbfc1c0c38a3d88fe4f97c3a1561f263c2d1e605f8ae9"
+    },
+    {
+      "cohort": "A",
+      "name": "headline",
+      "arm": "with_skill",
+      "skill": true,
+      "attempts": 1,
+      "seconds": 207.13,
+      "steps": 8,
+      "tools": 16,
+      "toolErrors": 1,
+      "total": 184080,
+      "input": 35491,
+      "output": 1302,
+      "reasoning": 13911,
+      "read": 133376,
+      "write": 0,
+      "passed": 26,
+      "checks": 26,
+      "failed": [],
+      "calls": {
+        "chromium": {
+          "describeColor": 21,
+          "solveRole": 7,
+          "contrastRatio": 159,
+          "relativeLuminance": 318,
+          "fitText": 7,
+          "createType": 7,
+          "length": 128,
+          "swatch": 152
+        },
+        "webkit": {
+          "describeColor": 21,
+          "solveRole": 7,
+          "contrastRatio": 159,
+          "relativeLuminance": 318,
+          "fitText": 7,
+          "createType": 7,
+          "length": 128,
+          "swatch": 152
+        }
+      },
+      "sha256": "670310776d77c49bf2571167edd20bbc4f11e2aa64c7e3a38725138c1b57b0e0"
+    },
+    {
+      "cohort": "A",
+      "name": "release",
+      "arm": "without_skill",
+      "skill": false,
+      "attempts": 1,
+      "seconds": 39.9,
+      "steps": 12,
+      "tools": 21,
+      "toolErrors": 3,
+      "total": 180576,
+      "input": 15434,
+      "output": 1512,
+      "reasoning": 4910,
+      "read": 158720,
+      "write": 0,
+      "passed": 26,
+      "checks": 26,
+      "failed": [],
+      "calls": {
+        "chromium": {
+          "createVerification": 2,
+          "createDecisions": 2
+        },
+        "webkit": {
+          "createVerification": 2,
+          "createDecisions": 2
+        }
+      },
+      "exploratory": {
+        "chromium": {
+          "pass": true
+        },
+        "webkit": {
+          "pass": true
+        }
+      },
+      "sha256": "c10d31de6349d8bdfed74221bfa59e958edc8eb70d49b654eb91487365a3e9b3"
+    },
+    {
+      "cohort": "A",
+      "name": "release",
+      "arm": "with_skill",
+      "skill": true,
+      "attempts": 1,
+      "seconds": 36,
+      "steps": 11,
+      "tools": 19,
+      "toolErrors": 1,
+      "total": 174373,
+      "input": 26504,
+      "output": 1530,
+      "reasoning": 2407,
+      "read": 143932,
+      "write": 0,
+      "passed": 26,
+      "checks": 26,
+      "failed": [],
+      "calls": {
+        "chromium": {
+          "createDecisions": 2,
+          "createVerification": 2
+        },
+        "webkit": {
+          "createDecisions": 2,
+          "createVerification": 2
+        }
+      },
+      "exploratory": {
+        "chromium": {
+          "pass": false
+        },
+        "webkit": {
+          "pass": false
+        }
+      },
+      "sha256": "5773a14c8cd1405dc797151a5e8266e84186e61d7cab0473b1084d68dcb20ab2"
+    },
+    {
+      "cohort": "B",
+      "name": "inspector",
+      "arm": "without_skill",
+      "skill": false,
+      "attempts": 1,
+      "seconds": 95.17,
+      "steps": 7,
+      "tools": 12,
+      "toolErrors": 1,
+      "total": 99516,
+      "input": 12986,
+      "output": 735,
+      "reasoning": 2787,
+      "read": 83008,
+      "write": 0,
+      "passed": 20,
+      "checks": 20,
+      "failed": [],
+      "calls": {
+        "chromium": {
+          "createLayout": 1,
+          "length": 24,
+          "inspectLayout": 10
+        },
+        "webkit": {
+          "createLayout": 1,
+          "length": 24,
+          "inspectLayout": 10
+        }
+      },
+      "sha256": "5dc5fbdc128886dd119e683ca5011ca33e24c41842cf7e1a756c6ca9af3be4b7"
+    },
+    {
+      "cohort": "B",
+      "name": "inspector",
+      "arm": "with_skill",
+      "skill": true,
+      "attempts": 1,
+      "seconds": 197.08,
+      "steps": 21,
+      "tools": 30,
+      "toolErrors": 2,
+      "total": 346878,
+      "input": 28001,
+      "output": 1382,
+      "reasoning": 6007,
+      "read": 311488,
+      "write": 0,
+      "passed": 20,
+      "checks": 20,
+      "failed": [],
+      "calls": {
+        "chromium": {
+          "createLayout": 1,
+          "length": 24,
+          "inspectLayout": 10
+        },
+        "webkit": {
+          "createLayout": 1,
+          "length": 24,
+          "inspectLayout": 10
+        }
+      },
+      "sha256": "1496d747b4289132aab61dd8cb61dc462f30f81362529e0219681277b5813eed"
+    },
+    {
+      "cohort": "C",
+      "name": "inspector",
+      "arm": "without_skill",
+      "skill": false,
+      "attempts": 1,
+      "seconds": 56.13,
+      "steps": 14,
+      "tools": 20,
+      "toolErrors": 2,
+      "total": 204688,
+      "input": 21542,
+      "output": 1163,
+      "reasoning": 2783,
+      "read": 179200,
+      "write": 0,
+      "passed": 20,
+      "checks": 20,
+      "failed": [],
+      "calls": {
+        "chromium": {
+          "createLayout": 1,
+          "length": 24,
+          "inspectLayout": 10
+        },
+        "webkit": {
+          "createLayout": 1,
+          "length": 24,
+          "inspectLayout": 10
+        }
+      },
+      "sha256": "a173788c284bd4115c912cca9bd76bcbd3463e995aae5ef7fd1e7fded7e1d0c6"
+    },
+    {
+      "cohort": "C",
+      "name": "inspector",
+      "arm": "with_skill",
+      "skill": true,
+      "attempts": 1,
+      "seconds": 45.9,
+      "steps": 12,
+      "tools": 19,
+      "toolErrors": 2,
+      "total": 178685,
+      "input": 21188,
+      "output": 1063,
+      "reasoning": 2322,
+      "read": 154112,
+      "write": 0,
+      "passed": 20,
+      "checks": 20,
+      "failed": [],
+      "calls": {
+        "chromium": {
+          "createLayout": 1,
+          "length": 24,
+          "inspectLayout": 10
+        },
+        "webkit": {
+          "createLayout": 1,
+          "length": 24,
+          "inspectLayout": 10
+        }
+      },
+      "sha256": "3a3bf6d53ddd089b738c9407c4a663fbe46bef853f7c1ccb50ba4da3bffb1298"
+    },
+    {
+      "cohort": "C",
+      "name": "headline",
+      "arm": "without_skill",
+      "skill": false,
+      "attempts": 1,
+      "seconds": 93.19,
+      "steps": 11,
+      "tools": 18,
+      "toolErrors": 1,
+      "total": 182526,
+      "input": 30376,
+      "output": 1144,
+      "reasoning": 9182,
+      "read": 141824,
+      "write": 0,
+      "passed": 26,
+      "checks": 26,
+      "failed": [],
+      "calls": {
+        "chromium": {
+          "solveRole": 7,
+          "describeColor": 14,
+          "contrastRatio": 166,
+          "relativeLuminance": 332,
+          "fitText": 7,
+          "createType": 7,
+          "length": 128,
+          "swatch": 152
+        },
+        "webkit": {
+          "solveRole": 7,
+          "describeColor": 14,
+          "contrastRatio": 166,
+          "relativeLuminance": 332,
+          "fitText": 7,
+          "createType": 7,
+          "length": 128,
+          "swatch": 152
+        }
+      },
+      "sha256": "f9dfab0ba949a56ecd423b8f2111179f112eda6226ead18e3dc826953e09a97d"
+    },
+    {
+      "cohort": "C",
+      "name": "headline",
+      "arm": "with_skill",
+      "skill": true,
+      "attempts": 1,
+      "seconds": 109.89,
+      "steps": 13,
+      "tools": 19,
+      "toolErrors": 1,
+      "total": 215906,
+      "input": 31283,
+      "output": 1389,
+      "reasoning": 9154,
+      "read": 174080,
+      "write": 0,
+      "passed": 26,
+      "checks": 26,
+      "failed": [],
+      "calls": {
+        "chromium": {
+          "solveRole": 7,
+          "describeColor": 14,
+          "contrastRatio": 159,
+          "relativeLuminance": 318,
+          "fitText": 7,
+          "createType": 7,
+          "length": 128,
+          "swatch": 152
+        },
+        "webkit": {
+          "solveRole": 7,
+          "describeColor": 14,
+          "contrastRatio": 159,
+          "relativeLuminance": 318,
+          "fitText": 7,
+          "createType": 7,
+          "length": 128,
+          "swatch": 152
+        }
+      },
+      "sha256": "0ac8b08451e0ca894295106dd6b109bca5db5c09e18401c21e8ad3a65d6f4cf5"
+    }
+  ],
+  "excluded": [
+    {
+      "cohort": "B",
+      "name": "headline",
+      "status": [
+        241,
+        null
+      ],
+      "unsuccessful": [
+        {
+          "arm": "without_skill",
+          "attempts": 6,
+          "seconds": 2836.23,
+          "total": 731297
+        }
+      ]
+    },
+    {
+      "cohort": "B",
+      "name": "release",
+      "status": [
+        null,
+        null
+      ],
+      "unsuccessful": []
+    },
+    {
+      "cohort": "C",
+      "name": "release",
+      "status": [
+        -2,
+        null
+      ],
+      "unsuccessful": [
+        {
+          "arm": "without_skill",
+          "attempts": 1,
+          "seconds": 208.67,
+          "total": 14442
+        }
+      ]
+    }
+  ],
+  "singleAttemptPairs": [
+    {
+      "cohort": "A",
+      "name": "inspector",
+      "passDelta": 0,
+      "tokenDelta": 137226,
+      "secondsDelta": -115.64
+    },
+    {
+      "cohort": "A",
+      "name": "headline",
+      "passDelta": 0,
+      "tokenDelta": 77852,
+      "secondsDelta": 145.72
+    },
+    {
+      "cohort": "A",
+      "name": "release",
+      "passDelta": 0,
+      "tokenDelta": -6203,
+      "secondsDelta": -3.9
+    },
+    {
+      "cohort": "B",
+      "name": "inspector",
+      "passDelta": 0,
+      "tokenDelta": 247362,
+      "secondsDelta": 101.91
+    },
+    {
+      "cohort": "C",
+      "name": "inspector",
+      "passDelta": 0,
+      "tokenDelta": -26003,
+      "secondsDelta": -10.23
+    },
+    {
+      "cohort": "C",
+      "name": "headline",
+      "passDelta": 0,
+      "tokenDelta": 33380,
+      "secondsDelta": 16.7
+    }
+  ]
+}

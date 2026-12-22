@@ -1,0 +1,3 @@
+[mcp_servers.design-theory]
+command = "node"
+args = ["-e","const fs=require('node:fs'),p=require('node:path');let d=process.cwd();while(!fs.existsSync(p.join(d,'.codex/config.toml'))){if(fs.existsSync(p.join(d,'.git'))||p.dirname(d)===d)throw Error('Open the configured project');d=p.dirname(d)}process.chdir(d);import(require('node:url').pathToFileURL(p.join(d,\"spatial/lib/mcp.js\")).href)"]

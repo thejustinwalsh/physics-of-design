@@ -11,47 +11,24 @@ import {
   replayDesignHandoff,
   compileDesignBindings,
 } from './decision-machine.js';
-import {
-  SelectorProfileSchema,
-  selectLocalOptions,
-  type SelectorExecutionOptions,
-  checkpointDigest,
-} from './selector.js';
 export const CompositionSolveSchema = z
   .object({
     program: EnergyProgramSchema,
     machine: DesignMachineSpecSchema,
     options: EnergySearchOptionsSchema.optional(),
     recipe: z.unknown().optional(),
-    selector: z
-      .object({
-        gguf: z.string().min(1),
-        profile: SelectorProfileSchema.default('qwen3.5-4b'),
-        readout: z.enum(['single', 'balanced']).default('single'),
-        maxPromptTokens: z.number().int().min(512).max(16384).default(4096),
-        auditDirectory: z.string().optional(),
-      })
-      .strict()
-      .optional(),
   })
   .strict();
-/** Fast search supplies the numeric field; the optional neural readout selects a local proposal only. */
 export async function solveComposition(
   input: z.input<typeof CompositionSolveSchema>,
-  execution: SelectorExecutionOptions = {},
+  execution: { signal?: AbortSignal } = {},
 ) {
+  execution.signal?.throwIfAborted();
   const r = CompositionSolveSchema.parse(input);
   const policyIdentity = hash({
     version: 'composition-policy-v1',
     options: EnergySearchOptionsSchema.parse(r.options ?? {}),
-    selector: r.selector
-      ? {
-          profile: r.selector.profile,
-          readout: r.selector.readout,
-          maxPromptTokens: r.selector.maxPromptTokens,
-          checkpoint: await checkpointDigest(r.selector.gguf),
-        }
-      : 'mathematical',
+    selector: 'mathematical',
   });
   const recipe = r.recipe
     ? z
@@ -96,62 +73,11 @@ export async function solveComposition(
     { validateAssignment },
   );
   if (!search.candidates.length) return { ...search, handoff: null };
-  let selected = search.candidates[0]!,
+  const selected = search.candidates[0]!,
     selection: unknown = {
       policy: 'minimum brief energy with deterministic ties',
       modelCalled: false,
     };
-  if (r.selector && search.candidates.length > 1) {
-    const candidates = search.candidates.slice(
-      0,
-      r.selector.readout === 'balanced' ? 6 : 16,
-    );
-    const readout = await selectLocalOptions(
-      {
-        ...r.selector,
-        payload: {
-          state: {
-            brief: r.program.brief,
-            scope:
-              'These are mathematically admissible proposals, not rendered/verified UI. Choose a local design direction; do not assert validity.',
-            programIdentity: search.programIdentity,
-          },
-          question:
-            'Which candidate best expresses the supplied brief, considering separate preference tensions and keeping expressive tension intentional?',
-          options: candidates.map((c, i) => ({
-            id: `path-${i}`,
-            description: JSON.stringify({
-              assignment: c.assignment,
-              energy: c.energy,
-              factors: [
-                ...new Set(
-                  c.factors
-                    .filter((f) => f.mode === 'preference')
-                    .map((f) => f.id),
-                ),
-              ].map((id) => {
-                const rows = c.factors.filter((f) => f.id === id);
-                return {
-                  id,
-                  valueRange: [
-                    Math.min(...rows.map((f) => f.value)),
-                    Math.max(...rows.map((f) => f.value)),
-                  ],
-                  maxResidual: Math.max(...rows.map((f) => f.residual)),
-                };
-              }),
-            }),
-          })),
-        },
-      },
-      execution,
-    );
-    const index = Number(readout.selected.replace('path-', ''));
-    if (!Number.isInteger(index) || !candidates[index])
-      throw new Error('Selector returned unknown mathematical path');
-    selected = candidates[index]!;
-    selection = { ...readout, modelCalled: true };
-  }
   const handoff = createDesignHandoff({
     program: r.program,
     machine: r.machine,
@@ -171,7 +97,7 @@ export async function solveComposition(
     choiceGraph: search.choiceGraph,
     statistics: {
       ...search.statistics,
-      selectorCalls: r.selector && search.candidates.length > 1 ? 1 : 0,
+      selectorCalls: 0,
     },
     scope: search.scope,
   };

@@ -10,9 +10,27 @@
 | `regions`    | 2–8 named regions with authored minimum measures and shares; finite gap/padding/split policies; optional link to a type-row choice                                      | Available width, column count and every region's allocated width. A paired row must fit all minimums; otherwise it stacks while retaining all regions. If even the stack cannot meet a minimum, the candidate fails. The linked type choice conditions the designated region's minimum using the observed text measure.                                                                           |
 | `appearance` | Named finite alternatives containing ordinary palette, material-pair and motion-analysis inputs; authored direction preference; explicit static native finish           | Fresh executions of `analyzePalette`, `analyzeMaterialPair` and `analyzeMotion`, semantic palette values, spring parameters and surface parameters. Palette/analytic-motion failures and inconsistent/unknown declared material composition are excluded. Material target distances remain separate attributed factors. Composite contrast, appearance and native material parity remain pending. |
 
-All candidates have semantic labels and numeric value aliases, so System 1 receives their meanings through the existing workflow. Each program binds the source/design/content identities, complete kernel input and product brief. Typography feeds the region stage through a real predecessor binding. Appearance can remain independent; a fabricated dependency would add work without a consequence. The shared brief enters each selector's declared context.
+All candidates have semantic labels and numeric value aliases, so System 1 receives their meanings through the existing workflow. Full source/design/content provenance stays in the compilation and resolved output. Each stage binds the source/design identities, its complete kernel (including actual copy and measured cells), and the shared brief. A global content-record tag alone can change without invalidating unchanged choices. Actual text or measurement edits still change their kernel identity or require fresh facts; dependent stages invalidate through their predecessor bindings. Typography feeds the region stage through one such binding. Appearance can remain independent; a fabricated dependency would add work without a consequence. A shared brief change invalidates every stage that consumes it.
+
+Choice reuse does not certify a current renderer. Resolved output retains the new complete input/content identities and `pending-current-renderer`; collect current application bindings and functional evidence after implementation/content changes. Existing recipes compiled with the former broader stage identities require a fresh search once; stored hashes are not rewritten to make old recipes match.
 
 The compiler reserves at most 96 numeric evaluations per stage, enough for its finite candidate domains. It retains up to six Pareto/diverse alternatives through the existing search implementation. Requests allow at most eight kernels and 24 scenarios. This is a finite scope, not a claim of globally optimal layout or taste. An infeasible required stage blocks output resolution; it does not quietly drop a region or invent a token.
+
+## Material quantities and preference residuals
+
+`relational-kernels-v2` separates named material descriptors from authored-band distances:
+
+- `appearance.material.roughnessDifference.value` is the absolute difference between declared roughness parameters. Other relation metrics use their own descriptor units.
+- `appearance.material.roughnessDifference.bandResidual` is dimensionless distance from its authored target band, divided by band width. An exact point target uses scale one in descriptor units, matching `material candidates`.
+- A preference factor's energy is its weighted squared residual. It is neither a material quantity nor aesthetic quality.
+
+For example, a roughness difference of 0.58 inside a 0.2–0.7 band has raw value 0.58 and residual zero. The appearance compiler requests a compact `consequenceKeys` readout of descriptors known across its candidates and surface/spring parameters. These raw quantities reach System 1 separately from preference residuals, even when several alternatives satisfy their bands. Constant values are sent once per option; varying values retain scenario identities. Units and basis are defined once per stage, while full provenance remains in compilation/analyzer receipts. The values describe declared parameters, not measured material appearance.
+
+Ordinary decision stages may request at most 16 declared derived quantities through `consequenceKeys`; the default sends none. Unknown or duplicate keys are invalid. Local-selector cache identities include the readout definition, and unchanged replay makes no new call. Changing a mathematical stage's display-only readout does not invalidate its numeric choice. This is a context view of existing calculations, not an added score or model.
+
+Unknown raw descriptors remain null in resolved values. A candidate with an unknown requested comparison metric fails the hard guard, while unknown unrequested descriptors remain inspectable. Alternatives must declare the same comparison metrics; their attributed conditional target ranges can differ. Omitting a metric cannot make an alternative win with an invented zero.
+
+The old ambiguous `appearance.material.<metric>` output names are removed. Regenerate old compilations and selected JSON from original inputs; the resolver rejects the earlier engine. Do not rewrite saved identities or relabel old renderer evidence. The [dated migration recipe](../codemods/2026-11-04-material-quantities/instructions.md) explains residual-versus-descriptor consumers, nullable values and unit labels. The frozen Relay trial continues using its original v1 toolkit.
 
 ## Execute and resolve
 
@@ -47,13 +65,15 @@ For the smaller frozen request, run `node dist/cli.js kernel compile --input exa
 
 The compiled workflow, full analyzer results and measurements can be written to files and reused with the CLI's hash-bound file references or exact MCP session references. Avoid printing these full artifacts into a builder's context. The compact summary and selected named values are the useful handoff.
 
+`kernel resolve` exposes this existing resolver through CLI/MCP. Supply `{input, compilationIdentity, result}`: the original semantic input, the identity returned by `kernel compile`, and the full `decision run` result. Hash-bound file references can select `/input` and `/identity` from the saved compilation without copying its matrix. Run `design kernel resolve --input resolve-request.json --resolve-file-refs --output app/src/design.selected.json --summary`, then import the saved JSON and use its named values in components. Failed stages, changed compilations and invalid assignments reject; resolving performs no search, inference or renderer measurement. This removes custom glue around the exported resolver, not the obligation to measure the properties the app consumes.
+
 ## Measurement and platform contract
 
 A text cell records scenario, measured width/height and overflow, provider, runtime, source result reference and the original renderer input identity. `kernelTextMeasurementIdentity` binds the adapted cell's exact text, font/style identity, candidate size/leading/tracking, measured width and declared scenario. Its purpose is to catch accidental parameter reuse; it does not authenticate an observation.
 
 The caller's `fontIdentity` must cover actual bytes, face/weight, variation axes, OpenType settings, kerning and optical-sizing policy. Preserve the renderer's own `sourceInputIdentity` and full source receipt separately. A changed string, width, font state, source identity or scenario requires a matching new observation. The compiler rejects missing/duplicate cells and browser cells presented as native evidence.
 
-Scenario units are `css-px` for web, `pt` for iOS and `dp` for Android. `textScale` is the requested stress enlargement; record actual system fontScale and platform behavior in the native source receipt. Do not both preapply a system multiplier and let native apply it again. The measured text cell, not a browser estimate, determines native text height. Layout outputs use the scenario's coordinate unit; `lineHeight` is an absolute layout value, while `lineHeightRatio` is a descriptive ratio. Bind absolute `lineHeight` to React Native/StyleX numeric styles. Row and region geometry remain proposals until their actual components are measured.
+Scenario units are `css-px` for web, `pt` for iOS and `dp` for Android. `textScale` is the requested stress enlargement; record actual system fontScale and platform behavior in the native source receipt. Do not both preapply a system multiplier and let native apply it again. The measured text cell, not a browser estimate, determines native text height. Layout outputs use the scenario's coordinate unit; `lineHeight` is an absolute layout value, while `lineHeightRatio` is a descriptive ratio. React Native takes numeric absolute line height; CSS/StyleX numeric line height is a multiplier, so emit an explicit pixel length for an absolute web value. React Strict DOM consumers must verify their pinned adapter's length conversion in both renderers. Row and region geometry remain proposals until their actual components are measured.
 
 These compilers deliberately cover declared discrete scenarios. A runtime resize needs the shared relational resolver and a current observation or another compiled scenario; selecting the nearest stored width does not establish fit. Keep natural text heights, actual roots and safe-area projection in the renderer adapter. Expo web, iOS and Android require separate current observations.
 
@@ -61,17 +81,16 @@ The Relay font preflight found that the supplied Roboto Flex advertises `pnum` b
 
 ## Bind exact outputs to actual properties
 
-`resolveOutputBindings` accepts one exact source JSON value and its hash, current design/source/input identities, and an array of typed targets. `current.resultIdentity` must equal that exact source hash. For a kernel handoff, use the whole `selected` object as `source.value`; its own embedded `resultIdentity` separately preserves the source workflow hash.
+`resolveOutputBindings` accepts one exact source JSON value, current design/source/input identities, and an array of typed targets. It derives `sourceValueIdentity` and `current.resultIdentity` from that JSON value. Callers may still supply `source.identity` and/or `current.resultIdentity` as pins; either supplied value must equal the exact source hash. A file's byte SHA, a workflow identity and the hash of a selected subobject are different identities. For a kernel handoff, pass the entire resolved output as `source.value`; its embedded `resultIdentity` separately preserves the source workflow hash.
 
 Each target declares a binding ID, scenario identity, platform/unit, RFC 6901 source pointer, rendered surface/test ID, supported property alias, source location and optional numeric tolerance. The resolver copies the scalar expected value from the pointer and signs the manifest with an ordinary integrity hash. It does not read a file, infer a property mapping or claim that the app imported the value.
 
 ```ts
-const source = { value: selected, identity: hash(selected) };
+const source = { value: selected };
 const current = {
   designIdentity,
   sourceIdentity: currentApplicationSourceHash,
   inputIdentity: selected.inputIdentity,
-  resultIdentity: source.identity,
 };
 const manifest = resolveOutputBindings({
   operation: 'resolve',
@@ -96,7 +115,26 @@ const manifest = resolveOutputBindings({
 });
 ```
 
+The returned `manifest.current` contains the complete expected identity. Checking and renderer observations still require all current identities, including the actual selected-payload hash; automatic construction does not relax stale-input checks.
+
 Use a real adapter to collect `getBoundingClientRect`, computed style or native `onLayout`/`onTextLayout` and the corresponding current input/scenario/source identities. The observation names its provider, runtime, source result reference and timestamp. Supply colors in the same normalized representation as the expected emitted value, and state whether a width is the declared box or a different coordinate frame. A transformed bounding rectangle cannot be compared to an untransformed width without an explicit adapter conversion.
+
+For a browser application, the public browser entry supplies that DOM collector:
+
+```ts
+import { collectBrowserOutputBindings } from '@design-theory/toolkit/browser';
+const receipt = collectBrowserOutputBindings(manifest, {
+  current: runningApplication.current,
+  scenario: runningApplication.scenario,
+  scenarioIdentity: runningApplication.scenarioIdentity,
+  resultRef: 'evidence/current-browser-bindings.json',
+});
+// Save the full receipt; pass receipt.observations to bindings check.
+```
+
+Read `runningApplication` from the current application's build/input snapshot, independently of the expected manifest. Matching hashes establish consistency, not authenticity. Put the stable `id` or `data-testid` on the element whose property is being bound. Missing/duplicate targets, hidden boxes, normal line height and unequal row/column gaps remain unknown. Controller springs/material parameters and native features remain unsupported by this DOM collector. Computed width/height retain CSS box-sizing semantics; the receipt's separate viewport rectangles include transforms. No expected number is used to fill a missing fact. The collector takes one synchronous snapshot and leaves no observer/timer to dispose. Native still requires its actual supported measurement adapter.
+
+Color binding comparisons accept equivalent CSS color representations through Color.js XYZ-D65 conversion. The comparison allows only numerical conversion roundoff, preserves alpha and out-of-gamut coordinates, and performs no gamut mapping, backdrop inference or contrast check.
 
 `checkOutputBindings({operation:'check',manifest,current,observations})` returns:
 

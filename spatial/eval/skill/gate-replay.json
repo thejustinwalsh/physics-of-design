@@ -1,0 +1,17 @@
+{
+  "platform": "Node v26.9.0",
+  "rows": [
+    {
+      "arm": "with_skill",
+      "sha256": "5773a14c8cd1405dc797151a5e8266e84186e61d7cab0473b1084d68dcb20ab2",
+      "checks": 13,
+      "acceptedUnexpected": false
+    },
+    {
+      "arm": "without_skill",
+      "sha256": "c10d31de6349d8bdfed74221bfa59e958edc8eb70d49b654eb91487365a3e9b3",
+      "checks": 13,
+      "acceptedUnexpected": false
+    }
+  ]
+}

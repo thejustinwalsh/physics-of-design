@@ -1,0 +1,137 @@
+[
+  {
+    "name": "plan",
+    "args": {
+      "ref": "dt:d1d81b0ca6e6c018320fd22d",
+      "seed": "#ff715c",
+      "min": 48
+    },
+    "bytes": 264,
+    "error": false,
+    "result": {
+      "ref": "dt:09d42b17b7d1b97d8ed81588",
+      "colors": {
+        "canvas": "#170a08",
+        "surface": "#231c1b",
+        "text": "#ffe0da",
+        "muted": "#ae8881",
+        "border": "#766460",
+        "action": "#ff715c",
+        "hover": "#ffa595",
+        "onAction": "#000000",
+        "focus": "#d98500",
+        "accent": "#be7617"
+      },
+      "palettePass": true,
+      "min": 48
+    }
+  },
+  {
+    "name": "explore",
+    "args": {
+      "ref": "dt:09d42b17b7d1b97d8ed81588"
+    },
+    "bytes": 165,
+    "error": false,
+    "result": {
+      "ref": "dt:fe04c41656ee49dd10863dac",
+      "reusedColor": true,
+      "tested": 150,
+      "viable": 120,
+      "handoff": {
+        "pad": 12,
+        "gap": 14,
+        "title": 42,
+        "columns": [
+          1,
+          2,
+          3
+        ],
+        "widths": [
+          360,
+          820,
+          1440
+        ]
+      }
+    }
+  },
+  {
+    "name": "measure",
+    "args": {
+      "ref": "dt:fe04c41656ee49dd10863dac",
+      "stage": "first"
+    },
+    "bytes": 104,
+    "error": false,
+    "result": {
+      "ref": "dt:c48d6f9ecef297f4d7f9a13e",
+      "tested": 15,
+      "pass": true,
+      "exceptions": 0,
+      "unexpected": [],
+      "issues": []
+    }
+  },
+  {
+    "name": "measure",
+    "args": {
+      "ref": "dt:c48d6f9ecef297f4d7f9a13e",
+      "stage": "final"
+    },
+    "bytes": 104,
+    "error": false,
+    "result": {
+      "ref": "dt:edac0b2b083e6bc67c556820",
+      "tested": 15,
+      "pass": true,
+      "exceptions": 0,
+      "unexpected": [],
+      "issues": []
+    }
+  },
+  {
+    "name": "verify",
+    "args": {
+      "ref": "dt:edac0b2b083e6bc67c556820"
+    },
+    "bytes": 54,
+    "error": false,
+    "result": {
+      "pass": true,
+      "passed": 15,
+      "required": 15,
+      "unexpected": 0
+    }
+  },
+  {
+    "name": "measure",
+    "args": {
+      "ref": "dt:c48d6f9ecef297f4d7f9a13e",
+      "stage": "final"
+    },
+    "bytes": 104,
+    "error": false,
+    "result": {
+      "ref": "dt:18cde27014295c280d597eb2",
+      "tested": 15,
+      "pass": true,
+      "exceptions": 0,
+      "unexpected": [],
+      "issues": []
+    }
+  },
+  {
+    "name": "verify",
+    "args": {
+      "ref": "dt:18cde27014295c280d597eb2"
+    },
+    "bytes": 54,
+    "error": false,
+    "result": {
+      "pass": true,
+      "passed": 15,
+      "required": 15,
+      "unexpected": 0
+    }
+  }
+]

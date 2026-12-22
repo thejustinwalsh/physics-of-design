@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Independent review</title>
+<style>
+@font-face{font-family:Geist;src:url(geist.woff2);font-weight:100 900}
+*{box-sizing:border-box}body{margin:auto;padding:clamp(12px,3vw,44px);max-width:2000px;background:#f5f4f0;color:#191917;font:15px/1.45 Geist,system-ui}
+h1{font-size:clamp(25px,3vw,40px);letter-spacing:-.05em;margin:0}header,.bar,.pair,nav,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.bar{justify-content:space-between}
+nav{margin:18px 0}select,button,a{background:white;color:inherit;border:1px solid #d2d1cc;border-radius:8px;font:inherit;font-weight:500;padding:10px 12px;min-height:44px;text-decoration:none}select{max-width:100%}button,summary{cursor:pointer}button[aria-pressed=true]{color:white;background:#292823}
+.pair{align-items:flex-start;gap:18px;justify-content:center;margin:12px 0}article{flex:1 1 320px;min-width:0;max-width:100%}.bar{margin-bottom:8px;font-size:18px}.bar a{font-size:14px}.frame{max-width:100%;overflow:hidden;margin:auto;position:relative;background:white;outline:1px solid #dedcd6}iframe{border:0;transform-origin:top left;display:block}summary{padding:10px 0;font-weight:550}p{max-width:85ch}footer{margin:18px 0}small{color:#56534c}details{border-top:1px solid #cccac2}output{font-size:14px}
+</style>
+<header><h1>Independent review</h1><small>Two briefs · Eight live builds</small></header>
+<nav><select aria-label="Brief" id="brief"><option value="signal">Signal Press</option><option value="drift">Quiet Atlas</option></select>
+<select aria-label="Stage" id="stage"><option value="first">First pass</option><option value="final">After feedback</option><option value="A">A · Before and after</option><option value="B">B · Before and after</option></select>
+<select aria-label="Viewport" id="size"><option value="0">Fit screen</option><option>360 × 740</option><option>820 × 1024</option><option>1440 × 900</option><option>320 × 658 · Long title</option><option>1024 × 768 · Long title</option></select></nav>
+<details><summary>Read the brief</summary><p id="intent"></p></details>
+<div class="pair"></div>
+<small>Scroll inside either page. Open a page on its own to test your device. A and B stay consistent within each brief.</small>
+<footer>My pick <button>A</button><button>B</button><button>Tie</button><button>Neither</button><output></output></footer>
+<details id="reveal"><summary>Reveal builders, usage and browser results</summary><div id="numbers"></div></details>
+<script>
+const data=/*DATA*/;
+const $=s=>document.querySelector(s);
+const picks={};
+try{Object.assign(picks,JSON.parse(localStorage.getItem('choices-v1')||'{}'))}catch{}
+let key;
+function show(){
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===picks[key])));
+ $('output').textContent=Object.keys(picks).length+' of 4 pairs reviewed · Private to this page';
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(picks[key]===b.textContent)delete picks[key];else picks[key]=b.textContent;
+ try{localStorage.setItem('choices-v1',JSON.stringify(picks))}catch{}show();
+});
+function draw(){
+ const id=$('#brief').value,stage=$('#stage').value,dimensions=$('#size').value.split(' × ').map(x=>parseInt(x,10)),[w,h]=dimensions;
+ const compare=stage==='A'||stage==='B';
+ key=id+'-'+stage;
+ $('footer').hidden=compare;
+ $('footer').style.display=compare?'none':'flex';
+ history.replaceState(null,'','#'+key+'-'+$('#size').selectedIndex);
+ $('#intent').textContent=data[id].intent;
+ $('#reveal').open=false;
+ $('.pair').replaceChildren();
+ $('#numbers').replaceChildren();
+ for(const column of ['A','B']){
+ const name=compare?stage:column;
+ const version=compare?(column==='A'?'first':'final'):stage;
+ const caption=compare?name+' · '+(version==='first'?'Before':'After'):name;
+ const url=id+'-'+version+'-'+name+([320,1024].includes(w)?'-long':'')+'.html';
+ const panel=document.createElement('article');
+ panel.innerHTML='<div class="bar"><strong>'+caption+'</strong><a target="_blank" rel="noopener" href="'+url+'">Open '+caption+' ↗</a></div><div class="frame"><iframe title="Design '+name+'" src="'+url+'"></iframe></div>';
+ $('.pair').append(panel);
+ const stats=data[id][version][name];
+ const geometry=stats.rows.find(row=>row.w===w);
+ if(compare&&geometry){
+ const note=document.createElement('p');
+ const delta=geometry.h-geometry.bottom;
+ note.textContent='Action ends '+Math.abs(delta)+' px '+(delta<0?'below':'above')+' the fold.';
+ panel.insertBefore(note,panel.lastChild);
+ }
+ const line=document.createElement('p');
+ line.textContent=caption+' · '+stats.builder+' · '+stats.tokens.toLocaleString()+' tokens excluding cached input · '+stats.pass+'/5 functional checks · '+stats.visible+'/5 actions in view';
+ $('#numbers').append(line);
+ }
+ show();layout();
+}
+function layout(){
+ const [w,h]=$('#size').value.split(' × ').map(x=>parseInt(x,10));
+ for(const el of document.querySelectorAll('.frame')){
+ const width=el.parentNode.clientWidth;
+ const scale=w?Math.min(1,width/w):1;
+ const height=h||Math.max(520,Math.round(innerHeight*.8));
+ Object.assign(el.style,{width:(w||width)*scale+'px',height:height*scale+'px'});
+ Object.assign(el.firstChild.style,{width:(w||width)+'px',height:height+'px',transform:'scale('+scale+')'});
+ }
+}
+document.querySelectorAll('select').forEach(el=>el.onchange=draw);
+addEventListener('resize',layout);
+const link=location.hash.match(/^#(drift|signal)-(A|B|first|final)-([0-5])$/);
+if(link){$('#brief').value=link[1];$('#stage').value=link[2];$('#size').selectedIndex=Number(link[3]);}
+draw();
+</script></html>

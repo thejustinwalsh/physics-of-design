@@ -1,0 +1,119 @@
+[
+  {
+    "name": "plan",
+    "args": {
+      "ref": "dt:1a3dc45f17e2a5e70a7fc33c",
+      "seed": "#ff715c",
+      "min": 48
+    },
+    "bytes": 28,
+    "error": true
+  },
+  {
+    "name": "plan",
+    "args": {
+      "intent": "Coral field instrument with editorial ephemeris, extended object names, compact enlarged type and persistent navigation",
+      "seed": "#ff715c",
+      "column": 300,
+      "title": 48,
+      "gap": 16,
+      "min": 48
+    },
+    "bytes": 264,
+    "error": false,
+    "result": {
+      "ref": "dt:cf71bb03c1f6d2549e3a8b7b",
+      "colors": {
+        "canvas": "#170a08",
+        "surface": "#231c1b",
+        "text": "#ffe0da",
+        "muted": "#ae8881",
+        "border": "#766460",
+        "action": "#ff715c",
+        "hover": "#ffa595",
+        "onAction": "#000000",
+        "focus": "#d98500",
+        "accent": "#be7617"
+      },
+      "palettePass": true,
+      "min": 48
+    }
+  },
+  {
+    "name": "explore",
+    "args": {
+      "ref": "dt:cf71bb03c1f6d2549e3a8b7b"
+    },
+    "bytes": 165,
+    "error": false,
+    "result": {
+      "ref": "dt:4cc8458270ca70099c497126",
+      "reusedColor": true,
+      "tested": 125,
+      "viable": 100,
+      "handoff": {
+        "pad": 16,
+        "gap": 16,
+        "title": 48,
+        "columns": [
+          1,
+          2,
+          3
+        ],
+        "widths": [
+          360,
+          820,
+          1440
+        ]
+      }
+    }
+  },
+  {
+    "name": "measure",
+    "args": {
+      "ref": "dt:4cc8458270ca70099c497126",
+      "stage": "first"
+    },
+    "bytes": 104,
+    "error": false,
+    "result": {
+      "ref": "dt:fdcd22065071d32438ef3852",
+      "tested": 15,
+      "pass": true,
+      "exceptions": 0,
+      "unexpected": [],
+      "issues": []
+    }
+  },
+  {
+    "name": "measure",
+    "args": {
+      "ref": "dt:fdcd22065071d32438ef3852",
+      "stage": "final"
+    },
+    "bytes": 104,
+    "error": false,
+    "result": {
+      "ref": "dt:1f0d2a5007a81e78007c16de",
+      "tested": 15,
+      "pass": true,
+      "exceptions": 0,
+      "unexpected": [],
+      "issues": []
+    }
+  },
+  {
+    "name": "verify",
+    "args": {
+      "ref": "dt:1f0d2a5007a81e78007c16de"
+    },
+    "bytes": 54,
+    "error": false,
+    "result": {
+      "pass": true,
+      "passed": 15,
+      "required": 15,
+      "unexpected": 0
+    }
+  }
+]

@@ -1,8 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, mkdtemp, writeFile, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
+import { readFile } from 'node:fs/promises';
 import {
   compileDecisionWorkflow,
   runDecisionWorkflow,
@@ -10,7 +8,6 @@ import {
   type DecisionWorkflowInput,
 } from '../src/decision-workflow.js';
 import { hash } from '../src/identity.js';
-import { prepareLocalOptionsSession } from '../src/selector.js';
 
 async function fixture(): Promise<DecisionWorkflowInput> {
   const input = JSON.parse(
@@ -212,139 +209,30 @@ test('looked-ahead target changes invalidate the parent but preserve unrelated b
   assert.equal(changed.stages.independent!.status, 'replayed');
 });
 
-test('selector sees successor consequences and may revise preference guidance within viable paths', async () => {
-  const dir = await mkdtemp(path.join(tmpdir(), 'lookahead-selector-'));
-  try {
-    const input = await lookaheadFixture(),
-      gguf = path.join(dir, 'test.gguf');
-    await writeFile(gguf, 'test-only checkpoint bytes');
-    input.selector = { gguf };
-    input.workflow.stages[0]!.selection = 'local-selector';
-    let seen = 0;
-    const hooks = {
-      testSelectorIdentity: 'successor-guidance-test',
-      testSelector: async (request: any) => {
-        seen++;
-        const choices = request.payload.options.map((option: any) => ({
-          id: option.id,
-          ...JSON.parse(option.description),
-        }));
-        assert.ok(choices.some((a: any) => a.successors[0].jointlySatisfied));
-        assert.ok(
-          choices.some((a: any) => a.successors[0].preferenceViolations.length),
-        );
-        assert.equal(request.payload.state.lookahead.completion, 'require');
-        assert.equal(request.payload.state.variables[0].unit, 'px');
-        assert.equal(
-          request.payload.state.lookahead.successorVariables.typography[0].unit,
-          'px',
-        );
-        const violated = choices.flatMap(
-          (a: any) => a.successors[0].preferenceViolations,
-        )[0];
-        assert.equal(violated.worstScenario.id, 'desktop');
-        assert.ok(violated.worstScenario.residual > 0);
-        assert.ok(violated.worstScenario.targetBands.length);
-        assert.equal(Object.hasOwn(violated, 'source'), false);
-        return {
-          selected: choices.find((a: any) => a.assignment.contentWidth === 560)
-            .id,
-        };
-      },
-    };
-    const result = await runDecisionWorkflow(input, hooks);
-    assert.equal(result.stages.composition!.assignment!.contentWidth, 560);
-    assert.equal(result.statistics.testSelectorCalls, 1);
-    assert.equal(result.statistics.neuralCalls, 0);
-    await runDecisionWorkflow(
-      { ...input, recipe: result.recipe, mode: 'replay' },
-      hooks,
-    );
-    assert.equal(seen, 1);
-  } finally {
-    await rm(dir, { recursive: true, force: true });
-  }
-});
-
-test('selector dictionary, units and worst-scenario bands are bounded, and alias edits invalidate replay', async () => {
-  const dir = await mkdtemp(path.join(tmpdir(), 'workflow-aliases-'));
-  try {
-    const input = await fixture(),
-      gguf = path.join(dir, 'test.gguf');
-    await writeFile(gguf, 'test-only checkpoint bytes');
-    input.selector = { gguf };
-    const parent = input.workflow.stages[0]!;
-    parent.selection = 'local-selector';
-    const variable = parent.program.variables[0]!;
-    variable.label = 'Reading column';
-    variable.valueAliases = variable.values.map((value, i) => ({
-      value,
-      label: ['Narrow', 'Medium', 'Wide'][i]!,
-    }));
-    parent.program.scenarios.push({ id: 'enlarged', values: {} });
-    parent.program.factors[0]!.bands = [{ min: 560, max: 720 }];
-    parent.program.factors[0]!.scenarioBands = {
-      enlarged: [{ min: 500, max: 500 }],
-    };
-    for (let i = 0; i < 15; i++)
-      parent.program.factors.push({
-        ...structuredClone(parent.program.factors[0]!),
-        id: `extra-${i}`,
-        provenance: { kind: 'brief', source: 's'.repeat(2000) },
-      });
-    const hooks = {
-      testSelectorIdentity: 'semantic-dictionary-test',
-      testSelector: async (request: any) => {
-        const v = request.payload.state.variables[0];
-        assert.equal(v.unit, 'px');
-        assert.equal(v.label, 'Reading column');
-        assert.deepEqual(v.valueAliases, variable.valueAliases);
-        const option = JSON.parse(request.payload.options[0].description);
-        assert.equal(option.preferences.length, 12);
-        assert.equal(option.omittedPreferenceFactors, 4);
-        assert.equal(option.preferences[0].worstScenario.id, 'enlarged');
-        assert.equal(
-          option.preferences[0].worstScenario.value,
-          option.assignment.contentWidth,
-        );
-        assert.deepEqual(option.preferences[0].worstScenario.targetBands, [
-          { min: 500, max: 500 },
-        ]);
-        assert.equal(option.preferences[0].unit, 'px');
-        assert.ok(
-          !JSON.stringify(request.payload).includes('s'.repeat(2000)),
-          'Do not repeat full provenance in the prompt',
-        );
-        return { selected: request.payload.options[0].id };
-      },
-    };
-    const first = await runDecisionWorkflow(input, hooks);
-    assert.equal(first.status, 'proposed');
-    for (const mutate of [
-      (v: typeof variable) => {
-        v.label = 'Different label';
-      },
-      (v: typeof variable) => {
-        v.unit = 'different-unit';
-      },
-      (v: typeof variable) => {
-        v.valueAliases![0]!.label = 'Different meaning';
-      },
-    ]) {
-      const changed = structuredClone(input);
-      mutate(changed.workflow.stages[0]!.program.variables[0]!);
-      const replay = await runDecisionWorkflow(
-        { ...changed, recipe: first.recipe, mode: 'replay' },
-        hooks,
-      );
-      assert.equal(replay.stages.composition!.status, 'stale');
-      assert.equal(replay.stages.typography!.status, 'blocked');
-      assert.equal(replay.statistics.neuralCalls, 0);
-      assert.equal(replay.statistics.testSelectorCalls, 0);
-    }
-  } finally {
-    await rm(dir, { recursive: true, force: true });
-  }
+test('requested quantities validate their identities and do not invalidate mathematical choices', async () => {
+  const input = await fixture();
+  const parent = input.workflow.stages[0]!;
+  (parent.program.derived ??= []).push({
+    id: 'rawWidth',
+    expression: { ref: 'contentWidth' },
+    unit: 'px',
+    provenance: { kind: 'calculated', source: 'synthetic readout validation' },
+  });
+  const first = await runDecisionWorkflow(input);
+  parent.consequenceKeys = ['rawWidth'];
+  const replay = await runDecisionWorkflow({
+    ...input,
+    recipe: first.recipe,
+    mode: 'replay',
+  });
+  assert.equal(replay.stages.composition!.status, 'replayed');
+  assert.equal(replay.statistics.searches, 0);
+  parent.consequenceKeys = ['missing'];
+  await assert.rejects(runDecisionWorkflow(input), /Unknown consequence key/);
+  parent.consequenceKeys = ['rawWidth', 'rawWidth'];
+  await assert.rejects(runDecisionWorkflow(input), /Duplicate consequence key/);
+  parent.consequenceKeys = Array(17).fill('rawWidth');
+  await assert.rejects(runDecisionWorkflow(input));
 });
 
 test('lookahead declarations and aggregate work reservations reject invalid plans before execution', async () => {
@@ -558,124 +446,4 @@ test('replay does not trust a changed assignment even when its payload digest is
   assert.match(replay.stages.composition!.reason!, /Invalid assignment/);
   assert.equal(replay.stages.typography!.status, 'blocked');
   assert.equal(replay.statistics.selectorCalls, 0);
-});
-test('test-injected selector runs per stage, pins checkpoint bytes, and cannot reuse a production cache identity', async () => {
-  const dir = await mkdtemp(path.join(tmpdir(), 'workflow-test-'));
-  try {
-    const gguf = path.join(dir, 'test.gguf');
-    await writeFile(gguf, 'test fixture bytes A; not a neural model');
-    const input = await fixture();
-    for (const stage of input.workflow.stages)
-      stage.selection = 'local-selector';
-    input.selector = { gguf };
-    let calls = 0;
-    const hooks = {
-      testSelectorIdentity: 'unit-test-only',
-      testSelector: async (request: any) => {
-        calls++;
-        return { selected: request.payload.options[1].id };
-      },
-    };
-    const first = await runDecisionWorkflow(input, hooks);
-    assert.equal(calls, 2);
-    assert.equal(first.statistics.neuralCalls, 0);
-    assert.equal(first.statistics.testSelectorCalls, 2);
-    assert.equal(first.statistics.checkpointHashes, 1);
-    const replay = await runDecisionWorkflow(
-      { ...input, recipe: first.recipe },
-      hooks,
-    );
-    assert.equal(calls, 2);
-    assert.equal(replay.statistics.selectorCalls, 0);
-    const productionReplay = await runDecisionWorkflow({
-      ...input,
-      recipe: first.recipe,
-      mode: 'replay',
-    });
-    assert.equal(productionReplay.stages.composition!.status, 'stale');
-    await writeFile(gguf, 'test fixture bytes B; not a neural model');
-    const changed = await runDecisionWorkflow(
-      { ...input, recipe: first.recipe },
-      hooks,
-    );
-    assert.equal(changed.statistics.selectorCalls, 2);
-    assert.equal(calls, 4);
-    input.workflow.budgets = { maxSelectorCalls: 1 };
-    const limited = await runDecisionWorkflow(input, hooks);
-    assert.equal(limited.stages.typography!.status, 'failed');
-    assert.equal(limited.stages.typography!.alternatives.length, 3);
-    assert.equal(limited.statistics.selectorCalls, 1);
-  } finally {
-    await rm(dir, { recursive: true, force: true });
-  }
-});
-test('prepared selector refuses changed checkpoint metadata before invoking inference', async () => {
-  const dir = await mkdtemp(path.join(tmpdir(), 'prepared-test-'));
-  try {
-    const gguf = path.join(dir, 'test.gguf');
-    await writeFile(gguf, 'A');
-    const session = await prepareLocalOptionsSession(gguf);
-    await writeFile(gguf, 'different checkpoint');
-    await assert.rejects(
-      session.select({
-        gguf,
-        profile: 'qwen3.5-4b',
-        readout: 'single',
-        maxPromptTokens: 4096,
-        payload: {
-          state: {},
-          question: 'test',
-          options: [{ id: 'a', description: 'a' }],
-        },
-      }),
-      /checkpoint changed/,
-    );
-  } finally {
-    await rm(dir, { recursive: true, force: true });
-  }
-});
-
-test('unavailable model fails its stage while independent mathematical branches still execute', async () => {
-  const input = await fixture();
-  input.workflow.stages[0]!.selection = 'local-selector';
-  input.selector = {
-    gguf: '/tmp/design-workflow-deliberately-missing-checkpoint.gguf',
-  };
-  const independent = structuredClone(input.workflow.stages[0]!);
-  independent.id = 'independent';
-  independent.selection = 'mathematical';
-  input.workflow.stages.push(independent);
-  const result = await runDecisionWorkflow(input);
-  assert.equal(result.stages.composition!.status, 'failed');
-  assert.equal(result.stages.typography!.status, 'blocked');
-  assert.equal(result.stages.independent!.status, 'chosen');
-  assert.equal(result.statistics.neuralCalls, 0);
-});
-
-test('replay refuses changed selector options before any neural call', async () => {
-  const dir = await mkdtemp(path.join(tmpdir(), 'workflow-policy-test-'));
-  try {
-    const gguf = path.join(dir, 'test.gguf');
-    await writeFile(gguf, 'protocol test fixture');
-    const input = await fixture();
-    input.workflow.stages[0]!.selection = 'local-selector';
-    input.selector = { gguf, readout: 'single' };
-    const hooks = {
-      testSelectorIdentity: 'policy-test',
-      testSelector: async (request: any) => ({
-        selected: request.payload.options[0].id,
-      }),
-    };
-    const first = await runDecisionWorkflow(input, hooks);
-    input.selector.readout = 'balanced';
-    const replay = await runDecisionWorkflow(
-      { ...input, recipe: first.recipe, mode: 'replay' },
-      hooks,
-    );
-    assert.equal(replay.stages.composition!.status, 'stale');
-    assert.equal(replay.stages.typography!.status, 'blocked');
-    assert.equal(replay.statistics.selectorCalls, 0);
-  } finally {
-    await rm(dir, { recursive: true, force: true });
-  }
 });

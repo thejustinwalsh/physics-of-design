@@ -1,0 +1,586 @@
+{
+  "before": {
+    "id": "phone",
+    "height": 740,
+    "top": 726.078125,
+    "bottom": 774,
+    "reach": true,
+    "minTarget": 47,
+    "crossAxisFits": true,
+    "overflow": 0,
+    "bg": "rgb(224, 49, 0)",
+    "fg": "rgb(255, 255, 255)"
+  },
+  "measured": {
+    "ref": "dt:b17f36a5ffc045bc16a06d5d",
+    "tested": 1,
+    "typeCases": 0,
+    "pass": false,
+    "exceptions": 1,
+    "unexpected": [],
+    "issues": [
+      [
+        "phone",
+        "fail",
+        "fit",
+        34
+      ]
+    ]
+  },
+  "next": {
+    "ref": "dt:a780a02d1bd814f33409f954",
+    "selected": true,
+    "handoff": {
+      "composition": "copy and controls left, full-height graphic right, art between title and controls on phone",
+      "columns": [
+        1,
+        2,
+        3
+      ],
+      "widths": [
+        360,
+        820,
+        1440
+      ],
+      "pad": 16,
+      "gap": 16,
+      "heading": {
+        "family": "Geist",
+        "style": "normal",
+        "weight": 880,
+        "px": [
+          50,
+          79,
+          79
+        ],
+        "trackingEm": [
+          0.0065,
+          -0.0014,
+          -0.0014
+        ],
+        "leading": 1.105
+      },
+      "body": {
+        "size": 16,
+        "leading": 1.6224,
+        "measureCh": 56
+      },
+      "colors": {
+        "canvas": "#fff3f0",
+        "surface": "#fffefd",
+        "text": "#2d110b",
+        "muted": "#8c6860",
+        "border": "#9d8a86",
+        "action": "#e03100",
+        "hover": "#b32500",
+        "onAction": "#ffffff",
+        "focus": "#009ab1",
+        "accent": "#007c90"
+      },
+      "motion": {
+        "ms": 346,
+        "easing": "linear(0,0.135,0.414,0.699,0.919,1.052,1.108,1.111,1.085,1.051,1.022,1.001,1)",
+        "reduced": "instant"
+      }
+    },
+    "proof": {
+      "tested": 270,
+      "viable": 180
+    },
+    "decisions": [
+      [
+        "composition",
+        "diptych",
+        "semif"
+      ],
+      [
+        "type",
+        "black",
+        "semif"
+      ],
+      [
+        "rhythm",
+        "r0",
+        "semif"
+      ],
+      [
+        "palette",
+        "complementary",
+        "semif"
+      ],
+      [
+        "motion",
+        "bounce",
+        "semif"
+      ]
+    ]
+  },
+  "decisions": [
+    {
+      "stage": "composition",
+      "key": "62dd0d3bd2583f678aeb4c99668f1c8d5d40d90a8131369c3727ccf4692e82f6",
+      "options": [
+        {
+          "id": "margin",
+          "description": "narrow illustration left, broad title and controls right; on phone art follows controls"
+        },
+        {
+          "id": "diptych",
+          "description": "copy and controls left, full-height graphic right, art between title and controls on phone"
+        }
+      ],
+      "identity": [
+        "qwen3.5-4b",
+        "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "balanced-v1"
+      ],
+      "selected": "diptych",
+      "tokens": 354,
+      "ms": 25942.012542,
+      "prompts": [
+        "45e414ebedc80012d467208828f312a6c51ff49274943233f6142c3eab192714",
+        "b6cc72c57622d0182c6ae4c9dce651a7c4d9425d6ba51d2d8c39bac1c4cae09c"
+      ],
+      "source": "semif",
+      "state": {
+        "brief": "An independent risograph print fair ticket desk. Bold kinetic typographic poster, playful ink overlaps, loud physical print, instantly practical booking. Make a distinctive original graphic the focal point.",
+        "heading": "Signal Press",
+        "task": "Reserve pass"
+      },
+      "question": "Which composition supports the visual focus and task?"
+    },
+    {
+      "stage": "type",
+      "key": "56ace16ba722b2cefbf6cbc88b1c30bb8e9cdbfe54e4dcaa4fbfbbb42857f207",
+      "options": [
+        {
+          "id": "book",
+          "description": "regular sans, restrained signage"
+        },
+        {
+          "id": "italic",
+          "description": "italic serif, lyrical editorial"
+        },
+        {
+          "id": "black",
+          "description": "heavy grotesk, poster impact"
+        }
+      ],
+      "identity": [
+        "qwen3.5-4b",
+        "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "balanced-v1"
+      ],
+      "selected": "black",
+      "tokens": 552,
+      "ms": 23239.495708,
+      "prompts": [
+        "978f82c6027ac668fdfcec7547e90b6131f7238c3f72ece1d845f7fe322edf07",
+        "3989f58b629e0b9fd9b40fcc50bb0f2c8a1ef1c6d7ee384d5a0f6ca1b11e278e",
+        "6c30ef73476fb71db227f4a0e30b5e458dab743bf6a88f302b506e59b22ec5a3"
+      ],
+      "source": "semif",
+      "state": {
+        "brief": "An independent risograph print fair ticket desk. Bold kinetic typographic poster, playful ink overlaps, loud physical print, instantly practical booking. Make a distinctive original graphic the focal point.",
+        "heading": "Signal Press",
+        "composition": "copy and controls left, full-height graphic right, art between title and controls on phone"
+      },
+      "question": "Which headline voice fits this brief?"
+    },
+    {
+      "stage": "rhythm",
+      "key": "296eb189bba80d0152aaf13e6b1ad90e68555415d184243c30b16d806937af8f",
+      "options": [
+        {
+          "id": "r0",
+          "description": "spacious type, 79px maximum, 16px gutters, lines 1/2/1"
+        },
+        {
+          "id": "r1",
+          "description": "balanced type, 79px maximum, 16px gutters, lines 1/2/1"
+        },
+        {
+          "id": "r2",
+          "description": "tight type, 79px maximum, 16px gutters, lines 1/2/1"
+        }
+      ],
+      "identity": [
+        "qwen3.5-4b",
+        "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "balanced-v1"
+      ],
+      "selected": "r0",
+      "tokens": 699,
+      "ms": 38947.985167000006,
+      "prompts": [
+        "7411c39eb197715e8849f1d3f6e4104c84a37a4cfba9b12214790becb2f79f1f",
+        "ef0b70bfcf3ce15f3cb0ea0e21e3195edbb50758619d2aa324aa300d834488a1",
+        "2b021a924e0cc6daaa3327c212745bab64b3fd9b0d6ec5fd0781777f6c699c47"
+      ],
+      "source": "semif",
+      "state": {
+        "brief": "An independent risograph print fair ticket desk. Bold kinetic typographic poster, playful ink overlaps, loud physical print, instantly practical booking. Make a distinctive original graphic the focal point.",
+        "heading": "Signal Press",
+        "composition": "diptych",
+        "type": "heavy grotesk, poster impact"
+      },
+      "question": "Choose hierarchy and breathing room."
+    },
+    {
+      "stage": "palette",
+      "key": "945ee421e6b0a453448b9ed0ffdc115efbd19de965e228581bb2ddf096a91481",
+      "options": [
+        {
+          "id": "analogous",
+          "description": "soft neighboring tones"
+        },
+        {
+          "id": "complementary",
+          "description": "opposing vivid accent"
+        },
+        {
+          "id": "triadic",
+          "description": "saturated three-hue contrast"
+        }
+      ],
+      "identity": [
+        "qwen3.5-4b",
+        "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "balanced-v1"
+      ],
+      "selected": "complementary",
+      "tokens": 588,
+      "ms": 28299.952208000002,
+      "prompts": [
+        "3f16a6de7fbfbb5582f36c73de7834b68547d78089698c2dc192ef3e36c79c35",
+        "015279d9f232c61fa9e410f8be1df8bf460f696fbef524023531dd53d25c5ef2",
+        "bbe34052ae02b75dff2c0ac7e0e9df9476919420511d730e40742db811674606"
+      ],
+      "source": "semif",
+      "state": {
+        "brief": "An independent risograph print fair ticket desk. Bold kinetic typographic poster, playful ink overlaps, loud physical print, instantly practical booking. Make a distinctive original graphic the focal point.",
+        "heading": "Signal Press",
+        "seed": "#ec431e",
+        "mode": "light",
+        "type": "heavy grotesk, poster impact",
+        "composition": "diptych"
+      },
+      "question": "Choose a color relationship for the art and controls."
+    },
+    {
+      "stage": "motion",
+      "key": "67275c6d0668a596bdb32b0bc9c54040496457093ff2a0675ce1cfd5548aedba",
+      "options": [
+        {
+          "id": "snap",
+          "description": "immediate precise response, 237ms, 4% overshoot"
+        },
+        {
+          "id": "glide",
+          "description": "gentle unhurried ease, 477ms, 0% overshoot"
+        },
+        {
+          "id": "bounce",
+          "description": "playful recoil, 346ms, 11% overshoot"
+        }
+      ],
+      "identity": [
+        "qwen3.5-4b",
+        "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "balanced-v1"
+      ],
+      "selected": "bounce",
+      "tokens": 675,
+      "ms": 28648.944625000004,
+      "prompts": [
+        "8e83fd213596ee91ac2a62a084deb09841a978aa472142063a9cd9273ba1949e",
+        "8de4da6f93d1f1e579cbb6b5fbf1f8ebe45dc9da40574b64785bf2a301d2127c",
+        "f52e45606500552f7d2a0deb92ae8710c4c92f13aa9549591fcb627a05a56fbe"
+      ],
+      "source": "semif",
+      "state": {
+        "brief": "An independent risograph print fair ticket desk. Bold kinetic typographic poster, playful ink overlaps, loud physical print, instantly practical booking. Make a distinctive original graphic the focal point.",
+        "heading": "Signal Press",
+        "composition": "diptych",
+        "type": "heavy grotesk, poster impact",
+        "density": "spacious"
+      },
+      "question": "How should the graphic respond to a change of selection?"
+    }
+  ],
+  "refinement": {
+    "requiresMeasurement": true,
+    "pass": false,
+    "proposals": [
+      {
+        "id": "phone",
+        "geometry": "adjust",
+        "reason": null,
+        "values": [
+          {
+            "id": "before",
+            "value": 12.2
+          },
+          {
+            "id": "after",
+            "value": 10.2
+          },
+          {
+            "id": "caption",
+            "value": 7.2
+          },
+          {
+            "id": "event",
+            "value": 15.2
+          },
+          {
+            "id": "booking",
+            "value": 9.2
+          }
+        ],
+        "check": [
+          "fit"
+        ]
+      }
+    ]
+  },
+  "values": {
+    "before": 12,
+    "after": 10,
+    "caption": 7,
+    "event": 15,
+    "booking": 9
+  },
+  "receipt": {
+    "ref": "dt:9cb4737d0513e60548f56f47",
+    "tested": 1,
+    "typeCases": 0,
+    "pass": true,
+    "exceptions": 0,
+    "unexpected": [],
+    "issues": []
+  },
+  "verified": {
+    "pass": true,
+    "passed": 1,
+    "required": 1,
+    "unexpected": 0
+  },
+  "rows": [
+    {
+      "w": 360,
+      "h": 740,
+      "initial": {
+        "title": "Signal Press",
+        "font": "Geist, Arial, sans-serif",
+        "px": "50px",
+        "weight": "880",
+        "overflow": 0,
+        "minTarget": 47,
+        "clipped": false,
+        "overset": true,
+        "clipping": false
+      },
+      "changed": {
+        "title": "Signal Press",
+        "font": "Geist, Arial, sans-serif",
+        "px": "50px",
+        "weight": "880",
+        "overflow": 0,
+        "minTarget": 47,
+        "clipped": false,
+        "overset": true,
+        "clipping": false
+      },
+      "bottom": 739,
+      "moving": 0,
+      "works": true,
+      "intact": true,
+      "errors": [],
+      "top": 691.078125,
+      "feedback": "✓ Reserved · Studio pass · $45 · saved for this visit",
+      "player": null,
+      "total": true,
+      "applied": {
+        "ink": "rgb(255, 255, 255)",
+        "headingColor": "rgb(45, 17, 11)",
+        "tracking": "0.325px",
+        "leading": "55.25px",
+        "background": "rgb(224, 49, 0)"
+      },
+      "pass": true
+    },
+    {
+      "w": 820,
+      "h": 1024,
+      "initial": {
+        "title": "Signal Press",
+        "font": "Geist, Arial, sans-serif",
+        "px": "79px",
+        "weight": "880",
+        "overflow": 0,
+        "minTarget": 51,
+        "clipped": false,
+        "overset": true,
+        "clipping": false
+      },
+      "changed": {
+        "title": "Signal Press",
+        "font": "Geist, Arial, sans-serif",
+        "px": "79px",
+        "weight": "880",
+        "overflow": 0,
+        "minTarget": 51,
+        "clipped": false,
+        "overset": true,
+        "clipping": false
+      },
+      "bottom": 678,
+      "moving": 0,
+      "works": true,
+      "intact": true,
+      "errors": [],
+      "top": 625.890625,
+      "feedback": "✓ Reserved · Studio pass · $45 · saved for this visit",
+      "player": null,
+      "total": true,
+      "applied": {
+        "ink": "rgb(255, 255, 255)",
+        "headingColor": "rgb(45, 17, 11)",
+        "tracking": "-0.1106px",
+        "leading": "87.295px",
+        "background": "rgb(224, 49, 0)"
+      },
+      "pass": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "initial": {
+        "title": "Signal Press",
+        "font": "Geist, Arial, sans-serif",
+        "px": "79px",
+        "weight": "880",
+        "overflow": 0,
+        "minTarget": 51,
+        "clipped": false,
+        "overset": true,
+        "clipping": false
+      },
+      "changed": {
+        "title": "Signal Press",
+        "font": "Geist, Arial, sans-serif",
+        "px": "79px",
+        "weight": "880",
+        "overflow": 0,
+        "minTarget": 51,
+        "clipped": false,
+        "overset": true,
+        "clipping": false
+      },
+      "bottom": 668,
+      "moving": 0,
+      "works": true,
+      "intact": true,
+      "errors": [],
+      "top": 616.203125,
+      "feedback": "✓ Reserved · Studio pass · $45 · saved for this visit",
+      "player": null,
+      "total": true,
+      "applied": {
+        "ink": "rgb(255, 255, 255)",
+        "headingColor": "rgb(45, 17, 11)",
+        "tracking": "-0.1106px",
+        "leading": "87.295px",
+        "background": "rgb(224, 49, 0)"
+      },
+      "pass": true
+    },
+    {
+      "w": 320,
+      "h": 658,
+      "initial": {
+        "title": "Signal Press International Print Week",
+        "font": "Geist, Arial, sans-serif",
+        "px": "44.16px",
+        "weight": "880",
+        "overflow": 0,
+        "minTarget": 47,
+        "clipped": false,
+        "overset": true,
+        "clipping": false
+      },
+      "changed": {
+        "title": "Signal Press International Print Week",
+        "font": "Geist, Arial, sans-serif",
+        "px": "44.16px",
+        "weight": "880",
+        "overflow": 0,
+        "minTarget": 47,
+        "clipped": false,
+        "overset": true,
+        "clipping": false
+      },
+      "bottom": 864,
+      "moving": 0,
+      "works": true,
+      "intact": true,
+      "errors": [],
+      "top": 816.40625,
+      "feedback": "✓ Reserved · Studio pass · $45 · saved for this visit",
+      "player": null,
+      "total": true,
+      "applied": {
+        "ink": "rgb(255, 255, 255)",
+        "headingColor": "rgb(45, 17, 11)",
+        "tracking": "0.28704px",
+        "leading": "48.7968px",
+        "background": "rgb(224, 49, 0)"
+      },
+      "pass": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "initial": {
+        "title": "Signal Press International Print Week",
+        "font": "Geist, Arial, sans-serif",
+        "px": "79px",
+        "weight": "880",
+        "overflow": 0,
+        "minTarget": 51,
+        "clipped": false,
+        "overset": true,
+        "clipping": false
+      },
+      "changed": {
+        "title": "Signal Press International Print Week",
+        "font": "Geist, Arial, sans-serif",
+        "px": "79px",
+        "weight": "880",
+        "overflow": 0,
+        "minTarget": 51,
+        "clipped": false,
+        "overset": true,
+        "clipping": false
+      },
+      "bottom": 852,
+      "moving": 0,
+      "works": true,
+      "intact": true,
+      "errors": [],
+      "top": 800.453125,
+      "feedback": "✓ Reserved · Studio pass · $45 · saved for this visit",
+      "player": null,
+      "total": true,
+      "applied": {
+        "ink": "rgb(255, 255, 255)",
+        "headingColor": "rgb(45, 17, 11)",
+        "tracking": "-0.1106px",
+        "leading": "87.295px",
+        "background": "rgb(224, 49, 0)"
+      },
+      "pass": true
+    }
+  ]
+}

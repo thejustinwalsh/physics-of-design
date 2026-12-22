@@ -1,10 +1,10 @@
 # Design Theory
 
-Local-first TypeScript CLI/MCP tools for **brief-driven mathematical design decisions**: coupled typography, perceptual color, responsive composition, precise component geometry and expressive motion. Fast bounded search explores weighted choices; a resolved design machine carries them into React + StyleX and React Native. Real renderers establish facts. Optional SemIf selects a mathematical frontier; it never verifies quality.
+Local-first TypeScript CLI/MCP tools for **brief-driven mathematical design decisions**: coupled typography, perceptual color, responsive composition, precise component geometry and expressive motion. Fast bounded search explores weighted choices; a resolved design machine carries them into React + StyleX and React Native. Real renderers establish facts. The building agent chooses among measured alternatives.
 
 Vela is a complete six-screen app built from a generated policy. Fieldwork and the typography specimens remain executable proofs. This is a relational tool stack, not a component catalog or UI composer. Brief preference energy is not universal beauty, and musical ratios remain an optional hypothesis.
 
-[Current design field and integration limits](docs/bold-design-report.md) · [Previous extension](docs/design-theory-extension.md) · [Previous app milestone](docs/design-machine-report.md) · [Full landscape](docs/landscape.md) · [Architecture](docs/adr-002-fast-design-machine.md)
+[Current evidence checkpoint and full landscape](docs/landscape.md#evidence-checkpoint--november-4-2026) · [Design-field milestone](docs/bold-design-report.md) · [Previous extension](docs/design-theory-extension.md) · [Previous app milestone](docs/design-machine-report.md) · [Architecture](docs/adr-002-fast-design-machine.md)
 
 ```sh
 npm ci && npm run build
@@ -27,9 +27,25 @@ npm run gallery:build
 ./dist/cli.js prose analyze --input examples/prose/routing.json
 ```
 
-`decision run` conditions later stages on earlier choices and caches each stage independently. Optional neural calls choose among mathematical alternatives; actual renderers validate finalists. The local proof made two neural calls and then replayed with zero calls. It follows one selected DAG path; automatic downstream backtracking is not implemented.
+`decision run` conditions later stages on earlier choices and caches each stage independently. It follows one selected path through the graph. Use the [direct MCP tools](spatial/README.md) to explore alternatives and check rendered changes. The [comparison](spatial/eval/direct/README.md) records tool use, failures and tokens.
 
 `motion dynamics` accounts for retarget work and dissipation. `motion timeline` emits bounded samples for GSAP/other runtimes. Material tools expose linear-RGB reflectance, roughness/metalness, seeded normal/roughness textures and explicit unsupported features. Media tools retain authored crop regions and source-pixel contrast scope. `prose analyze` models authored reader journeys, not literary beauty. Whole-layout technical drawings are editable through the MCP App; proposal edits require new renderer measurements.
+
+After building the toolkit, import its client entry points to apply selected equations in an app:
+
+```ts
+import { createDrivenMotion } from '@design-theory/toolkit/motion';
+const motion = createDrivenMotion({
+  position: 0, target: 1,
+  spring: { mass: 1, stiffness: 200, damping: 28 },
+});
+motion.retarget(0.8); // Preserve current position and velocity.
+const sample = motion.advance(1 / 60); // Seconds from the application's existing clock.
+```
+
+React Native can use this portable motion entry. Browser effects, `createDomSurfaceRecipe` and `DOM_SURFACE_CSS` are available from `@design-theory/toolkit/browser`; see the [DOM surface integration](docs/dom-surface-research.md). These entries exclude filesystem, renderer-verification and model processes. The root entry remains for Node authoring/CLI tools. The motion entry is plain JavaScript; it does not establish native UI-thread execution or device frame rate. Keep per-frame layout and React state updates out of the host integration.
+
+Use `@design-theory/toolkit/layout` for the existing portable handoff evaluator (`resolveDesignRuntime`, `evaluateExpression`) and native root/safe-area geometry helpers. It applies previously validated equations to current inputs without search, inference or renderer startup. Respect its admissibility/held/unavailable results. Geometry helpers consume actual measurements in one coordinate space; they do not measure a device or infer system bars. Revalidate changed content/fonts and measure actual web/native finalists. For responsive products, declare positive viewport input domains rather than treating finite test samples as window-size limits; see [Responsive input domains](docs/responsive-input-domains.md).
 
 The product name is Design Theory. Physics, energy, tension and entropy remain optional vocabulary. Historical papers, result reference prefixes, the `design` executable and the original GitHub address retain compatibility.
 
@@ -49,11 +65,11 @@ Every command reads one JSON object, writes JSON to stdout, and sends errors to 
 | Command                                                                     | Purpose                                                                                          |
 | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | `context inspect`                                                           | Bounded `DESIGN.md` identity and requested section checks; no prose-to-rule inference            |
-| `field measure` / `field run` / `field validate`                            | Actual text matrix, coupled staged alternatives, optional selector and exact finalist validation |
+| `field measure` / `field run` / `field validate`                            | Actual text matrix, coupled staged alternatives and exact finalist validation |
 | `kernel compile` / `bindings check`                                        | Measured app relationships, named property handoffs and current renderer consistency checks       |
 | `surface css` / `surface light`                                             | Four CSS material recipes, bounded light/normal descriptors and retained DOM adapter             |
 | `energy search` / `energy analyze`                                          | Bounded weighted search, evaluated choice graph and local finite-difference pressures            |
-| `composition solve`                                                         | Brief-conditioned search, optional local frontier selection and guarded solver recipes           |
+| `composition solve`                                                         | Brief-conditioned search, feasible alternatives and guarded solver recipes           |
 | `decision handoff` / `decision replay`                                      | Resolved content/region/transition machine and zero-inference replay                             |
 | `color convert` / `palette ramp` / `palette analyze` / `palette candidates` | CSS4/OKLCH, role contrast and joint repair with alpha uncertainty                                |
 | `motion analyze` / `motion candidates` / `motion emit` / `motion proof`     | Analytic spring fields, bounded alternatives, platform plans and inspection                      |
@@ -80,7 +96,6 @@ Every command reads one JSON object, writes JSON to stdout, and sends errors to 
 | `rhythm analyze`                                                            | Ordered motifs, global/local entropy, attributed empirical surprise                              |
 | `emit`                                                                      | React + StyleX source or React Native mapping with capability reports                            |
 | `proof`                                                                     | Offline editable specimen, baseline guides, font comparison, source and state                    |
-| `choice select`                                                             | Fresh deterministic validation followed by the one optional local selector                       |
 | `corpus validate` / `corpus analyze`                                        | Rights/attribution/project-split checks and rendered feature extraction                          |
 | `color analyze` / `color candidates`                                        | Opaque sRGB contrast constraints, OKLCH descriptors and editable bounded alternatives            |
 | `composition plan`                                                          | Shared editable flex topology, type/spacing roles and conditional measures                       |
@@ -125,6 +140,7 @@ The pinned Expo58 / React Native0.88 harness returns actual `Text.onTextLayout` 
 On Apple Silicon with Xcode/iOS26.5 available:
 
 ```sh
+npm run build # Includes the public layout/motion entries consumed by native Vela
 npm run native:provision # Project-local Android SDK/JDK; accepts SDK licenses; downloads official Expo Go runtimes
 DESIGN_NATIVE_TOKEN=local-spike npm run native:start
 # Another terminal, while the harnesses are ready:
@@ -136,17 +152,6 @@ The session helper uses isolated simulator/AVD storage and a loopback bridge. It
 
 The [Expo/React Strict DOM spike](docs/expo-design-theory.md) separately exercises shared StyleX-backed primitives, measured relational outputs and real input on production web and Expo Go iOS/Android. Its blank integration shell is independently tested. This establishes the exercised subset, with native material and OS text-scaling limits recorded explicitly. [Relay's matched builder protocol](docs/relay-experiment.md) uses this shell with the same brief, skill and tools for GPT-6 Luna, GPT-6.1 Sol and GPT-6 Astra.
 
-## Local selector
-
-```sh
-npm run selector:provision
-npm run selector:smoke
-```
-
-Provisioning pins SemIf, the tokenizer and one Qwen3.5-4B Q4_K_M checkpoint, checking the recorded SHA-256. See [model provenance](research/selector-provenance.json). `scripts/semif-local.sh` runs offline with the project cache; `DESIGN_SEMIF_BIN` can select another installed SemIf executable. Selection itself downloads nothing.
-
-Add `select:{criterion,gguf,auditDirectory?}` to `system relax`, or call `choice select` directly. Every candidate is remeasured before selection; zero/one viable candidates bypass inference. Returned choices include verification identity and model provenance, never an aesthetic/validity confidence score. Raw option readouts are retained only in requested audit artifacts.
-
 ## MCP and optional App
 
 Configure stdio with command `node`, args `[/absolute/path/dist/cli.js,mcp]`, and this repository as working directory. The default profile exposes three tools: `design_catalog` discovers a command/schema, `design_execute` invokes it, and `design_specimen` opens the optional App. Use exact session references such as `{"$designRef":"pod:1","pointer":"/state"}` to reuse returned values. Summary responses retain a full result reference; request `response:"full"` when needed. `DESIGN_MCP_PROFILE=full` enables named wrappers for all 63 commands. No SaaS account is needed for the toolkit. Measured default discovery is the recorded compact wire size; see `npm run context:budget`; host framing varies.
@@ -157,11 +162,11 @@ MCP Apps hosts can use `ui://design-theory/specimens.html`. The App supports liv
 
 ```sh
 npm run verify # Core, browser, every CLI/MCP command, actual App SDK bridge, public consumer types
-# With native harnesses and selector provisioned:
+# With native harnesses provisioned:
 DESIGN_NATIVE_TOKEN=local-spike npm run verify:all
 ```
 
-The full lane also executes both native platforms, real SemIf inference, and all three content/width/scale/search matrices. Logs and receipts are in `artifacts/verification` and `artifacts/system`. Deliberate clipping, stale receipts, broken inputs, lease/cancellation failures and unsupported capabilities are tested alongside successful specimens.
+The full lane also executes both native platforms, and all three content/width/scale/search matrices. Logs and receipts are in `artifacts/verification` and `artifacts/system`. Deliberate clipping, stale receipts, broken inputs, lease/cancellation failures and unsupported capabilities are tested alongside successful specimens.
 
 `npm run evaluate:agent` runs the paired same-agent first-pass experiment and retains raw prompts, JSONL usage events, output states, latency and renderer checks. `npm run evaluate:ratings` creates blinded local comparisons; `scripts/import-ratings.mjs` imports actual human observations. No ratings are invented. The initial executed pre-refinement experiment increased tokens/latency and did not establish fewer attempts. Musical preference remains undetermined and smooth stays the default. See [the full system report](docs/system-report.md) for exact results, supported conclusions and limits.
 
@@ -171,7 +176,6 @@ The licensed original corpus pilot and controlled perturbations live in `researc
 
 State `colors` couples role tokens to actual web/native output and hard text contrast checks. `color analyze` keeps contrast constraints separate from optional hue/chroma/lightness descriptors. `color candidates` respects locks and returns multiple bounded single-token alternatives. `composition analyze` describes supplied rectangles, reading order and groups; it does not infer semantic salience or beauty. The legacy state color API accepts opaque sRGB hex. New `color convert` and `palette` commands add CSS4 inputs, OKLCH ramps, explicit sRGB emission, joint role repair and conservative alpha uncertainty; verified backdrop sampling remains a renderer responsibility. See [color rules](docs/color-rules.md) and [award inspiration provenance](research/inspiration-registry.json).
 
-`npm run selector:provision:tiny` installs the pinned experimental 0.8B checkpoint without downloading 4B weights. Explicitly pass `profile:"qwen3.5-0.8b"` to use it. Its default balanced readout canonicalizes candidates and averages option logits across cyclic answer-slot rotations; this increases inference work and does not validate aesthetic ability. The original single-pass probe was order-sensitive. [Selector and training report](docs/selector-and-training.md) records memory, repeatability and synthetic-teacher evidence. No weight training has been run. `training export` preserves ties/abstentions in raw ratings and exports directional examples with project holdouts; four training projects are insufficient to claim a competent design judge.
 
 The repository skill at [.agents/skills/design-theory/SKILL.md](.agents/skills/design-theory/SKILL.md) teaches measured, concise use. [Whole-system acceptance](docs/system-completion.md) routes every requirement to its outcome. [Portable evidence](evidence/README.md) includes renderer observations, screenshots, verification, raw synthetic labels and measured negative results; larger reproducible caches remain ignored.
 

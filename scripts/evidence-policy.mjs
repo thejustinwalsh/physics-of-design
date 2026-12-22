@@ -41,7 +41,7 @@ export const version3FullVerificationStages = Object.freeze([
   'gallery-interactions-webkit',
   ...version2FullVerificationStages.slice(16),
 ]);
-export const currentFullVerificationStages = Object.freeze(
+export const version4FullVerificationStages = Object.freeze(
   version3FullVerificationStages.flatMap((name) =>
     name === 'dom-surfaces'
       ? [name, 'dom-surface-gpu']
@@ -57,15 +57,20 @@ export const currentFullVerificationStages = Object.freeze(
   ),
 );
 
+export const currentFullVerificationStages = Object.freeze(
+  version4FullVerificationStages.filter((name) => name !== 'selector'),
+);
 export function assertFullVerification(summary) {
   const stages =
-    summary?.verificationVersion === 4
+    summary?.verificationVersion === 5
       ? currentFullVerificationStages
-      : summary?.verificationVersion === 3
-        ? version3FullVerificationStages
-        : summary?.verificationVersion === 2
-          ? version2FullVerificationStages
-          : verificationStages;
+      : summary?.verificationVersion === 4
+        ? version4FullVerificationStages
+        : summary?.verificationVersion === 3
+          ? version3FullVerificationStages
+          : summary?.verificationVersion === 2
+            ? version2FullVerificationStages
+            : verificationStages;
   assert.equal(summary?.complete, true, 'Verification is incomplete');
   assert.equal(summary?.passed, true, 'Verification did not pass');
   assert.equal(summary?.expectedStages, stages.length);

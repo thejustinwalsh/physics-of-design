@@ -1,6 +1,7 @@
 /** Source-bound property projections and renderer comparisons. Declarations are not authenticated observations. */
 import { z } from 'zod';
 import { hash } from './identity.js';
+import Color from 'colorjs.io';
 const Digest = z.string().regex(/^[a-f0-9]{64}$/),
   Id = z.string().regex(/^[a-z][a-z0-9-]{0,79}$/),
   Value = z.union([z.string().max(1024), z.number().finite(), z.boolean()]);
@@ -32,6 +33,8 @@ const Property = z.enum([
   'borderColor',
   'opacity',
   'flexDirection',
+  'position',
+  'boxSizing',
   'columns',
   'nativeFinish',
   'spring.mass',
@@ -83,8 +86,10 @@ export const OutputBindingManifestSchema = z
 export const OutputBindingsResolveSchema = z
   .object({
     operation: z.literal('resolve'),
-    current: Current,
-    source: z.object({ value: z.unknown(), identity: Digest }).strict(),
+    current: Current.extend({ resultIdentity: Digest.optional() }),
+    source: z
+      .object({ value: z.unknown(), identity: Digest.optional() })
+      .strict(),
     bindings: z.array(Binding).min(1).max(512),
   })
   .strict();
@@ -122,6 +127,28 @@ export const OutputBindingsCheckSchema = z.discriminatedUnion('operation', [
 ]);
 export type OutputBindingManifest = z.infer<typeof OutputBindingManifestSchema>;
 export type OutputBindingObservation = z.infer<typeof Observation>;
+function sameColor(expected: string, observed: string): boolean {
+  if (expected === observed) return true;
+  try {
+    const a = new Color(expected).to('xyz-d65');
+    const b = new Color(observed).to('xyz-d65');
+    // Floating conversion roundoff only, not a perceptual acceptance threshold.
+    // Do not gamut-map, discard alpha or guess a backdrop to obtain a match.
+    return (
+      Math.abs(a.alpha - b.alpha) <= 1e-10 &&
+      a.coords.every(
+        (n, i) =>
+          n !== null &&
+          b.coords[i] !== null &&
+          Number.isFinite(n) &&
+          Number.isFinite(b.coords[i]) &&
+          Math.abs(n - b.coords[i]!) <= 1e-10,
+      )
+    );
+  } catch {
+    return false;
+  }
+}
 function pointer(value: unknown, path: string): unknown {
   if ((path !== '' && !path.startsWith('/')) || /~(?![01])/u.test(path))
     throw Error('Binding pointer must be an RFC 6901 JSON pointer');
@@ -149,7 +176,9 @@ function validUnit(entry: z.infer<typeof Binding>) {
       ? 'count'
       : ['color', 'backgroundColor', 'borderColor'].includes(property)
         ? 'color'
-        : ['nativeFinish', 'flexDirection'].includes(property)
+        : ['nativeFinish', 'flexDirection', 'position', 'boxSizing'].includes(
+              property,
+            )
           ? 'token'
           : property.startsWith('spring.')
             ? 'spring-parameter'
@@ -205,9 +234,13 @@ export function resolveOutputBindings(
   input: z.input<typeof OutputBindingsResolveSchema>,
 ) {
   const r = OutputBindingsResolveSchema.parse(input);
+  if (r.source.value === undefined)
+    throw Error('Binding source requires a JSON value');
+  const sourceIdentity = hash(r.source.value);
   if (
-    hash(r.source.value) !== r.source.identity ||
-    r.current.resultIdentity !== r.source.identity
+    (r.source.identity !== undefined && r.source.identity !== sourceIdentity) ||
+    (r.current.resultIdentity !== undefined &&
+      r.current.resultIdentity !== sourceIdentity)
   )
     throw Error('Binding source payload identity mismatch');
   const entries = r.bindings.map((b) => ({
@@ -218,8 +251,8 @@ export function resolveOutputBindings(
   const body = {
     version: 1 as const,
     engine: 'output-bindings-v1' as const,
-    current: r.current,
-    sourceValueIdentity: r.source.identity,
+    current: { ...r.current, resultIdentity: sourceIdentity },
+    sourceValueIdentity: sourceIdentity,
     entries,
     scope:
       'Expected values projected from exact source pointers. No renderer ran; hashes detect payload changes, not authenticity or causal consumption.',
@@ -288,7 +321,11 @@ export function checkOutputBindings(
       status = (
         typeof b.expected === 'number' && typeof o.value === 'number'
           ? Math.abs(o.value - b.expected) <= b.tolerance
-          : o.value === b.expected
+          : b.unit === 'color' &&
+              typeof b.expected === 'string' &&
+              typeof o.value === 'string'
+            ? sameColor(b.expected, o.value)
+            : o.value === b.expected
       )
         ? 'pass'
         : 'override';

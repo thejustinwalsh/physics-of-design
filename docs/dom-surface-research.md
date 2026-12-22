@@ -39,7 +39,7 @@ const controller = createDomLightController(element, recipe, {
   maxTiltDegrees: 0,
   gpu: { pixelRatio: 1, maxPixels: 500000 },
 });
-// Retain the existing host clock; no second RAF is created.
+// The host clock owns simulation; GPU presentation submits the latest sample on the next frame.
 controller.sample(dtSeconds);
 controller.updateRecipe(nextRecipe); // finish/light/color edits are uniforms
 controller.setLightTarget({ x: 0.6, y: -0.2 }); // optional host target
@@ -173,7 +173,7 @@ controller.refreshBounds();
 controller.dispose();
 ```
 
-With `clock: 'auto'`, the controller owns one requestAnimationFrame loop and stops when its held target settles. With `external`, it never requests RAF. Pointer events replace the latest target. Scroll reads the current scroll position and uses cached document geometry; it does not read element layout in the frame loop. ResizeObserver, window resize and explicit `refreshBounds()` refresh geometry outside `sample()`. A host that moves an element without resizing it must call `refreshBounds()` after that layout change.
+With `clock: 'auto'`, the controller owns one requestAnimationFrame loop and stops when its held target settles. With `external`, the host owns simulation frames; the optional WebGL adapter queues presentation of the latest requested sample on RAF. Pointer events replace the latest target. Scroll reads the current scroll position and uses cached document geometry; it does not read element layout in the frame loop. ResizeObserver, window resize and explicit `refreshBounds()` refresh geometry outside `sample()`. A host that moves an element without resizing it must call `refreshBounds()` after that layout change.
 
 The held-target filter is `current += (target−current) × (1−exp(−rate × dt))`. Its frame-partition invariance is tested for the same held target. Different event schedules remain different inputs. `sample()` accepts 0–1 seconds; the built-in RAF clamps its presentation step to 50 ms and resets hidden-time gaps. This is a first-order decorative response, not a claim about conserved spring energy.
 
@@ -206,3 +206,20 @@ The authored acceptance threshold is 4.5:1 for these ordinary-size text samples.
 The deliberately unsafe glass control has nominal opaque contrast 21:1 but a rendered ratio near 1.05:1 over the dark backdrop. It must fail. That negative control prevents the tool from treating a high base-swatch ratio as sufficient evidence for translucent content.
 
 The same proof checks no additional `getBoundingClientRect` reads during 120 retained frame samples, recipe updates preserving pose, reduced-motion pause, offscreen pause, disposal, runtime errors, feature support and source identity. Synchronous sample timings are JS arithmetic/style-write measurements only: they exclude paint/compositor completion and do not prove frame pacing or an animation-library ranking. Source hashes reject concurrent edits during the run. Evidence and screenshots are written under `artifacts/dom-surfaces`.
+
+## GPU submission at the animation frame boundary
+
+The WebGL adapter coalesces requested samples and synchronous recipe/output changes into one pending `requestAnimationFrame` submission. That callback uses the latest state and records the render key only after drawing. The external clock still owns simulation; this callback only submits presentation work and does not start a continuous redraw loop. Callers must now observe a frame before expecting `renderer.draws` or displayed pixels to change. Unchanged samples schedule no draw. Suspension, context loss and disposal cancel pending presentation; resume retains the latest requested state.
+
+Linux WebKit CI at `c6fae34` retained stable screenshots of the preceding state. Adding nonblocking `gl.flush()` in `32785eb` left all six failing checks numerically unchanged in two runs; see the [retained comparison](../artifacts/dom-ci-327-review/README.md). RAF submission is the next candidate correction, with Linux success still unverified. [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices#use_webgl.flush_when_not_using_requestanimationframe) distinguishes eager command execution from the frame boundary following RAF. The adapter retains nonblocking flush and `preserveDrawingBuffer:false`; neither submission nor snapshot stability proves fresh pixels. The existing GGX and negative-control oracles remain unchanged, alongside stopped-clock batching, unchanged-input and queued-disposal checks. No GPU completion timing, physical Safari or performance improvement is claimed.
+
+The Mac candidate proof passed all 29 checks in each of Chromium and WebKit, plus the source-freeze check; [the receipt](../artifacts/dom-surfaces-gpu-raf-candidate/proof.json) retains the exact source hashes. That result does not establish the pending Linux correction.
+
+
+## Quiescent GPU presentation repair
+
+Linux WebKit retained the preceding surface state after a single submission. Separate framebuffer and Xvfb observations distinguished correct shader calculation from stale presentation. The retained production adapter now submits the latest state at one animation callback and, after a changed draw, submits that same final state once more. New input supersedes pending presentation. Settled unchanged input schedules no work; pause, context loss and disposal cancel pending draws. This adds one submission at quiescence without a second simulation clock or continuous idle loop.
+
+The [Linux headless lane at `9ccd6ba`](https://github.com/thejustinwalsh/physics-of-design/actions/runs/41877963410) passed all 28 stages and 477 tests. The [six-mode comparison at `ab832d2`](https://github.com/thejustinwalsh/physics-of-design/actions/runs/41880453848) passed headless, instrumented, transform-none, headed, virtual-screen and extra-draw cases. Independent decoding of 32 virtual-screen samples from the production candidate agreed with the unchanged GGX oracle within 1/255 per channel. These receipts identify their exact diagnostic sources; their production GPU module and lifecycle regression tests are retained in this integration. Fresh integration verification is still required. No physical Safari power, native material parity, aesthetic quality or performance gain follows from these checks.
+
+The stopped-clock batching proof observes exact submission counts before pixel capture and requires unchanged canvas dimensions. Full-page capture changed headed Chromium's canvas width from 491 to 499 pixels and caused legitimate resize draws; counting across that observation was not a fixed-geometry test. Pixel, composite-contrast and negative-control thresholds remain unchanged.

@@ -5,7 +5,14 @@ import path from 'node:path';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { inflateSync } from 'node:zlib';
 import { chromium } from 'playwright';
+import { build } from 'esbuild';
 import { convertColor, analyzePalette } from '../dist/palette.js';
+import { resolveDesignRuntime } from '../dist/decision-runtime.js';
+import { hash } from '../dist/identity.js';
+import {
+  resolveOutputBindings,
+  checkOutputBindings,
+} from '../dist/output-bindings.js';
 import { nativeSourceIdentity } from './native-source-identity.mjs';
 
 // Bind this run to both the served build and its inputs. The shared identity
@@ -30,6 +37,32 @@ const implementationProvenance = {
     ),
   ),
   sharedNativeSourceIdentity: await nativeSourceIdentity(),
+};
+const selectedPolicy = JSON.parse(
+  await readFile('examples/vela/design.generated.json', 'utf8'),
+);
+const collectorBundle = await build({
+  stdin: {
+    contents:
+      "export {collectBrowserOutputBindings} from '@design-theory/toolkit/browser'",
+    resolveDir: process.cwd(),
+  },
+  bundle: true,
+  platform: 'browser',
+  format: 'iife',
+  globalName: 'VelaBindingCollector',
+  write: false,
+});
+const bindingValues = (resolution, view, scale, colors) => {
+  const p = resolution.regions[view].screen;
+  const fontSize = p.headingSize * scale;
+  return {
+    fontSize,
+    lineHeight: p.titleLeading * fontSize,
+    letterSpacing: p.tracking * fontSize,
+    color: colors.ink,
+    backgroundColor: colors.canvas,
+  };
 };
 const directory = process.env.VELA_PROOF_DIR ?? 'artifacts/vela/proof-web';
 await mkdir(directory, { recursive: true });
@@ -72,6 +105,8 @@ const browser = await chromium.launch({ headless: true });
 const observations = [],
   errors = [],
   failures = [];
+const propertyBindings = [];
+let bindingOverrideControl;
 const check = (condition, message) => {
   if (!condition) failures.push(message);
 };
@@ -145,9 +180,15 @@ try {
           height: width === 390 ? 844 : 1000,
         });
         await page.evaluate(() => localStorage.clear());
+        const servedScript = page.waitForResponse(
+          (response) => new URL(response.url()).pathname === '/app.js',
+        );
         await page.goto(
           `${base}/?view=${view === 'complete' ? 'detail' : view}&textScale=${scale}`,
         );
+        const servedScriptHash = createHash('sha256')
+          .update(await (await servedScript).body())
+          .digest('hex');
         await page.waitForFunction(() => window.__VELA_READY__);
         if (view === 'complete') {
           await page
@@ -168,6 +209,14 @@ try {
           );
         });
         const observation = await page.evaluate(() => ({
+          bindingInput: {
+            width: innerWidth,
+            height: innerHeight,
+            textScale: window.__VELA__.textScale,
+            reducedMotion: Number(window.__VELA__.reducedMotion),
+            screen: window.__VELA__.screen,
+          },
+          policyColors: window.__VELA__.colors,
           primaryAction: (() => {
             const button = document.querySelector('[data-primary-action]');
             if (!button) return null;
@@ -350,13 +399,136 @@ try {
             !observation.regions.some((r) => r.id === 'session-card'),
             `${name}: duplicated promotional session card`,
           );
-        const expectedHeading =
-          observation.resolution.regions[view].screen.headingSize * scale;
-        check(
-          Math.abs(parseFloat(observation.heading[0].size) - expectedHeading) <
-            0.05,
-          `${name}: heading ignores semantic shared binding`,
+        const input = {
+          width,
+          height: width === 390 ? 844 : 1000,
+          textScale: scale,
+          reducedMotion: 1,
+        };
+        const expected = bindingValues(
+          resolveDesignRuntime(selectedPolicy.handoff, input),
+          view,
+          scale,
+          selectedPolicy.colors,
         );
+        const sourceContext = {
+          designIdentity: selectedPolicy.handoff.identity,
+          sourceIdentity:
+            implementationProvenance.files['artifacts/vela/web/app.js'],
+          inputIdentity: hash({ ...input, screen: view }),
+        };
+        const manifest = resolveOutputBindings({
+          operation: 'resolve',
+          current: sourceContext,
+          source: { value: expected },
+          bindings: Object.keys(expected).map((property) => ({
+            id: `vela-${property.toLowerCase()}`,
+            scenario: name.replaceAll('.', '-'),
+            scenarioIdentity: hash(input),
+            platform: 'web',
+            unit: ['color', 'backgroundColor'].includes(property)
+              ? 'color'
+              : 'css-px',
+            pointer: `/${property}`,
+            tolerance: typeof expected[property] === 'number' ? 0.05 : 0,
+            target: {
+              surface: ['color', 'backgroundColor'].includes(property)
+                ? 'vela-screen'
+                : 'vela-heading',
+              property,
+              sourceLocation: 'examples/vela/web.jsx:Heading/root',
+            },
+          })),
+        });
+        const current = manifest.current;
+        const actualInput = { ...observation.bindingInput };
+        delete actualInput.screen;
+        const context = {
+          current: {
+            designIdentity: observation.policyIdentity,
+            sourceIdentity: servedScriptHash,
+            inputIdentity: hash(observation.bindingInput),
+            resultIdentity: hash(
+              bindingValues(
+                observation.resolution,
+                observation.screen,
+                observation.bindingInput.textScale,
+                observation.policyColors,
+              ),
+            ),
+          },
+          scenario: name.replaceAll('.', '-'),
+          scenarioIdentity: hash(actualInput),
+          resultRef: `${directory}/${name}-bindings.json`,
+        };
+        await page.addScriptTag({
+          content: collectorBundle.outputFiles[0].text,
+        });
+        const collect = () =>
+          page.evaluate(
+            ({ manifest, context }) =>
+              window.VelaBindingCollector.collectBrowserOutputBindings(
+                manifest,
+                context,
+              ),
+            { manifest, context },
+          );
+        const receipt = await collect();
+        const result = checkOutputBindings({
+          operation: 'check',
+          manifest,
+          current,
+          observations: receipt.observations,
+        });
+        check(
+          result.verified,
+          `${name}: consumed property mismatch: ${JSON.stringify(result.entries.filter((e) => e.status !== 'pass'))}`,
+        );
+        await writeFile(
+          context.resultRef,
+          JSON.stringify({ manifest, receipt, result }, null, 2) + '\n',
+        );
+        propertyBindings.push({
+          scenario: name,
+          verified: result.verified,
+          properties: result.entries.length,
+          resultRef: context.resultRef,
+        });
+        if (!bindingOverrideControl) {
+          const heading = page.getByTestId('vela-heading');
+          const before = await heading.getAttribute('style');
+          await heading.evaluate((element, size) => {
+            element.style.fontSize = `${size + 2}px`;
+          }, expected.fontSize);
+          const altered = await collect();
+          const changed = checkOutputBindings({
+            operation: 'check',
+            manifest,
+            current,
+            observations: altered.observations,
+          });
+          await heading.evaluate((element, style) => {
+            if (style === null) element.removeAttribute('style');
+            else element.setAttribute('style', style);
+          }, before);
+          const restored = await collect();
+          const recovered = checkOutputBindings({
+            operation: 'check',
+            manifest,
+            current,
+            observations: restored.observations,
+          });
+          bindingOverrideControl = { scenario: name, changed, recovered };
+          check(
+            changed.entries.find((e) => e.target.property === 'fontSize')
+              .status === 'override',
+            'A real two-pixel heading override escaped binding detection',
+          );
+          check(
+            recovered.verified,
+            'Restoring the live heading failed to restore all bindings',
+          );
+        }
         await page.screenshot({
           path: `${directory}/${name}.png`,
           fullPage: true,
@@ -596,32 +768,28 @@ try {
     ),
     'Zero initial geometry evaluated the design program',
   );
-  // Positive but unsupported geometry distinguishes a policy-domain guard
-  // from a zero-only guard. The unfixed policy evaluates log2 of a negative
-  // fitted title size at width=1, even though height and scale are valid.
-  await boundaryPage.goto(`${base}/?view=today&textScale=3.6&boundaryWidth=1`);
-  await boundaryPage.locator('[data-waiting-viewport]').waitFor();
-  check(
-    await boundaryPage.evaluate(
-      () =>
-        !window.__VELA_READY__ &&
-        !window.__VELA_LAST_RUNTIME_INPUT__ &&
-        window.__VELA_VIEWPORT_REJECTIONS__.some(
-          (r) =>
-            r.width === 1 && r.reason === 'outside-declared-viewport-envelope',
-        ),
-    ),
-    'Positive out-of-domain initial geometry evaluated the design program',
-  );
-  await boundaryPage.goto(`${base}/?boundaryWidth=1920`);
-  await boundaryPage.locator('[data-viewport-status="unsupported"]').waitFor();
-  check(
-    await boundaryPage
-      .getByRole('status')
-      .textContent()
-      .then((text) => text.includes('390–1440') && text.includes('700–1210')),
-    'Unsupported initial viewport did not disclose the validated range',
-  );
+  // Positive geometry is always admitted. The equations must remain finite even
+  // when a window is too small to display a glyph/target without scrolling.
+  for (const width of [1, 1920, 5120]) {
+    await boundaryPage.goto(
+      `${base}/?view=today&textScale=3.6&boundaryWidth=${width}`,
+    );
+    await boundaryPage.waitForFunction(
+      (width) =>
+        window.__VELA_READY__ &&
+        window.__VELA__?.resolved.values.width === width,
+      width,
+    );
+    check(
+      await boundaryPage.evaluate(
+        () =>
+          window.__VELA__.resolved.admissible &&
+          window.__VELA_VIEWPORT_BOUNDARY__.status === 'current' &&
+          !document.querySelector('[data-waiting-viewport]'),
+      ),
+      'Positive initial viewport was blocked or failed its equations',
+    );
+  }
   await boundaryPage.evaluate(() => {
     Object.defineProperty(window, 'innerWidth', window.__testWidthDescriptor);
     dispatchEvent(new Event('resize'));
@@ -641,15 +809,13 @@ try {
   check(
     await boundaryPage.evaluate(
       () =>
-        window.__VELA__.resolved.values.width === 390 &&
-        window.__VELA_LAST_RUNTIME_INPUT__.width === 390 &&
-        window.__VELA_VIEWPORT_BOUNDARY__.status === 'held' &&
+        window.__VELA__.resolved.values.width === 1 &&
+        window.__VELA_LAST_RUNTIME_INPUT__.width === 1 &&
+        window.__VELA_VIEWPORT_BOUNDARY__.status === 'current' &&
         window.__VELA_VIEWPORT_BOUNDARY__.current.width === 1 &&
-        window.__VELA_VIEWPORT_REJECTIONS__.some(
-          (r) => r.width === 1 && r.height === 844,
-        ),
+        window.__VELA__.resolved.admissible,
     ),
-    'Positive out-of-domain resize replaced the last valid geometry',
+    'Positive resize failed to recompute current geometry',
   );
   await boundaryPage.evaluate(() => {
     window.__testHeightDescriptor = Object.getOwnPropertyDescriptor(
@@ -678,39 +844,41 @@ try {
   }));
   check(
     deferredViewport.mounted &&
-      deferredViewport.lastResolved.width === 390 &&
+      deferredViewport.lastResolved.width === 1 &&
       deferredViewport.lastResolved.height === 844 &&
-      deferredViewport.rejections.length >= 2,
+      deferredViewport.rejections.length >= 1,
     'Unavailable resize destroyed the last valid view or was not recorded',
   );
   await boundaryPage.evaluate(() => {
     Object.defineProperty(window, 'innerWidth', window.__testWidthDescriptor);
     Object.defineProperty(window, 'innerHeight', window.__testHeightDescriptor);
   });
-  const unsupportedViewportCases = [];
+  const expandedViewportCases = [];
   for (const viewport of [
     { width: 1920, height: 1080 },
-    { width: 390, height: 600 },
+    { width: 2560, height: 1600 },
+    { width: 390, height: 1800 },
+    { width: 390, height: 319 },
+    { width: 900, height: 160 },
   ]) {
     await boundaryPage.setViewportSize(viewport);
     await boundaryPage.waitForFunction(
       ({ width, height }) =>
-        window.__VELA_VIEWPORT_BOUNDARY__.status === 'held' &&
-        window.__VELA_VIEWPORT_BOUNDARY__.current.width === width &&
-        window.__VELA_VIEWPORT_BOUNDARY__.current.height === height,
+        window.__VELA_VIEWPORT_BOUNDARY__.status === 'current' &&
+        window.__VELA_LAST_RUNTIME_INPUT__.width === width &&
+        window.__VELA_LAST_RUNTIME_INPUT__.height === height,
       viewport,
     );
     const observation = await boundaryPage.evaluate(() => ({
       boundary: window.__VELA_VIEWPORT_BOUNDARY__,
       runtimeInput: window.__VELA_LAST_RUNTIME_INPUT__,
+      admissible: window.__VELA__.resolved.admissible,
       notice: document.querySelector('[data-waiting-viewport]')?.textContent,
     }));
-    unsupportedViewportCases.push(observation);
+    expandedViewportCases.push(observation);
     check(
-      observation.runtimeInput.width === 390 &&
-        observation.runtimeInput.height === 844 &&
-        observation.notice.includes('last validated layout'),
-      'Unsupported ordinary viewport silently became current',
+      observation.admissible && !observation.notice,
+      'Positive viewport retained a blocking notice or invalid layout',
     );
   }
   await boundaryPage.setViewportSize({ width: 834, height: 1000 });
@@ -1067,6 +1235,8 @@ try {
     browser: browser.version(),
     scenarios: observations.length,
     observations,
+    propertyBindings,
+    bindingOverrideControl,
     interactions: {
       saved,
       discarded,
@@ -1074,7 +1244,7 @@ try {
       storageRecovery,
       deferredViewport,
       recoveredViewport,
-      unsupportedViewportCases,
+      expandedViewportCases,
       paused,
       restored,
       spatialMotion,
@@ -1108,3 +1278,5 @@ try {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));
 }
+
+await import('./prove-vela-directions.mjs');

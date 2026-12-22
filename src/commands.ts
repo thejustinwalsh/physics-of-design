@@ -22,7 +22,9 @@ import { MediaAnalyzeSchema, analyzeMediaFile } from './media.js';
 import { DesignContextSchema, inspectDesignContext } from './design-context.js';
 import {
   RelationalKernelCompileSchema,
+  RelationalKernelResolveSchema,
   compileRelationalKernels,
+  resolveKernelSelection,
 } from './relational-kernels.js';
 import {
   OutputBindingsCheckSchema,
@@ -94,7 +96,10 @@ import {
   MotionEmitSchema,
   emitMotion,
 } from './motion.js';
-import { CompositionPlanSchema, planComposition } from './composition-plan.js';
+import {
+  CompositionAuthoringSchema,
+  planCompositionWithBento,
+} from './composition-authoring.js';
 import { AppleAuditSchema, auditAppleHig } from './apple-hig.js';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -115,12 +120,6 @@ import { BrowserRenderer, type Renderer } from './measurement.js';
 import { NativeRenderer } from './native.js';
 import { emitStyleX, nativeMapping, proofHtml } from './emission.js';
 import { relax } from './search.js';
-import {
-  ChoiceRequestSchema,
-  SelectorProfileSchema,
-  selectChoice,
-  type SelectorExecutionOptions,
-} from './selector.js';
 import { EvaluationSchema, evaluate } from './evaluation.js';
 import {
   ColorSystemSchema,
@@ -167,6 +166,7 @@ export const commandSchemas = {
   registry: z.object({}).strict(),
   'context inspect': DesignContextSchema,
   'kernel compile': RelationalKernelCompileSchema,
+  'kernel resolve': RelationalKernelResolveSchema,
   'bindings check': OutputBindingsCheckSchema,
   'field measure': z.object({ brief: DesignFieldBriefSchema }).strict(),
   'field run': DesignFieldRunSchema,
@@ -213,7 +213,7 @@ export const commandSchemas = {
   'motion analyze': MotionAnalyzeSchema,
   'motion candidates': MotionCandidatesSchema,
   'motion emit': MotionEmitSchema,
-  'composition plan': CompositionPlanSchema,
+  'composition plan': CompositionAuthoringSchema,
   'platform audit': AppleAuditSchema,
   'color analyze': z
     .object({
@@ -281,17 +281,6 @@ export const commandSchemas = {
       .max(3)
       .optional(),
     pinned: z.array(z.string()).default([]),
-    select: z
-      .object({
-        criterion: z.string().min(1),
-        gguf: z.string().min(1),
-        profile: SelectorProfileSchema.optional(),
-        readout: z.enum(['single', 'balanced']).optional(),
-        maxPromptTokens: z.number().int().min(512).max(16384).optional(),
-        auditDirectory: z.string().optional(),
-      })
-      .strict()
-      .optional(),
     policy: PolicySchema.optional(),
   }).strict(),
   'rhythm analyze': z
@@ -312,7 +301,6 @@ export const commandSchemas = {
     directory: z.string().min(1).optional(),
     interactive: z.boolean().default(true),
   }).strict(),
-  'choice select': ChoiceRequestSchema,
   evaluate: EvaluationSchema,
   'corpus validate': CorpusInputSchema,
   'corpus analyze': CorpusAnalyzeSchema,
@@ -326,7 +314,7 @@ export function rendererFor(platform: string): Renderer {
 export async function execute(
   command: Command,
   input: unknown,
-  execution: SelectorExecutionOptions = {},
+  execution: { signal?: AbortSignal } = {},
 ): Promise<unknown> {
   let renderer: Renderer | undefined;
   try {
@@ -335,6 +323,8 @@ export async function execute(
         return inspectDesignContext(input);
       case 'kernel compile':
         return compileRelationalKernels(commandSchemas[command].parse(input));
+      case 'kernel resolve':
+        return resolveKernelSelection(commandSchemas[command].parse(input));
       case 'bindings check':
         return checkOutputBindings(commandSchemas[command].parse(input));
       case 'field measure':
@@ -350,7 +340,6 @@ export async function execute(
       case 'decision run':
         return runDecisionWorkflow(
           input as Parameters<typeof runDecisionWorkflow>[0],
-          undefined,
           execution,
         );
       case 'wireframe inspect':
@@ -432,7 +421,7 @@ export async function execute(
       case 'motion emit':
         return emitMotion(commandSchemas[command].parse(input));
       case 'composition plan':
-        return planComposition(commandSchemas[command].parse(input));
+        return planCompositionWithBento(commandSchemas[command].parse(input));
       case 'platform audit':
         return auditAppleHig(input);
       case 'training export':
@@ -549,31 +538,7 @@ export async function execute(
           ...(r.textScales ? { textScales: r.textScales } : {}),
           policy: r.policy ?? policy(),
         });
-        const selection =
-          r.select && result.viableIds.length
-            ? await selectChoice(
-                {
-                  candidates: result.candidates
-                    .filter((c) => c.viable)
-                    .map((c) => ({ id: c.id, state: c.state })),
-                  criterion: r.select.criterion,
-                  gguf: r.select.gguf,
-                  ...(r.select.profile ? { profile: r.select.profile } : {}),
-                  ...(r.select.readout ? { readout: r.select.readout } : {}),
-                  ...(r.select.maxPromptTokens
-                    ? { maxPromptTokens: r.select.maxPromptTokens }
-                    : {}),
-                  widths: result.search.widths,
-                  textScales: result.search.textScales,
-                  ...(r.select.auditDirectory
-                    ? { auditDirectory: r.select.auditDirectory }
-                    : {}),
-                },
-                renderer,
-                execution,
-              )
-            : null;
-        return { ...result, selection };
+        return result;
       }
       case 'rhythm analyze': {
         const r = commandSchemas[command].parse(input);
@@ -619,13 +584,6 @@ export async function execute(
           measured: false,
           note: 'Proof previews are editable. Rerun layout measure/relax after edits; previews are not verification receipts.',
         };
-      }
-      case 'choice select': {
-        const r = commandSchemas[command].parse(input);
-        if (new Set(r.candidates.map((c) => c.state.platform)).size !== 1)
-          throw new Error('select within one target platform');
-        renderer = rendererFor(r.candidates[0]!.state.platform);
-        return await selectChoice(r, renderer, execution);
       }
       case 'corpus validate':
         return validateCorpus(commandSchemas[command].parse(input));

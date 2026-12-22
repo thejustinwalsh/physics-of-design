@@ -48,6 +48,7 @@ test('one exact scope includes consumed sources and excludes declared generated 
     'assets/fonts/font.ttf',
     'fonts/font.ttf',
     '.agents/skills/design-theory/references/composition.md',
+    '.npmignore',
     'package.json',
     'package-lock.json',
     'tsconfig.json',
@@ -143,7 +144,7 @@ test('source symlinks and malformed or unstable source receipts are rejected', (
   assert.throws(() => snapshotVerificationSources(repo), /regular file/);
 });
 
-test('real verification orchestration binds initial/final source sets and fails drift despite 34 synthetic successful stages', () => {
+test('real verification orchestration binds initial/final source sets and fails drift despite 33 synthetic successful stages', () => {
   // Only the orchestration is real. These fake stage executables do no model,
   // renderer, native or network work and never qualify a real verification.
   for (const mutate of [false, true]) {

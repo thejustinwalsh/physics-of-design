@@ -1,0 +1,38 @@
+{
+  "layout": {
+    "lang": "ts",
+    "source": "import { measureFold, projectFold } from '@design-theory/spatial/layout'\n\n// Stacked print with one gap above and one below the artwork.\nfunction fitPrint(action: HTMLElement, art: HTMLElement,\n  gap: number, insetBottom: number) {\n  const first = measureFold(action, {\n    id: 'print', insetBottom, controls: []\n  })\n  if (!first) return null\n  const current = art.offsetHeight\n  return projectFold({\n    ...first.observation,\n    controls: [\n      { id: 'art', current, min: Math.min(235, current),\n        influence: 1, cost: 3 },\n      { id: 'gap', current: gap, min: 12, influence: 2 }\n    ]\n  })\n}\n// Apply the proposed values, then call measureFold again."
+  },
+  "type": {
+    "lang": "tsx",
+    "source": "import { useType } from '@design-theory/spatial/react'\nimport { typeStyles } from '@design-theory/spatial/type'\nimport { useRef } from 'react'\n\nfunction Story({ title, text }: { title: string, text: string }) {\n  const ref = useRef<HTMLHeadingElement>(null)\n  const fit = useType(ref, title, {\n    min: 18, max: 72, lines: 2,\n    rhythm: { density: 'spacious', weight: 550 }\n  })\n  const css = fit?.rhythm && typeStyles(fit.rhythm)\n  return <section style={{ display: 'flex', flexDirection: 'column', ...css?.group }}>\n    <h2 ref={ref} style={{ margin: 0, overflowWrap: 'anywhere', ...css?.title }}>{title}</h2>\n    <p style={{ margin: 0, ...css?.body }}>{text}</p>\n  </section>\n}"
+  },
+  "inspect": {
+    "lang": "ts",
+    "source": "import { inspectLayout, inspectBounds } from '@design-theory/spatial/debug'\nimport { createLayout } from '@design-theory/spatial/layout'\n\nconst plan = createLayout([\n  { id: 'Pair', columns: [126,126], gap: 12 },\n  { id: 'Stack', columns: [0] }\n])\nfunction inspect(frame: Element, region: Element) {\n  const box = inspectBounds(frame, region)\n  return box && inspectLayout(plan, box.width)\n}"
+  },
+  "palette": {
+    "lang": "ts",
+    "source": "import { swatch, solveRole } from '@design-theory/spatial/palette'\n\nconst petal = swatch(0.69, 0.24, 338).hex\nconst ink = solveRole(petal, '#fff6dc', 4.5)\nif (ink.pass) console.log(ink.hex, ink.ratio)"
+  },
+  "replay": {
+    "lang": "ts",
+    "source": "import { createDecisions } from '@design-theory/spatial/decisions'\n\nconst graph = createDecisions({\n  hue: { depends: ['seed'], choose: ({ seed }) => Number(seed) % 360 }\n})\ngraph.run({ seed: 38 })\ngraph.run({ seed: 38 }) // reused → ['hue']"
+  },
+  "verify": {
+    "lang": "ts",
+    "source": "import { createVerification } from '@design-theory/spatial/verify'\n\nconst verify = createVerification(['320'], ['fits'])\nfunction check(label: HTMLElement, revision: string) {\n  return verify(revision, [{\n    id: '320', revision,\n    checks: { fits: label.scrollHeight <= label.clientHeight }\n  }])\n}"
+  },
+  "generate": {
+    "lang": "sh",
+    "source": "design-theory theme \"Poppy meadow\" --css > theme.css"
+  },
+  "fit": {
+    "lang": "ts",
+    "source": "const fit = useType(ref, title, {\n  min: 24, max: 86, lines: 2,\n  rhythm: { density: 'tight', weight: 430 }\n})\nconst styles = fit?.rhythm && typeStyles(fit.rhythm)"
+  },
+  "install": {
+    "lang": "sh",
+    "source": "npm install ./design-theory-spatial-0.1.0.tgz\nnpx design-theory init"
+  }
+}

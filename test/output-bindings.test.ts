@@ -54,6 +54,67 @@ function fixture() {
   };
   return { value, current, binding, manifest, observation };
 }
+
+test('containing-block position is a token property and cannot be reported in length units', () => {
+  const { current, binding, observation } = fixture();
+  const value = { position: 'relative' };
+  const manifest = resolveOutputBindings({
+    operation: 'resolve',
+    current: { ...current, resultIdentity: hash(value) },
+    source: { value },
+    bindings: [
+      {
+        ...binding,
+        pointer: '/position',
+        unit: 'token',
+        target: { ...binding.target, property: 'position' },
+        tolerance: 0,
+      },
+    ],
+  });
+  const observed = {
+    ...observation,
+    current: manifest.current,
+    unit: 'token' as const,
+    property: 'position' as const,
+    value: 'relative',
+  };
+  assert.equal(
+    checkOutputBindings({
+      operation: 'check',
+      manifest,
+      current: manifest.current,
+      observations: [observed],
+    }).entries[0]!.status,
+    'pass',
+  );
+  assert.equal(
+    checkOutputBindings({
+      operation: 'check',
+      manifest,
+      current: manifest.current,
+      observations: [{ ...observed, value: 'static' }],
+    }).entries[0]!.status,
+    'override',
+  );
+  assert.throws(
+    () =>
+      resolveOutputBindings({
+        operation: 'resolve',
+        current: { ...current, resultIdentity: hash(value) },
+        source: { value },
+        bindings: [
+          {
+            ...binding,
+            pointer: '/position',
+            target: { ...binding.target, property: 'position' },
+            tolerance: 0,
+          },
+        ],
+      }),
+    /Wrong unit for position/,
+  );
+});
 function check(edit?: (r: ReturnType<typeof fixture>) => void) {
   const r = fixture();
   edit?.(r);
@@ -110,6 +171,85 @@ test('exact source projection compares numeric values with declared tolerance', 
   });
   assert.ok('complete' in fail && !fail.complete);
   assert.equal(fail.entries[0]!.status, 'override');
+});
+test('binding construction derives source identities while supplied pins still reject mismatches', () => {
+  const r = fixture();
+  const { resultIdentity, ...current } = r.current;
+  const request = {
+    operation: 'resolve' as const,
+    current,
+    source: { value: r.value },
+    bindings: [r.binding],
+  };
+  const manifest = resolveOutputBindings(request);
+  assert.deepEqual(manifest, r.manifest);
+  assert.equal(manifest.current.resultIdentity, resultIdentity);
+  assert.equal(manifest.sourceValueIdentity, hash(r.value));
+  assert(!Object.hasOwn(current, 'resultIdentity'));
+  assert.throws(
+    () =>
+      resolveOutputBindings({
+        ...request,
+        source: { value: r.value, identity: hash('wrong-source') },
+      }),
+    /source payload identity/,
+  );
+  assert.throws(
+    () =>
+      resolveOutputBindings({
+        ...request,
+        current: { ...current, resultIdentity: hash('wrong-result') },
+      }),
+    /source payload identity/,
+  );
+  assert.throws(
+    () => resolveOutputBindings({ ...request, source: { value: undefined } }),
+    /requires a JSON value/,
+  );
+  assert.equal(
+    checkOutputBindings({
+      operation: 'check',
+      manifest,
+      current: r.current,
+      observations: [r.observation],
+    }).entries[0]!.status,
+    'pass',
+  );
+});
+test('color bindings compare equivalent CSS coordinates without flattening alpha or gamut', () => {
+  const r = fixture();
+  const manifest = resolveOutputBindings({
+    operation: 'resolve',
+    current: r.current,
+    source: { value: r.value, identity: hash(r.value) },
+    bindings: [
+      {
+        ...r.binding,
+        tolerance: 0,
+        unit: 'color',
+        pointer: '/values/phone/color',
+        target: { ...r.binding.target, property: 'color' },
+      },
+    ],
+  });
+  const compare = (value: string) =>
+    checkOutputBindings({
+      operation: 'check',
+      manifest,
+      current: r.current,
+      observations: [
+        { ...r.observation, unit: 'color', property: 'color', value },
+      ],
+    }).entries[0]!.status;
+  assert.equal(compare('rgb(17, 34, 51)'), 'pass');
+  assert.equal(compare('#123'), 'pass');
+  assert.equal(compare('rgba(17, 34, 51, 0.5)'), 'override');
+  assert.equal(compare('rgb(18, 34, 51)'), 'override');
+  assert.equal(
+    compare('color(display-p3 0.0666666667 0.1333333333 0.2)'),
+    'override',
+  );
+  assert.equal(compare('var(--ink)'), 'override');
 });
 test('missing observation is unbound, and an unrecognized observation is rejected', () => {
   const r = fixture();

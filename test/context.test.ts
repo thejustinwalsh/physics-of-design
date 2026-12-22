@@ -2,6 +2,185 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { ResultStore, summarizeResult } from '../src/mcp-context.js';
+import { analyzeComposition } from '../src/composition.js';
+
+test('gap projection summaries retain an exact result reference without duplicating provenance', () => {
+  const source = 'Authored gap policy '.repeat(300);
+  const result = analyzeComposition({
+    viewport: { width: 100, height: 100 },
+    rectangles: [{ id: 'action', box: { x: 0, y: 80, width: 60, height: 30 } }],
+    gapProjection: {
+      currentGap: 20,
+      preferredGap: 20,
+      minimumGap: 0,
+      maximumGap: 20,
+      targets: [{ member: 'action', intervalsBefore: 1 }],
+      source,
+    },
+  });
+  const store = new ResultStore(),
+    ref = store.put(result)!;
+  const summary: any = summarizeResult(
+    'composition analyze',
+    result,
+    ref,
+  ).summary;
+  assert.equal(summary.exposure.gapProjection.suggestedGap, 10);
+  assert.deepEqual(
+    store.resolve(summary.exposure.gapProjection.full),
+    result.exposure.gapProjection,
+  );
+  assert.ok(!JSON.stringify(summary).includes(source));
+});
+
+test('composition exposure summary is bounded while its exact result reference preserves all authored policies', () => {
+  const source = 'Authored policy provenance '.repeat(300);
+  const result = analyzeComposition({
+    viewport: { width: 200, height: 400 },
+    rectangles: Array.from({ length: 20 }, (_, i) => ({
+      id: `region-${i}`,
+      box: { x: 0, y: i * 30, width: 100, height: 25 },
+    })),
+    exposureRules: Array.from({ length: 20 }, (_, i) => ({
+      id: `policy-${i}`,
+      member: `region-${i}`,
+      minimumVisibleFraction: 1,
+      mode: 'preference' as const,
+      source,
+    })),
+  });
+  const store = new ResultStore();
+  const ref = store.put(result)!;
+  const summary: any = summarizeResult(
+    'composition analyze',
+    result,
+    ref,
+  ).summary;
+  assert.equal(summary.exposure.regions.length, 12);
+  assert.equal(summary.exposure.rules.length, 12);
+  assert.equal(summary.exposure.omittedRegions, 8);
+  assert.equal(summary.exposure.omittedRules, 8);
+  assert.deepEqual(store.resolve(summary.exposure.full), result.exposure);
+  assert.ok(!JSON.stringify(summary.exposure).includes(source));
+  assert.equal(summary.exposure.rules[0].mode, 'preference');
+  assert.equal(summary.exposure.rules[0].pass, true);
+  assert.equal(
+    (summarizeResult('composition analyze', result, null).summary as any)
+      .exposure.full,
+    null,
+  );
+});
+
+test('palette summaries preserve exact reusable systems without duplicating role graphs', () => {
+  const large = 'retained role provenance'.repeat(300);
+  const system = {
+    tokens: { canvas: '#ffffff', ink: '#101010', accent: '#603ab0' },
+    roles: [{ id: 'body', source: [large] }],
+  };
+  const result = {
+    attempted: 12,
+    termination: 'limit',
+    candidates: Array.from({ length: 8 }, (_, i) => ({
+      id: `palette-${i}`,
+      system,
+      objective: { changedTokens: 0 },
+      measurementRef: `facts-${i}`,
+    })),
+  };
+  const store = new ResultStore();
+  const ref = store.put(result)!;
+  const summary: any = summarizeResult(
+    'palette candidates',
+    result,
+    ref,
+  ).summary;
+  assert.equal(summary.candidates.length, 6);
+  assert.equal(summary.omittedCandidates, 2);
+  assert.deepEqual(summary.candidates[0].tokenPreview, system.tokens);
+  assert.deepEqual(store.resolve(summary.candidates[0].system), system);
+  assert.ok(!JSON.stringify(summary).includes(large));
+  assert.ok(JSON.stringify(summary).length < JSON.stringify(result).length / 5);
+  assert.equal(
+    (summarizeResult('palette candidates', result, null).summary as any)
+      .candidates[0].system,
+    null,
+  );
+  const expanded = {
+    candidates: [
+      {
+        system: {
+          tokens: Object.fromEntries(
+            Array.from({ length: 20 }, (_, i) => [
+              `token-${i}`,
+              'x'.repeat(512),
+            ]),
+          ),
+        },
+      },
+    ],
+  };
+  const bounded: any = summarizeResult(
+    'palette candidates',
+    expanded,
+    'pod:1',
+  ).summary;
+  assert.equal(Object.keys(bounded.candidates[0].tokenPreview).length, 16);
+  assert.equal(bounded.candidates[0].omittedTokens, 4);
+  assert.equal(bounded.candidates[0].truncatedTokens.length, 16);
+});
+
+test('geometry summaries expose bounded consequences without repeating full regime receipts', () => {
+  const large = 'full retained provenance'.repeat(1000);
+  const output = {
+    id: 'pane',
+    unit: 'dp'.repeat(1000),
+    provenance: large,
+    sensitivity: {
+      status: 'smooth',
+      value: 400,
+      derivatives: Object.fromEntries(
+        Array.from({ length: 16 }, (_, i) => [`input${i}`, i]),
+      ),
+    },
+    enclosure: { status: 'bounded', interval: { min: 150, max: 700 } },
+    regimes: {
+      exhausted: false,
+      cells: Array.from({ length: 200 }, (_, i) => ({
+        status: i % 2 ? 'stable' : 'transition-bracket',
+        receipt: large,
+      })),
+    },
+  };
+  const summary = summarizeResult(
+    'energy analyze',
+    {
+      baseline: { energy: 0, status: 'mathematically-admissible' },
+      effects: [],
+      geometry: {
+        identity: 'current',
+        scenario: 'tablet',
+        outputs: Array.from({ length: 16 }, () => output),
+        hardConstraints: [{ status: 'unresolved' }],
+        scope: 'Model calculations only',
+      },
+    },
+    'pod:1',
+  );
+  const geometry = (summary.summary as any).geometry;
+  assert.equal(geometry.outputs.length, 4);
+  assert.equal(geometry.omittedOutputs, 12);
+  assert.equal(geometry.outputs[0].unit.length, 80);
+  assert.equal(geometry.outputs[0].unitTruncated, true);
+  assert.equal(
+    Object.keys(geometry.outputs[0].sensitivity.derivatives).length,
+    4,
+  );
+  assert.equal(geometry.outputs[0].sensitivity.omittedInputs, 12);
+  assert.equal(geometry.outputs[0].regimes.transitions, 100);
+  assert.equal(geometry.hardConstraints.unresolved, 1);
+  assert.ok(!JSON.stringify(summary).includes(large));
+  assert.ok(JSON.stringify(summary).length < 3000);
+});
 
 test('bounded result references preserve exact values, clone on read and reject prototype/malformed paths', () => {
   const store = new ResultStore(10000, 2);

@@ -237,7 +237,7 @@ export function scoreRelations(
     rhythm: rhythm(state.gaps),
     issues: measurement.issues,
     interpretation:
-      'Separate conditional compatibility factors. No sum, global beauty score, calibrated preference probability or SemIf-derived validity.',
+      'Separate conditional compatibility factors. No sum, global beauty score, or calibrated preference probability.',
     objectives: Object.fromEntries(scores.map((f) => [f.id, f.compatibility])),
   };
 }

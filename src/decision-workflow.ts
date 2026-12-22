@@ -13,24 +13,9 @@ import {
   type EnergyEvaluation,
   type EnergyProgram,
 } from './energy.js';
-import {
-  SelectorProfileSchema,
-  prepareLocalOptionsSession,
-  selectLocalOptions,
-  type SelectorExecutionOptions,
-} from './selector.js';
 
 const Id = z.string().regex(/^[A-Za-z][A-Za-z0-9_.-]{0,79}$/);
 const Digest = z.string().regex(/^[a-f0-9]{64}$/);
-const SelectorSchema = z
-  .object({
-    gguf: z.string().min(1),
-    profile: SelectorProfileSchema.default('qwen3.5-4b'),
-    readout: z.enum(['single', 'balanced']).default('single'),
-    maxPromptTokens: z.number().int().min(512).max(16384).default(4096),
-    auditDirectory: z.string().optional(),
-  })
-  .strict();
 const SuccessorLookaheadSchema = z
   .object({
     successors: z.array(Id).min(1).max(8),
@@ -60,13 +45,12 @@ export const DecisionStageSchema = z
       .max(40)
       .default([]),
     contextKeys: z.array(Id).max(40).default([]),
+    consequenceKeys: z.array(Id).max(16).default([]),
     when: ExpressionSchema.optional(),
     program: EnergyProgramSchema,
     options: EnergySearchOptionsSchema.optional(),
     lookahead: SuccessorLookaheadSchema.optional(),
-    selection: z
-      .enum(['mathematical', 'local-selector'])
-      .default('mathematical'),
+    selection: z.literal('mathematical').default('mathematical'),
     question: z
       .string()
       .min(1)
@@ -157,7 +141,6 @@ export const DecisionWorkflowRecipeSchema = z
 export const RunDecisionWorkflowSchema = z
   .object({
     workflow: DecisionWorkflowSchema,
-    selector: SelectorSchema.optional(),
     recipe: DecisionWorkflowRecipeSchema.optional(),
     mode: z.enum(['search', 'replay']).default('search'),
   })
@@ -166,14 +149,6 @@ export type DecisionWorkflowInput = z.input<typeof RunDecisionWorkflowSchema>;
 type Request = z.infer<typeof RunDecisionWorkflowSchema>;
 type Stage = z.infer<typeof DecisionStageSchema>;
 type CacheEntry = z.infer<typeof CacheEntrySchema>;
-type SelectionRequest = Parameters<typeof selectLocalOptions>[0];
-/** Injection is explicitly test-only; its identity cannot share production cache entries. */
-export interface DecisionWorkflowTestHooks {
-  testSelector: (
-    request: SelectionRequest,
-  ) => Promise<{ selected: string; provenance?: unknown }>;
-  testSelectorIdentity: string;
-}
 export interface DecisionStageResult {
   id: string;
   status: 'chosen' | 'replayed' | 'skipped' | 'stale' | 'failed' | 'blocked';
@@ -212,64 +187,6 @@ interface Statistics {
   };
 }
 type EnergySearch = ReturnType<typeof searchEnergy>;
-const selectorPayloadSemantics = 'units-aliases-worst-scenario-v2';
-const preferenceSummaryLimit = 12;
-function selectorVariables(program: EnergyProgram) {
-  return program.variables.map(({ id, unit, label, valueAliases }) => ({
-    id,
-    unit,
-    ...(label ? { label } : {}),
-    ...(valueAliases ? { valueAliases } : {}),
-  }));
-}
-function preferenceSummary(
-  program: EnergyProgram,
-  factors: Pick<
-    EnergyEvaluation['factors'][number],
-    'id' | 'scenario' | 'value' | 'residual' | 'mode'
-  >[],
-  violationsOnly = false,
-) {
-  const summaries = program.factors
-    .filter((f) => f.mode === 'preference')
-    .flatMap((definition) => {
-      const rows = factors.filter((f) => f.id === definition.id);
-      if (!rows.length) return [];
-      const worst = rows.reduce((a, b) => (b.residual > a.residual ? b : a));
-      if (violationsOnly && worst.residual === 0) return [];
-      const expression = definition.expression;
-      const unit =
-        typeof expression !== 'number' && 'ref' in expression
-          ? [...program.variables, ...program.derived].find(
-              (v) => v.id === expression.ref,
-            )?.unit
-          : undefined;
-      return [
-        {
-          id: definition.id,
-          ...(unit ? { unit } : {}),
-          values: [
-            Math.min(...rows.map((f) => f.value)),
-            Math.max(...rows.map((f) => f.value)),
-          ],
-          maxResidual: worst.residual,
-          worstScenario: {
-            id: worst.scenario,
-            value: worst.value,
-            residual: worst.residual,
-            targetBands:
-              definition.scenarioBands?.[worst.scenario] ?? definition.bands,
-          },
-          provenanceKind: definition.provenance.kind,
-        },
-      ];
-    })
-    .sort((a, b) => b.maxResidual - a.maxResidual || a.id.localeCompare(b.id));
-  return {
-    rows: summaries.slice(0, preferenceSummaryLimit),
-    omitted: Math.max(0, summaries.length - preferenceSummaryLimit),
-  };
-}
 type SuccessorSearchEvidence = {
   programIdentity: string;
   searchReceiptHash: string;
@@ -334,6 +251,11 @@ function normalize(input: DecisionWorkflowInput) {
       throw new Error(`Duplicate dependency in ${stage.id}`);
     if (new Set(stage.contextKeys).size !== stage.contextKeys.length)
       throw new Error(`Duplicate context key in ${stage.id}`);
+    if (new Set(stage.consequenceKeys).size !== stage.consequenceKeys.length)
+      throw new Error(`Duplicate consequence key in ${stage.id}`);
+    for (const key of stage.consequenceKeys)
+      if (!stage.program.derived.some((d) => d.id === key))
+        throw new Error(`Unknown consequence key ${stage.id}.${key}`);
     for (const key of stage.contextKeys)
       if (!Object.hasOwn(request.workflow.context, key))
         throw new Error(`Unknown context input ${key}`);
@@ -379,8 +301,6 @@ function normalize(input: DecisionWorkflowInput) {
             `Unknown guard input ${ref}; guards use predecessor bindings`,
           );
     }
-    if (stage.selection === 'local-selector' && !request.selector)
-      throw new Error(`Stage ${stage.id} requires selector configuration`);
     if (stage.lookahead) {
       if (
         new Set(stage.lookahead.successors).size !==
@@ -446,15 +366,11 @@ export class DecisionWorkflowMachine {
   readonly order: readonly string[];
   private request: Request;
   private stages: Map<string, Stage>;
-  private hooks: DecisionWorkflowTestHooks | undefined;
   private results: Record<string, DecisionStageResult> = {};
   private entries: Record<string, CacheEntry> = {};
   private cursor = 0;
   private running = false;
-  private checkpoint: string | null = null;
   private reusableSearches = new Map<string, EnergySearch>();
-  private session:
-    Awaited<ReturnType<typeof prepareLocalOptionsSession>> | undefined;
   private statistics: Statistics = {
     searches: 0,
     evaluated: 0,
@@ -482,16 +398,12 @@ export class DecisionWorkflowMachine {
   };
   constructor(
     input: DecisionWorkflowInput,
-    hooks?: DecisionWorkflowTestHooks,
-    private execution: SelectorExecutionOptions = {},
+    private execution: { signal?: AbortSignal } = {},
   ) {
     const normalized = normalize(input);
     this.request = normalized.request;
     this.stages = normalized.stages;
     this.order = Object.freeze(normalized.order);
-    this.hooks = hooks;
-    if (hooks && !hooks.testSelectorIdentity.trim())
-      throw new Error('Test selector needs an explicit identity');
   }
   getSnapshot() {
     const complete = this.cursor === this.order.length;
@@ -891,14 +803,6 @@ export class DecisionWorkflowMachine {
         cacheKey: null,
         reason: `Predecessor has no selected assignment: ${blocked.join(', ')}`,
       };
-    if (stage.selection === 'local-selector' && !this.session) {
-      this.session = await prepareLocalOptionsSession(
-        this.request.selector!.gguf,
-        this.execution,
-      );
-      this.checkpoint = this.session.checkpointHash;
-      this.statistics.checkpointHashes++;
-    }
     const bindings = this.bindingsFor(stage);
     const program = this.boundProgram(stage, bindings);
     const compiled = compileEnergy(program);
@@ -911,19 +815,6 @@ export class DecisionWorkflowMachine {
     const guard =
       stage.when === undefined ||
       evaluateExpression(stage.when, bindings) !== 0;
-    const policy =
-      stage.selection === 'local-selector'
-        ? {
-            profile: this.request.selector!.profile,
-            readout: this.request.selector!.readout,
-            maxPromptTokens: this.request.selector!.maxPromptTokens,
-            checkpoint: this.checkpoint,
-            payloadSemantics: selectorPayloadSemantics,
-            implementation: this.hooks
-              ? `test-injected:${this.hooks.testSelectorIdentity}`
-              : 'semif-direct-options-v1',
-          }
-        : 'mathematical';
     const key = hash({
       engine: 'design-decision-workflow-v1',
       workflowId: this.request.workflow.id,
@@ -945,7 +836,7 @@ export class DecisionWorkflowMachine {
       programIdentity: compiled.identity,
       options,
       context,
-      policy,
+      policy: 'mathematical',
       ...(stage.lookahead ? { lookahead: this.lookaheadIdentity(stage) } : {}),
     });
     const previous =
@@ -1096,145 +987,12 @@ export class DecisionWorkflowMachine {
             ),
         ) ?? selected;
     }
-    let selection: unknown = {
+    const selection: unknown = {
       policy: lookahead
         ? 'minimum parent preference energy among eligible paths; optional successor target guidance only on identical parent cost vectors'
         : 'minimum declared preference energy; deterministic ties',
       modelCalled: false,
     };
-    if (stage.selection === 'local-selector' && eligible.length > 1) {
-      const selector = this.request.selector!;
-      const alternatives = eligible.slice(
-        0,
-        selector.readout === 'balanced' ? 6 : 16,
-      );
-      const passes = selector.readout === 'balanced' ? alternatives.length : 1;
-      if (
-        this.statistics.selectorCalls + 1 >
-          this.request.workflow.budgets.maxSelectorCalls ||
-        this.statistics.requestedReadoutPasses + passes >
-          this.request.workflow.budgets.maxReadoutPasses
-      )
-        return {
-          ...base,
-          ...history,
-          status: 'failed',
-          cacheKey: key,
-          alternatives: search.candidates,
-          evidence,
-          reason: 'Selector call/readout budget exhausted',
-        };
-      this.statistics.selectorCalls++;
-      this.statistics.requestedReadoutPasses += passes;
-      if (this.hooks) this.statistics.testSelectorCalls++;
-      else this.statistics.neuralCalls++;
-      try {
-        const request: SelectionRequest = {
-          ...selector,
-          payload: {
-            state: {
-              stage: stage.id,
-              purpose: stage.purpose,
-              brief: program.brief,
-              context,
-              bindings,
-              scope: pendingScope,
-              variables: selectorVariables(compiled.program),
-              consequenceSummary: {
-                limit: preferenceSummaryLimit,
-                order:
-                  'largest worst-scenario normalized residual first; source-bound full factors remain in the receipt',
-              },
-              ...(lookahead
-                ? {
-                    lookahead: {
-                      completion: lookahead.policy.completion,
-                      parentTies: lookahead.policy.parentTies,
-                      scope: lookahead.scope,
-                      successorVariables: Object.fromEntries(
-                        stage.lookahead!.successors.map((id) => [
-                          id,
-                          selectorVariables(this.stages.get(id)!.program),
-                        ]),
-                      ),
-                    },
-                  }
-                : {}),
-            },
-            question: stage.question,
-            options: alternatives.map((candidate, i) => {
-              const summary = preferenceSummary(
-                compiled.program,
-                candidate.factors,
-              );
-              return {
-                id: `alternative-${i}`,
-                description: JSON.stringify({
-                  assignment: candidate.assignment,
-                  preferences: summary.rows,
-                  omittedPreferenceFactors: summary.omitted,
-                  hardGuards: 'passed in every declared scenario',
-                  ...(lookahead
-                    ? {
-                        successors:
-                          lookahead.branches
-                            .find((b) => b.parent.id === candidate.id)
-                            ?.successors.map((s) => {
-                              const witness = s.search?.witness;
-                              const childSummary = preferenceSummary(
-                                this.stages.get(s.stage)!.program,
-                                witness?.factors ?? [],
-                                true,
-                              );
-                              return {
-                                stage: s.stage,
-                                outcome: s.outcome,
-                                completeSearch:
-                                  s.search?.statistics.complete ?? null,
-                                witness: witness?.assignment ?? null,
-                                jointlySatisfied:
-                                  witness?.preferenceTargetsSatisfied ?? null,
-                                preferenceViolations: childSummary.rows,
-                                omittedViolatedFactors: childSummary.omitted,
-                                reason: s.reason ?? null,
-                              };
-                            }) ?? 'not inspected within branch budget',
-                      }
-                    : {}),
-                }),
-              };
-            }),
-          },
-        };
-        const readout = await (this.hooks
-          ? this.hooks.testSelector(request)
-          : this.session!.select(request));
-        this.statistics.completedReadoutPasses += passes;
-        const index = request.payload.options.findIndex(
-          (o) => o.id === readout.selected,
-        );
-        if (index < 0)
-          throw new Error('Selector returned unknown mathematical alternative');
-        selected = alternatives[index]!;
-        selection = {
-          ...readout,
-          modelCalled: !this.hooks,
-          testInjected: Boolean(this.hooks),
-          requestedReadoutPasses: passes,
-        };
-      } catch (error) {
-        if (this.execution.signal?.aborted) throw error;
-        return {
-          ...base,
-          ...history,
-          status: 'failed',
-          cacheKey: key,
-          alternatives: search.candidates,
-          evidence,
-          reason: `Selector failed: ${String(error)}`,
-        };
-      }
-    }
     this.save(stage.id, key, {
       kind: 'chosen',
       assignment: selected.assignment,
@@ -1267,15 +1025,13 @@ export class DecisionWorkflowMachine {
 }
 export function compileDecisionWorkflow(
   input: DecisionWorkflowInput,
-  testHooks?: DecisionWorkflowTestHooks,
-  execution: SelectorExecutionOptions = {},
+  execution: { signal?: AbortSignal } = {},
 ) {
-  return new DecisionWorkflowMachine(input, testHooks, execution);
+  return new DecisionWorkflowMachine(input, execution);
 }
 export async function runDecisionWorkflow(
   input: DecisionWorkflowInput,
-  testHooks?: DecisionWorkflowTestHooks,
-  execution: SelectorExecutionOptions = {},
+  execution: { signal?: AbortSignal } = {},
 ) {
-  return compileDecisionWorkflow(input, testHooks, execution).run();
+  return compileDecisionWorkflow(input, execution).run();
 }

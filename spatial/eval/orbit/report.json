@@ -1,0 +1,378 @@
+{
+  "ariel": {
+    "label": "React + UI SDK",
+    "initial": {
+      "complete": true,
+      "calls": 26,
+      "skill": false,
+      "views": 2,
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 956770,
+        "cached_input_tokens": 924630,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 14687,
+        "reasoning_output_tokens": 1392,
+        "total_tokens": 971457
+      },
+      "seconds": 384.99,
+      "noncached": 46827,
+      "mcpCalls": 0,
+      "errors": 0,
+      "responseBytes": 0,
+      "first": {
+        "count": 25,
+        "passed": 25,
+        "flows": 2,
+        "flowCount": 2,
+        "search": 2,
+        "contrast": 25,
+        "unknown": 0,
+        "accent": 25,
+        "motion": 0,
+        "problems": []
+      },
+      "final": {
+        "count": 25,
+        "passed": 25,
+        "flows": 2,
+        "flowCount": 2,
+        "search": 2,
+        "contrast": 25,
+        "unknown": 0,
+        "accent": 25,
+        "motion": 0,
+        "problems": []
+      }
+    },
+    "revision": {
+      "complete": true,
+      "calls": 17,
+      "skill": false,
+      "views": 3,
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 639804,
+        "cached_input_tokens": 610741,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5601,
+        "reasoning_output_tokens": 1833,
+        "total_tokens": 645405
+      },
+      "seconds": 167.02,
+      "noncached": 34664,
+      "mcpCalls": 0,
+      "errors": 0,
+      "responseBytes": 0,
+      "first": {
+        "count": 30,
+        "passed": 30,
+        "flows": 3,
+        "flowCount": 3,
+        "search": 3,
+        "contrast": 30,
+        "unknown": 0,
+        "accent": 30,
+        "motion": 0,
+        "problems": []
+      },
+      "final": {
+        "count": 30,
+        "passed": 30,
+        "flows": 3,
+        "flowCount": 3,
+        "search": 3,
+        "contrast": 30,
+        "unknown": 0,
+        "accent": 30,
+        "motion": 0,
+        "problems": []
+      }
+    },
+    "regressions": [],
+    "total": 1616862,
+    "excludingCache": 81491
+  },
+  "dione": {
+    "label": "Impeccable",
+    "initial": {
+      "complete": true,
+      "calls": 36,
+      "skill": true,
+      "views": 3,
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 2099569,
+        "cached_input_tokens": 2042622,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 18155,
+        "reasoning_output_tokens": 3004,
+        "total_tokens": 2117724
+      },
+      "seconds": 476.9,
+      "noncached": 75102,
+      "mcpCalls": 0,
+      "errors": 0,
+      "responseBytes": 0,
+      "first": {
+        "count": 25,
+        "passed": 25,
+        "flows": 2,
+        "flowCount": 2,
+        "search": 2,
+        "contrast": 25,
+        "unknown": 0,
+        "accent": 25,
+        "motion": 0,
+        "problems": []
+      },
+      "final": {
+        "count": 25,
+        "passed": 25,
+        "flows": 2,
+        "flowCount": 2,
+        "search": 2,
+        "contrast": 25,
+        "unknown": 0,
+        "accent": 25,
+        "motion": 0,
+        "problems": []
+      }
+    },
+    "revision": {
+      "complete": true,
+      "calls": 20,
+      "skill": true,
+      "views": 2,
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 994746,
+        "cached_input_tokens": 951774,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6974,
+        "reasoning_output_tokens": 1988,
+        "total_tokens": 1001720
+      },
+      "seconds": 188.95,
+      "noncached": 49946,
+      "mcpCalls": 0,
+      "errors": 0,
+      "responseBytes": 0,
+      "first": {
+        "count": 30,
+        "passed": 30,
+        "flows": 3,
+        "flowCount": 3,
+        "search": 3,
+        "contrast": 30,
+        "unknown": 0,
+        "accent": 0,
+        "motion": 0,
+        "problems": []
+      },
+      "final": {
+        "count": 30,
+        "passed": 30,
+        "flows": 3,
+        "flowCount": 3,
+        "search": 3,
+        "contrast": 30,
+        "unknown": 0,
+        "accent": 30,
+        "motion": 0,
+        "problems": []
+      }
+    },
+    "regressions": [],
+    "total": 3119444,
+    "excludingCache": 125048
+  },
+  "rhea": {
+    "label": "Design Theory MCP",
+    "initial": {
+      "complete": true,
+      "calls": 29,
+      "skill": true,
+      "views": 3,
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 1214651,
+        "cached_input_tokens": 1181448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 16752,
+        "reasoning_output_tokens": 3299,
+        "total_tokens": 1231403
+      },
+      "seconds": 444.83,
+      "noncached": 49955,
+      "mcpCalls": 8,
+      "errors": 1,
+      "responseBytes": 990,
+      "first": {
+        "count": 25,
+        "passed": 25,
+        "flows": 2,
+        "flowCount": 2,
+        "search": 2,
+        "contrast": 25,
+        "unknown": 0,
+        "accent": 25,
+        "motion": 0,
+        "problems": []
+      },
+      "final": {
+        "count": 25,
+        "passed": 25,
+        "flows": 2,
+        "flowCount": 2,
+        "search": 2,
+        "contrast": 25,
+        "unknown": 0,
+        "accent": 25,
+        "motion": 0,
+        "problems": []
+      }
+    },
+    "revision": {
+      "complete": true,
+      "calls": 19,
+      "skill": true,
+      "views": 2,
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 737478,
+        "cached_input_tokens": 709033,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5335,
+        "reasoning_output_tokens": 1403,
+        "total_tokens": 742813
+      },
+      "seconds": 162.28,
+      "noncached": 33780,
+      "mcpCalls": 6,
+      "errors": 1,
+      "responseBytes": 719,
+      "first": {
+        "count": 30,
+        "passed": 30,
+        "flows": 3,
+        "flowCount": 3,
+        "search": 3,
+        "contrast": 30,
+        "unknown": 0,
+        "accent": 30,
+        "motion": 0,
+        "problems": []
+      },
+      "final": {
+        "count": 30,
+        "passed": 30,
+        "flows": 3,
+        "flowCount": 3,
+        "search": 3,
+        "contrast": 30,
+        "unknown": 0,
+        "accent": 30,
+        "motion": 0,
+        "problems": []
+      }
+    },
+    "regressions": [],
+    "total": 1974216,
+    "excludingCache": 83735
+  },
+  "io": {
+    "label": "MCP + memory",
+    "initial": {
+      "complete": true,
+      "calls": 18,
+      "skill": true,
+      "views": 2,
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 587213,
+        "cached_input_tokens": 561324,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 13385,
+        "reasoning_output_tokens": 1923,
+        "total_tokens": 600598
+      },
+      "seconds": 315.84,
+      "noncached": 39274,
+      "mcpCalls": 6,
+      "errors": 1,
+      "responseBytes": 832,
+      "first": {
+        "count": 25,
+        "passed": 25,
+        "flows": 2,
+        "flowCount": 2,
+        "search": 2,
+        "contrast": 25,
+        "unknown": 0,
+        "accent": 25,
+        "motion": 0,
+        "problems": []
+      },
+      "final": {
+        "count": 25,
+        "passed": 25,
+        "flows": 2,
+        "flowCount": 2,
+        "search": 2,
+        "contrast": 25,
+        "unknown": 0,
+        "accent": 25,
+        "motion": 0,
+        "problems": []
+      }
+    },
+    "revision": {
+      "complete": true,
+      "calls": 20,
+      "skill": true,
+      "views": 3,
+      "model": "gpt-6.2-sol",
+      "usage": {
+        "input_tokens": 835428,
+        "cached_input_tokens": 804673,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6408,
+        "reasoning_output_tokens": 1824,
+        "total_tokens": 841836
+      },
+      "seconds": 198.51,
+      "noncached": 37163,
+      "mcpCalls": 7,
+      "errors": 0,
+      "responseBytes": 849,
+      "first": {
+        "count": 30,
+        "passed": 30,
+        "flows": 3,
+        "flowCount": 3,
+        "search": 3,
+        "contrast": 30,
+        "unknown": 0,
+        "accent": 30,
+        "motion": 0,
+        "problems": []
+      },
+      "final": {
+        "count": 30,
+        "passed": 30,
+        "flows": 3,
+        "flowCount": 3,
+        "search": 3,
+        "contrast": 30,
+        "unknown": 0,
+        "accent": 30,
+        "motion": 0,
+        "problems": []
+      }
+    },
+    "regressions": [],
+    "total": 1442434,
+    "excludingCache": 76437
+  }
+}

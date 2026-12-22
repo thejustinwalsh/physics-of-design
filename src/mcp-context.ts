@@ -194,34 +194,12 @@ const stageEvidenceSummary = (value: unknown) => {
 // Recipes are caller supplied and integrity hashes do not authenticate metadata.
 // Keep arbitrary notes/prompts in the exact receipt, never in compact context.
 const selectionSummary = (value: unknown) => {
-  if (value === null || value === undefined) return null;
-  const s = record(value),
-    p = record(s.provenance),
-    m = record(p.model);
-  const text = (v: unknown, max = 160) =>
-    typeof v === 'string' ? v.slice(0, max) : undefined;
-  const number = (v: unknown) =>
-    typeof v === 'number' && Number.isFinite(v) ? v : undefined;
-  const bool = (v: unknown) => (typeof v === 'boolean' ? v : undefined);
+  const s = record(value);
   return {
-    selected: text(s.selected),
-    policy: text(s.policy, 240),
-    modelCalled: bool(s.modelCalled),
-    testInjected: bool(s.testInjected),
-    requestedReadoutPasses: number(s.requestedReadoutPasses),
-    provenance: {
-      profile: text(p.profile),
-      readoutMode: text(p.readoutMode),
-      readoutPasses: number(p.readoutPasses),
-      promptHash: text(p.promptHash, 64),
-      model: {
-        source: text(m.source),
-        revision: text(m.revision),
-        backend: text(m.backend),
-        ggufSha256: text(record(m.gguf).sha256, 64),
-      },
-      latencyMs: number(p.latencyMs),
-    },
+    selected:
+      typeof s.selected === 'string' ? s.selected.slice(0, 120) : undefined,
+    policy: typeof s.policy === 'string' ? s.policy.slice(0, 240) : undefined,
+    modelCalled: typeof s.modelCalled === 'boolean' ? s.modelCalled : undefined,
   };
 };
 export function summarizeResult(
@@ -281,6 +259,23 @@ export function summarizeResult(
       workflow: resultRef
         ? { $designRef: resultRef, pointer: '/workflow' }
         : null,
+    };
+  else if (command === 'kernel resolve')
+    summary = {
+      inputIdentity: r.inputIdentity,
+      compilationIdentity: r.compilationIdentity,
+      resultIdentity: r.resultIdentity,
+      scenarios: Object.keys(record(r.values)),
+      valueCount: Object.values(record(r.values)).reduce<number>(
+        (count, value) => count + Object.keys(record(value)).length,
+        0,
+      ),
+      verification: r.verification,
+      values: resultRef
+        ? { $designRef: resultRef, pointer: '/values' }
+        : 'See fullResult /values; import the saved JSON into the app.',
+      scope:
+        'Resolved conditional properties; no search, neural call or new renderer measurement.',
     };
   else if (command === 'bindings check')
     summary = {
@@ -602,7 +597,10 @@ export function summarizeResult(
       verification: r.verification,
       scope: r.scope,
     };
-  else if (command === 'energy analyze')
+  else if (command === 'energy analyze') {
+    const geometry = record(r.geometry);
+    const quantities = rows(geometry.outputs);
+    const constraints = rows(geometry.hardConstraints);
     summary = {
       programIdentity: r.programIdentity,
       baseline: {
@@ -615,9 +613,71 @@ export function summarizeResult(
         locked: e.locked,
         negativeEnergySlope: e.negativeEnergySlope,
       })),
+      ...(r.geometry
+        ? {
+            geometry: {
+              identity: geometry.identity,
+              scenario: geometry.scenario,
+              outputs: quantities.slice(0, 4).map((output) => {
+                const sensitivity = record(output.sensitivity),
+                  regimes = record(output.regimes);
+                const derivatives = Object.entries(
+                  record(sensitivity.derivatives),
+                );
+                const cells = rows(regimes.cells);
+                return {
+                  id: output.id,
+                  unit:
+                    typeof output.unit === 'string'
+                      ? output.unit.slice(0, 80)
+                      : output.unit,
+                  unitTruncated:
+                    typeof output.unit === 'string' && output.unit.length > 80,
+                  sensitivity: {
+                    status: sensitivity.status,
+                    value: sensitivity.value,
+                    derivatives: Object.fromEntries(derivatives.slice(0, 4)),
+                    omittedInputs: Math.max(0, derivatives.length - 4),
+                  },
+                  enclosure: output.enclosure
+                    ? {
+                        status: record(output.enclosure).status,
+                        interval: record(output.enclosure).interval,
+                      }
+                    : undefined,
+                  regimes: output.regimes
+                    ? {
+                        stable: cells.filter((cell) => cell.status === 'stable')
+                          .length,
+                        transitions: cells.filter(
+                          (cell) => cell.status === 'transition-bracket',
+                        ).length,
+                        unresolved: cells.filter(
+                          (cell) => cell.status === 'unresolved',
+                        ).length,
+                        exhausted: regimes.exhausted,
+                      }
+                    : undefined,
+                };
+              }),
+              omittedOutputs: Math.max(0, quantities.length - 4),
+              hardConstraints: {
+                proven: constraints.filter(
+                  (c) => c.status === 'proven-mathematical',
+                ).length,
+                violatedThroughout: constraints.filter(
+                  (c) => c.status === 'violated-throughout',
+                ).length,
+                unresolved: constraints.filter((c) => c.status === 'unresolved')
+                  .length,
+              },
+              scope: geometry.scope,
+            },
+          }
+        : {}),
       scope: r.scope,
     };
-  else if (command === 'palette analyze')
+  } else if (command === 'palette analyze')
     summary = {
       summary: r.summary,
       measurementRef: r.measurementRef,
@@ -645,15 +705,75 @@ export function summarizeResult(
       })),
       scope: r.scope,
     };
-  else if (command === 'palette candidates')
+  else if (command === 'composition plan' && r.bento) {
+    const bento = record(r.bento);
     summary = {
-      statistics: r.statistics,
-      candidates: rows(r.candidates).map((c) => ({
-        id: c.id,
-        system: c.system,
-        objective: c.objective,
-        measurementRef: c.measurementRef,
+      contentWidth: r.contentWidth,
+      gap: r.gap,
+      navigation: r.navigation,
+      columns: r.columns,
+      bento: {
+        identity: bento.identity,
+        status: bento.status,
+        statistics: bento.statistics,
+        candidates: rows(bento.candidates)
+          .slice(0, 6)
+          .map((candidate, index) => ({
+            id: candidate.id,
+            policy: candidate.policy,
+            costs: record(candidate.consequences).costs,
+            placement: resultRef
+              ? { $designRef: resultRef, pointer: `/bento/candidates/${index}` }
+              : null,
+          })),
+        omittedCandidates: Math.max(0, rows(bento.candidates).length - 6),
+        program:
+          resultRef && bento.program
+            ? { $designRef: resultRef, pointer: '/bento/program' }
+            : null,
+        scope: bento.scope,
+      },
+    };
+  } else if (command === 'palette candidates')
+    summary = {
+      attempted: r.attempted,
+      duplicates: r.duplicates,
+      termination: r.termination,
+      exploration: rows(r.exploration).map((direction) => ({
+        id: direction.id,
+        retained: direction.retained,
+        attempted: direction.attempted,
+        termination: direction.termination,
       })),
+      candidates: rows(r.candidates)
+        .slice(0, 6)
+        .map((c, index) => {
+          const tokens = Object.entries(record(record(c.system).tokens));
+          return {
+            id: c.id,
+            direction: record(c.direction).id,
+            tokenPreview: Object.fromEntries(
+              tokens
+                .slice(0, 16)
+                .map(([name, color]) => [name, String(color).slice(0, 128)]),
+            ),
+            omittedTokens: Math.max(0, tokens.length - 16),
+            truncatedTokens: tokens
+              .slice(0, 16)
+              .filter(([, color]) => String(color).length > 128)
+              .map(([name]) => name),
+            system: resultRef
+              ? {
+                  $designRef: resultRef,
+                  pointer: `/candidates/${index}/system`,
+                }
+              : null,
+            objective: c.objective,
+            measurementRef: c.measurementRef,
+          };
+        }),
+      omittedCandidates: Math.max(0, rows(r.candidates).length - 6),
+      note: 'Token previews are bounded display data. Pass the exact system reference to downstream commands; full role/adjacency graphs remain in the retained result.',
       capabilities: r.capabilities,
     };
   else if (command === 'training export')
@@ -685,6 +805,46 @@ export function summarizeResult(
     };
   else if (command === 'composition analyze')
     summary = {
+      exposure: {
+        ...(record(r.exposure).gapProjection
+          ? {
+              gapProjection: {
+                status: record(record(r.exposure).gapProjection).status,
+                suggestedGap: record(record(r.exposure).gapProjection)
+                  .suggestedGap,
+                feasibleBand: record(record(r.exposure).gapProjection)
+                  .feasibleBand,
+                scope: record(record(r.exposure).gapProjection).scope,
+                full: resultRef
+                  ? {
+                      $designRef: resultRef,
+                      pointer: '/exposure/gapProjection',
+                    }
+                  : null,
+              },
+            }
+          : {}),
+        regions: rows(record(r.exposure).regions).slice(0, 12),
+        rules: rows(record(r.exposure).rules)
+          .slice(0, 12)
+          .map((rule) => ({
+            id: rule.id,
+            member: rule.member,
+            mode: rule.mode,
+            status: rule.status,
+            pass: rule.pass,
+            tests: rule.tests,
+          })),
+        omittedRegions: Math.max(
+          0,
+          rows(record(r.exposure).regions).length - 12,
+        ),
+        omittedRules: Math.max(0, rows(record(r.exposure).rules).length - 12),
+        full: resultRef
+          ? { $designRef: resultRef, pointer: '/exposure' }
+          : null,
+        interpretation: record(r.exposure).interpretation,
+      },
       whitespace: r.whitespace,
       balance: r.balance,
       hierarchy: r.hierarchy,

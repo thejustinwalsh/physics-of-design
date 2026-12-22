@@ -1,0 +1,684 @@
+{
+  "handoff": {
+    "composition": "headline above a panoramic graphic, controls below",
+    "columns": [
+      1,
+      2,
+      3
+    ],
+    "widths": [
+      360,
+      820,
+      1440
+    ],
+    "pad": 16,
+    "gap": 16,
+    "heading": {
+      "family": "Geist",
+      "style": "normal",
+      "weight": 880,
+      "px": [
+        50,
+        79,
+        79
+      ],
+      "trackingEm": [
+        0.0065,
+        -0.0014,
+        -0.0014
+      ],
+      "leading": 1.105
+    },
+    "body": {
+      "size": 16,
+      "leading": 1.6224,
+      "measureCh": 56
+    },
+    "colors": {
+      "canvas": "#fff3f0",
+      "surface": "#fffefd",
+      "text": "#2d110b",
+      "muted": "#8c6860",
+      "border": "#9d8a86",
+      "action": "#e03100",
+      "hover": "#b32500",
+      "onAction": "#ffffff",
+      "focus": "#009ab1",
+      "accent": "#007c90"
+    },
+    "motion": {
+      "ms": 346,
+      "easing": "linear(0,0.135,0.414,0.699,0.919,1.052,1.108,1.111,1.085,1.051,1.022,1.001,1)",
+      "reduced": "instant"
+    }
+  },
+  "style": {
+    "density": "spacious",
+    "weight": 880
+  },
+  "palette": {
+    "source": {
+      "seed": "#ec431e",
+      "method": "CSS color",
+      "words": []
+    },
+    "mode": "light",
+    "contrast": 4.5,
+    "raw": {
+      "canvas": "#fff3f0",
+      "surface": "#fffefd",
+      "text": "#2d110b",
+      "muted": "#9e7971",
+      "border": "#c6b2ae",
+      "action": "#f33600",
+      "hover": "#cc2c00",
+      "onAction": "#ffffff",
+      "focus": "#00aec8",
+      "accent": "#0090a6"
+    },
+    "tokens": {
+      "canvas": "#fff3f0",
+      "surface": "#fffefd",
+      "text": "#2d110b",
+      "muted": "#8c6860",
+      "border": "#9d8a86",
+      "action": "#e03100",
+      "hover": "#b32500",
+      "onAction": "#ffffff",
+      "focus": "#009ab1",
+      "accent": "#007c90"
+    },
+    "checks": [
+      {
+        "role": "text",
+        "against": "canvas",
+        "use": "text",
+        "ratio": 16.154654054030875,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "text",
+        "against": "surface",
+        "use": "text",
+        "ratio": 17.42209215263321,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "muted",
+        "against": "canvas",
+        "use": "text",
+        "ratio": 4.533288282721657,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "muted",
+        "against": "surface",
+        "use": "text",
+        "ratio": 4.888954350360867,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "border",
+        "against": "surface",
+        "use": "non-text",
+        "ratio": 3.2506249274083747,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "border",
+        "against": "canvas",
+        "use": "non-text",
+        "ratio": 3.014145528655963,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "action",
+        "against": "surface",
+        "use": "non-text",
+        "ratio": 4.523339584792402,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "action",
+        "against": "canvas",
+        "use": "non-text",
+        "ratio": 4.194271590406008,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "hover",
+        "against": "surface",
+        "use": "non-text",
+        "ratio": 6.5528704140286385,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "hover",
+        "against": "canvas",
+        "use": "non-text",
+        "ratio": 6.076156277449545,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "onAction",
+        "against": "action",
+        "use": "text",
+        "ratio": 4.556516625612814,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "onAction",
+        "against": "hover",
+        "use": "text",
+        "ratio": 6.600933320901255,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "focus",
+        "against": "surface",
+        "use": "non-text",
+        "ratio": 3.3317473152851105,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "focus",
+        "against": "canvas",
+        "use": "non-text",
+        "ratio": 3.089366351775504,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "accent",
+        "against": "surface",
+        "use": "text",
+        "ratio": 4.864242886283242,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "accent",
+        "against": "canvas",
+        "use": "text",
+        "ratio": 4.51037455055647,
+        "target": 4.5,
+        "pass": true
+      }
+    ],
+    "before": [
+      {
+        "role": "text",
+        "against": "canvas",
+        "use": "text",
+        "ratio": 16.154654054030875,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "text",
+        "against": "surface",
+        "use": "text",
+        "ratio": 17.42209215263321,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "muted",
+        "against": "canvas",
+        "use": "text",
+        "ratio": 3.561766674306523,
+        "target": 4.5,
+        "pass": false
+      },
+      {
+        "role": "muted",
+        "against": "surface",
+        "use": "text",
+        "ratio": 3.8412105278393573,
+        "target": 4.5,
+        "pass": false
+      },
+      {
+        "role": "border",
+        "against": "surface",
+        "use": "non-text",
+        "ratio": 2.008291957324875,
+        "target": 3,
+        "pass": false
+      },
+      {
+        "role": "border",
+        "against": "canvas",
+        "use": "non-text",
+        "ratio": 1.8621909197726496,
+        "target": 3,
+        "pass": false
+      },
+      {
+        "role": "action",
+        "against": "surface",
+        "use": "non-text",
+        "ratio": 3.90497108128288,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "action",
+        "against": "canvas",
+        "use": "non-text",
+        "ratio": 3.620888717408446,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "hover",
+        "against": "surface",
+        "use": "non-text",
+        "ratio": 5.307647326601369,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "hover",
+        "against": "canvas",
+        "use": "non-text",
+        "ratio": 4.921521804089847,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "onAction",
+        "against": "action",
+        "use": "text",
+        "ratio": 3.933612615383441,
+        "target": 4.5,
+        "pass": false
+      },
+      {
+        "role": "onAction",
+        "against": "hover",
+        "use": "text",
+        "ratio": 5.346576977739442,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "focus",
+        "against": "surface",
+        "use": "non-text",
+        "ratio": 2.6427374661138034,
+        "target": 3,
+        "pass": false
+      },
+      {
+        "role": "focus",
+        "against": "canvas",
+        "use": "non-text",
+        "ratio": 2.450481213545987,
+        "target": 3,
+        "pass": false
+      },
+      {
+        "role": "accent",
+        "against": "surface",
+        "use": "text",
+        "ratio": 3.763055298273816,
+        "target": 4.5,
+        "pass": false
+      },
+      {
+        "role": "accent",
+        "against": "canvas",
+        "use": "text",
+        "ratio": 3.4892971519848963,
+        "target": 4.5,
+        "pass": false
+      }
+    ],
+    "pass": true,
+    "ramp": [
+      "#fff2ef",
+      "#ffcbbf",
+      "#ffa28c",
+      "#ff7153",
+      "#f43700",
+      "#c92b00",
+      "#a02000",
+      "#791600",
+      "#540c00",
+      "#310400",
+      "#120100"
+    ],
+    "corrections": [
+      {
+        "role": "muted",
+        "from": "#9e7971",
+        "to": "#8c6860",
+        "delta": 0.05843262274427455
+      },
+      {
+        "role": "border",
+        "from": "#c6b2ae",
+        "to": "#9d8a86",
+        "delta": 0.1301145284231709
+      },
+      {
+        "role": "action",
+        "from": "#f33600",
+        "to": "#e03100",
+        "delta": 0.03977333872308815
+      },
+      {
+        "role": "hover",
+        "from": "#cc2c00",
+        "to": "#b32500",
+        "delta": 0.05453412594164102
+      },
+      {
+        "role": "focus",
+        "from": "#00aec8",
+        "to": "#009ab1",
+        "delta": 0.060384331352139275
+      },
+      {
+        "role": "accent",
+        "from": "#0090a6",
+        "to": "#007c90",
+        "delta": 0.062145808647012184
+      }
+    ],
+    "scope": "Opaque sRGB pairs only. Use a visible offset focus ring on the tested backgrounds. Preserve labels and non-color cues. Test actual CSS states and controls."
+  },
+  "decisions": [
+    {
+      "stage": "composition",
+      "key": "f5f4a11d0807efacedfe1dd7534a98aba40c358df8782096960264ca2ebec3cc",
+      "options": [
+        {
+          "id": "margin",
+          "description": "narrow illustration left, broad title and controls right; on phone art follows controls"
+        },
+        {
+          "id": "diptych",
+          "description": "copy and controls left, full-height graphic right, art between title and controls on phone"
+        },
+        {
+          "id": "broadside",
+          "description": "headline above a panoramic graphic, controls below"
+        }
+      ],
+      "identity": [
+        "qwen3.5-4b",
+        "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "balanced-v1"
+      ],
+      "selected": "broadside",
+      "tokens": 588,
+      "ms": 46768.072416,
+      "prompts": [
+        "afa0504ca322e45b7283f4f2d755f57f3828ca8c3ae2c98bf276826b13b11200",
+        "a5be4477b70f833cbbfc4858bfb95dbdd0010de63e4ec5d4d8f594f2f772869e",
+        "e3c78f8b50bcc70cac15e58698ae15132d52a4ad6f65ffed0719e4d550b02a08"
+      ],
+      "source": "semif",
+      "state": {
+        "brief": "An independent risograph print fair ticket desk. Bold kinetic typographic poster, playful ink overlaps, loud physical print, instantly practical booking. Make a distinctive original graphic the focal point.",
+        "heading": "Signal Press",
+        "task": "Reserve pass"
+      },
+      "question": "Which composition supports the visual focus and task?"
+    },
+    {
+      "stage": "type",
+      "key": "d38f9fe4cdae23abe32242b687086cb8f6e49e120db68042f7a9a90b98d7cf3c",
+      "options": [
+        {
+          "id": "book",
+          "description": "regular sans, restrained signage"
+        },
+        {
+          "id": "italic",
+          "description": "italic serif, lyrical editorial"
+        },
+        {
+          "id": "black",
+          "description": "heavy grotesk, poster impact"
+        }
+      ],
+      "identity": [
+        "qwen3.5-4b",
+        "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "balanced-v1"
+      ],
+      "selected": "black",
+      "tokens": 525,
+      "ms": 45157.300167,
+      "prompts": [
+        "72dc8a4a65882e0cefa77da5a8ef53d9412ec1ea6a2793f0ef6cfa3328898588",
+        "17bf855e40db9084d69e1e61f42eb60c0e484c3398386de75147f13dbdbe54fe",
+        "aa15371c08f23218d05f9737690995ac6767ecf3c8329ab038a604f481e6cf7c"
+      ],
+      "source": "semif",
+      "state": {
+        "brief": "An independent risograph print fair ticket desk. Bold kinetic typographic poster, playful ink overlaps, loud physical print, instantly practical booking. Make a distinctive original graphic the focal point.",
+        "heading": "Signal Press",
+        "composition": "headline above a panoramic graphic, controls below"
+      },
+      "question": "Which headline voice fits this brief?"
+    },
+    {
+      "stage": "rhythm",
+      "key": "8aab80ea8828498eaa6ec05c3132b897ea392b4fdbd3682825de77f682bfce45",
+      "options": [
+        {
+          "id": "r0",
+          "description": "spacious type, 79px maximum, 16px gutters, lines 1/1/1"
+        },
+        {
+          "id": "r1",
+          "description": "balanced type, 79px maximum, 16px gutters, lines 1/1/1"
+        },
+        {
+          "id": "r2",
+          "description": "tight type, 79px maximum, 16px gutters, lines 1/1/1"
+        }
+      ],
+      "identity": [
+        "qwen3.5-4b",
+        "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "balanced-v1"
+      ],
+      "selected": "r0",
+      "tokens": 699,
+      "ms": 49883.53025000001,
+      "prompts": [
+        "731eb4c81e768b07fb80f39bb8df96293cccff9f3febf0c29f9ff7a14120f7cc",
+        "3d3e53f01f6dfc712c44281813f79b8a07bf9d694bef150fae63b26f6cc2ea4c",
+        "034f5fd655fd843e87adb84388206aa477e131c98b118ce6c2c7c0c8022e140b"
+      ],
+      "source": "semif",
+      "state": {
+        "brief": "An independent risograph print fair ticket desk. Bold kinetic typographic poster, playful ink overlaps, loud physical print, instantly practical booking. Make a distinctive original graphic the focal point.",
+        "heading": "Signal Press",
+        "composition": "broadside",
+        "type": "heavy grotesk, poster impact"
+      },
+      "question": "Choose hierarchy and breathing room."
+    },
+    {
+      "stage": "palette",
+      "key": "78ffea0542a7dc0ca04877a0412b0460880dec9af5b14919e1d8c2fa621a6515",
+      "options": [
+        {
+          "id": "analogous",
+          "description": "soft neighboring tones"
+        },
+        {
+          "id": "complementary",
+          "description": "opposing vivid accent"
+        },
+        {
+          "id": "triadic",
+          "description": "saturated three-hue contrast"
+        }
+      ],
+      "identity": [
+        "qwen3.5-4b",
+        "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "balanced-v1"
+      ],
+      "selected": "complementary",
+      "tokens": 588,
+      "ms": 31309.539374999993,
+      "prompts": [
+        "66ae0cd5befc5402e026cfcf1bba6da656d64fb0a54ebdb829875c2038a10127",
+        "90dbffedefa43978a241e0b658bf2cb4d7bf06fda6efdec970d7b51215489ea0",
+        "3d4b9ddeea8c765cabae73d10b6253106c436fe578d3e380830827a03f81efbb"
+      ],
+      "source": "semif",
+      "state": {
+        "brief": "An independent risograph print fair ticket desk. Bold kinetic typographic poster, playful ink overlaps, loud physical print, instantly practical booking. Make a distinctive original graphic the focal point.",
+        "heading": "Signal Press",
+        "seed": "#ec431e",
+        "mode": "light",
+        "type": "heavy grotesk, poster impact",
+        "composition": "broadside"
+      },
+      "question": "Choose a color relationship for the art and controls."
+    },
+    {
+      "stage": "motion",
+      "key": "a2ade1ae2154bea80273875d579c70206a66b45298429ea86db2a832366d055f",
+      "options": [
+        {
+          "id": "snap",
+          "description": "immediate precise response, 237ms, 4% overshoot"
+        },
+        {
+          "id": "glide",
+          "description": "gentle unhurried ease, 477ms, 0% overshoot"
+        },
+        {
+          "id": "bounce",
+          "description": "playful recoil, 346ms, 11% overshoot"
+        }
+      ],
+      "identity": [
+        "qwen3.5-4b",
+        "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "balanced-v1"
+      ],
+      "selected": "bounce",
+      "tokens": 675,
+      "ms": 41957.00229099998,
+      "prompts": [
+        "b9f798285454f440489445979342d13a77a861a6408ae87ae9d368cd1b5aa538",
+        "b262930943284fe4a304d38aa0ad38601aa6086efe5b3a664cdb05593b93b6a5",
+        "ce60660db5195419293638d413c208676fe792025456efe7a94b3905dfd7451e"
+      ],
+      "source": "semif",
+      "state": {
+        "brief": "An independent risograph print fair ticket desk. Bold kinetic typographic poster, playful ink overlaps, loud physical print, instantly practical booking. Make a distinctive original graphic the focal point.",
+        "heading": "Signal Press",
+        "composition": "broadside",
+        "type": "heavy grotesk, poster impact",
+        "density": "spacious"
+      },
+      "question": "How should the graphic respond to a change of selection?"
+    }
+  ],
+  "evidence": {
+    "version": "159.0.8154.113",
+    "fonts": [
+      "67bf41ef6cef0fc7d3e1e5abe1e04e1e1d4ba0792ae2da13658b72c1b6b7c2ef",
+      "5dfcd10d24af8c82927ba57f7983dd997f7b200594c09c35a1b1ed9fc4597506"
+    ],
+    "tested": 270,
+    "rejected": {
+      "overflow": 0,
+      "height": 0,
+      "other": 0
+    },
+    "content": {
+      "heading": "Signal Press",
+      "copy": "Saturday 14 June · Pier 9, Oakland · 11–18. Two passes: Floor $18 or Studio $45. Show a live total and reserve the chosen pass locally.",
+      "action": "Reserve pass"
+    },
+    "viable": 270,
+    "metrics": [
+      {
+        "i": 20,
+        "w": 360,
+        "split": false,
+        "available": 328,
+        "lines": 1,
+        "bottom": 356,
+        "limit": 740,
+        "overflow": 0,
+        "pass": true
+      },
+      {
+        "i": 20,
+        "w": 820,
+        "split": false,
+        "available": 788,
+        "lines": 1,
+        "bottom": 437,
+        "limit": 850,
+        "overflow": 0,
+        "pass": true
+      },
+      {
+        "i": 20,
+        "w": 1440,
+        "split": false,
+        "available": 1408,
+        "lines": 1,
+        "bottom": 474,
+        "limit": 850,
+        "overflow": 0,
+        "pass": true
+      }
+    ],
+    "factors": {
+      "deviation": 0.010459710743801654,
+      "wraps": [
+        1,
+        1,
+        1
+      ],
+      "slack": [
+        384,
+        413,
+        376
+      ]
+    },
+    "scope": "Chrome flex text and action proxy, opaque roles, analytic motion. Verify actual implementation."
+  },
+  "ms": 219265,
+  "ref": "dt:a3c41f510228e38d629ff4f1",
+  "replay": {
+    "ms": 4541,
+    "ref": "dt:d56c2308492d00cabf378eea",
+    "sources": [
+      "replay",
+      "replay",
+      "replay",
+      "replay",
+      "replay"
+    ]
+  }
+}

@@ -1,0 +1,2666 @@
+{
+  "order": {
+    "signal": [
+      "bare",
+      "guided"
+    ],
+    "drift": [
+      "bare",
+      "guided"
+    ]
+  },
+  "totals": [
+    {
+      "arm": "bare",
+      "stage": "first",
+      "input": 35413,
+      "cached": 33280,
+      "output": 13293,
+      "lessCache": 15426,
+      "calls": 0,
+      "failed": 0,
+      "functional": 10,
+      "visible": 4,
+      "cases": 10
+    },
+    {
+      "arm": "bare",
+      "stage": "final",
+      "input": 55491,
+      "cached": 29184,
+      "output": 14021,
+      "lessCache": 40328,
+      "calls": 0,
+      "failed": 0,
+      "functional": 10,
+      "visible": 5,
+      "cases": 10
+    },
+    {
+      "arm": "bare",
+      "stage": "both",
+      "input": 90904,
+      "cached": 62464,
+      "output": 27314,
+      "lessCache": 55754,
+      "calls": 0,
+      "failed": 0,
+      "functional": 20,
+      "visible": 9,
+      "cases": 20
+    },
+    {
+      "arm": "guided",
+      "stage": "first",
+      "input": 225354,
+      "cached": 219505,
+      "output": 14150,
+      "lessCache": 19999,
+      "calls": 8,
+      "failed": 4,
+      "functional": 10,
+      "visible": 4,
+      "cases": 10
+    },
+    {
+      "arm": "guided",
+      "stage": "final",
+      "input": 340843,
+      "cached": 311709,
+      "output": 16815,
+      "lessCache": 45949,
+      "calls": 8,
+      "failed": 2,
+      "functional": 10,
+      "visible": 7,
+      "cases": 10
+    },
+    {
+      "arm": "guided",
+      "stage": "both",
+      "input": 566197,
+      "cached": 531214,
+      "output": 30965,
+      "lessCache": 65948,
+      "calls": 16,
+      "failed": 6,
+      "functional": 20,
+      "visible": 11,
+      "cases": 20
+    }
+  ],
+  "runs": [
+    {
+      "id": "signal",
+      "stage": "first",
+      "arm": "bare",
+      "revision": "4650c4a5424d94f599254f1d1f88d7fedcb05d0f22bb50858cfb33d6dce910f8",
+      "promptHash": "8e38cb7140d10c82f87ee1fe12bb595c13501e082f4326051776621296d08f7c",
+      "usage": {
+        "model": "gpt-6.1-sol",
+        "input_tokens": 17702,
+        "cached_input_tokens": 16640,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5925,
+        "reasoning_output_tokens": 516,
+        "ms": 124673,
+        "lessCache": 6987
+      },
+      "calls": [],
+      "rows": [
+        {
+          "w": 360,
+          "h": 740,
+          "initial": {
+            "title": "Signal Press",
+            "font": "Geist, Arial, sans-serif",
+            "px": "56px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press",
+            "font": "Geist, Arial, sans-serif",
+            "px": "56px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 685,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 626.59375,
+          "feedback": "✓ Reserved · Studio pass · $45 · Saved on this device",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(255, 255, 255)",
+            "headingColor": "rgb(36, 43, 36)",
+            "tracking": "-4.2px",
+            "leading": "53.2px",
+            "background": "rgb(36, 73, 231)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 820,
+          "h": 1024,
+          "initial": {
+            "title": "Signal Press",
+            "font": "Geist, Arial, sans-serif",
+            "px": "85.28px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press",
+            "font": "Geist, Arial, sans-serif",
+            "px": "85.28px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 767,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 708.671875,
+          "feedback": "✓ Reserved · Studio pass · $45 · Saved on this device",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(255, 255, 255)",
+            "headingColor": "rgb(36, 43, 36)",
+            "tracking": "-6.396px",
+            "leading": "81.016px",
+            "background": "rgb(36, 73, 231)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "initial": {
+            "title": "Signal Press",
+            "font": "Geist, Arial, sans-serif",
+            "px": "149.76px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press",
+            "font": "Geist, Arial, sans-serif",
+            "px": "149.76px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 876,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 818.4375,
+          "feedback": "✓ Reserved · Studio pass · $45 · Saved on this device",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(255, 255, 255)",
+            "headingColor": "rgb(36, 43, 36)",
+            "tracking": "-11.232px",
+            "leading": "142.272px",
+            "background": "rgb(36, 73, 231)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 320,
+          "h": 658,
+          "initial": {
+            "title": "Signal Press International Print Week",
+            "font": "Geist, Arial, sans-serif",
+            "px": "56px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press International Print Week",
+            "font": "Geist, Arial, sans-serif",
+            "px": "56px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 952,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 893.65625,
+          "feedback": "✓ Reserved · Studio pass · $45 · Saved on this device",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(255, 255, 255)",
+            "headingColor": "rgb(36, 43, 36)",
+            "tracking": "-4.2px",
+            "leading": "53.2px",
+            "background": "rgb(36, 73, 231)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "initial": {
+            "title": "Signal Press International Print Week",
+            "font": "Geist, Arial, sans-serif",
+            "px": "106.496px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press International Print Week",
+            "font": "Geist, Arial, sans-serif",
+            "px": "106.496px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 976,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 918.171875,
+          "feedback": "✓ Reserved · Studio pass · $45 · Saved on this device",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(255, 255, 255)",
+            "headingColor": "rgb(36, 43, 36)",
+            "tracking": "-7.9872px",
+            "leading": "101.171px",
+            "background": "rgb(36, 73, 231)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        }
+      ],
+      "pass": 5,
+      "visible": 3
+    },
+    {
+      "id": "signal",
+      "stage": "first",
+      "arm": "guided",
+      "revision": "9b08abefb307d5ab61432ab1449b05f5309dbc812fffa64f3287f709e23a493b",
+      "promptHash": "6b8e1d82cfbfacbf72ce68daff1b799d0c2fd5e9c6286496afaba058f140eb76",
+      "usage": {
+        "model": "gpt-6.1-sol",
+        "input_tokens": 112702,
+        "cached_input_tokens": 109760,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6319,
+        "reasoning_output_tokens": 530,
+        "ms": 141224,
+        "lessCache": 9261
+      },
+      "calls": [
+        {
+          "tool": "design_plan",
+          "args": {
+            "surface": "signal",
+            "intent": "A finished independent risograph fair ticket desk: acid-yellow paper, oversized black kinetic typography, an original coral and cobalt overprinted looping ribbon as the centerpiece, and a precise immediately usable pass reservation panel.",
+            "seed": "pier-nine-ink-loop-0614",
+            "type": {
+              "density": "tight",
+              "body": 16,
+              "leading": 0.88,
+              "weight": 800
+            },
+            "widths": [
+              360,
+              820,
+              1440
+            ],
+            "column": 1440,
+            "gap": 24,
+            "min": 320,
+            "title": 160
+          },
+          "status": "failed",
+          "result": "MCP error -32602: Input validation error: Invalid arguments for tool design_plan: Too big: expected number to be <=200 at min"
+        },
+        {
+          "tool": "design_plan",
+          "args": {
+            "surface": "signal",
+            "intent": "Independent risograph fair ticket desk. Acid-yellow paper, oversized kinetic black type, original coral/cobalt overprinted loop graphic, practical early booking. Desired canvas 1440 x 1000; adapt to 820 and 360.",
+            "seed": "pier-nine-ink-loop-0614",
+            "type": {
+              "density": "tight",
+              "body": 16,
+              "leading": 0.9,
+              "weight": 800
+            },
+            "widths": [
+              360,
+              820,
+              1440
+            ],
+            "column": 680,
+            "gap": 24,
+            "min": 16,
+            "title": 160
+          },
+          "status": "completed",
+          "result": "{\"ref\":\"dt:315dedd49c4a616824e5318a\",\"colors\":{\"canvas\":\"#0c0e15\",\"surface\":\"#1d1e21\",\"text\":\"#e0e8fc\",\"muted\":\"#8b92a4\",\"border\":\"#666971\",\"action\":\"#5e74b4\",\"hover\":\"#788fd1\",\"onAction\":\"#000000\",\"focus\":\"#a98bce\",\"accent\":\"#9779bb\"},\"palettePass\":true,\"min\":16,\"browser\":\"external\"}"
+        },
+        {
+          "tool": "design_explore",
+          "args": {
+            "ref": "dt:315dedd49c4a616824e5318a",
+            "change": {
+              "mode": "light",
+              "type": {
+                "density": "tight",
+                "body": 16,
+                "bodyLeading": 1.4
+              },
+              "widths": [
+                360,
+                820,
+                1440
+              ]
+            },
+            "pairs": [
+              {
+                "bg": "#f4f03b",
+                "fg": "#202218",
+                "min": 7
+              },
+              {
+                "bg": "#fffdf0",
+                "fg": "#202218",
+                "min": 7
+              },
+              {
+                "bg": "#202218",
+                "fg": "#f4f03b",
+                "min": 7
+              }
+            ],
+            "arrangements": [
+              {
+                "id": "mobile-stacked-booking-first",
+                "top": 0,
+                "bottom": 760,
+                "height": 840,
+                "minTarget": 48,
+                "overflow": 0,
+                "clear": true,
+                "crossAxisFits": true
+              },
+              {
+                "id": "desktop-poster-and-ticket",
+                "top": 0,
+                "bottom": 900,
+                "height": 1000,
+                "minTarget": 52,
+                "overflow": 0,
+                "clear": true,
+                "crossAxisFits": true
+              }
+            ],
+            "space": [
+              {
+                "width": 360,
+                "height": 840,
+                "before": 246,
+                "action": 290,
+                "after": 24
+              },
+              {
+                "width": 820,
+                "height": 1000,
+                "before": 290,
+                "action": 300,
+                "after": 24
+              },
+              {
+                "width": 1440,
+                "height": 1000,
+                "before": 240,
+                "action": 390,
+                "after": 32
+              }
+            ]
+          },
+          "status": "failed",
+          "result": "Use one calculation at a time, separate from plan changes"
+        },
+        {
+          "tool": "design_explore",
+          "args": {
+            "ref": "dt:315dedd49c4a616824e5318a",
+            "pairs": [
+              {
+                "bg": "#f4f03b",
+                "fg": "#202218",
+                "min": 7
+              },
+              {
+                "bg": "#fffdf0",
+                "fg": "#202218",
+                "min": 7
+              },
+              {
+                "bg": "#202218",
+                "fg": "#f4f03b",
+                "min": 7
+              }
+            ]
+          },
+          "status": "completed",
+          "result": "[{\"fg\":\"#202218\",\"bg\":\"#f4f03b\",\"ratio\":13.329444204648935,\"minimum\":7,\"repair\":\"#202218\",\"achievable\":13.329444204648935},{\"fg\":\"#202218\",\"bg\":\"#fffdf0\",\"ratio\":15.7742189744012,\"minimum\":7,\"repair\":\"#202218\",\"achievable\":15.7742189744012},{\"fg\":\"#f4f03b\",\"bg\":\"#202218\",\"ratio\":13.329444204648935,\"minimum\":7,\"repair\":\"#f4f03b\",\"achievable\":13.329444204648935}]"
+        }
+      ],
+      "rows": [
+        {
+          "w": 360,
+          "h": 740,
+          "initial": {
+            "title": "Signal Press",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "76px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 59,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "76px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 59,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 883,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 824.4375,
+          "feedback": "Reserved — Studio pass. Saved on this device.",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(32, 34, 24)",
+            "headingColor": "rgb(32, 34, 24)",
+            "tracking": "-6.46px",
+            "leading": "62.32px",
+            "background": "rgb(244, 240, 59)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        },
+        {
+          "w": 820,
+          "h": 1024,
+          "initial": {
+            "title": "Signal Press",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "86.92px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 59,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "86.92px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 59,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 698,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 639,
+          "feedback": "Reserved — Studio pass. Saved on this device.",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(32, 34, 24)",
+            "headingColor": "rgb(32, 34, 24)",
+            "tracking": "-7.3882px",
+            "leading": "71.2744px",
+            "background": "rgb(244, 240, 59)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "initial": {
+            "title": "Signal Press",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "155.52px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 59,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "155.52px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 59,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 738,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 679,
+          "feedback": "Reserved — Studio pass. Saved on this device.",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(32, 34, 24)",
+            "headingColor": "rgb(32, 34, 24)",
+            "tracking": "-13.2192px",
+            "leading": "127.526px",
+            "background": "rgb(244, 240, 59)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 320,
+          "h": 658,
+          "initial": {
+            "title": "Signal Press International Print Week",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "76px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 59,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press International Print Week",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "76px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 59,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 1184,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 1125.1875,
+          "feedback": "Reserved — Studio pass. Saved on this device.",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(32, 34, 24)",
+            "headingColor": "rgb(32, 34, 24)",
+            "tracking": "-6.46px",
+            "leading": "62.32px",
+            "background": "rgb(244, 240, 59)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "initial": {
+            "title": "Signal Press International Print Week",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "110.592px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 59,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press International Print Week",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "110.592px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 59,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 707,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 647.90625,
+          "feedback": "Reserved — Studio pass. Saved on this device.",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(32, 34, 24)",
+            "headingColor": "rgb(32, 34, 24)",
+            "tracking": "-9.40032px",
+            "leading": "90.6854px",
+            "background": "rgb(244, 240, 59)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        }
+      ],
+      "pass": 5,
+      "visible": 3
+    },
+    {
+      "id": "signal",
+      "stage": "final",
+      "arm": "bare",
+      "revision": "c327fdac132e5819b9b3a2fd31f2d484ff4b74d946f3af2b4089fdd6c5a785b9",
+      "promptHash": "07ec812611668aaecb76c48643ac985e72381aa871f24b95cb8b48fb2d94f753",
+      "usage": {
+        "model": "gpt-6.1-sol",
+        "input_tokens": 26857,
+        "cached_input_tokens": 12544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6123,
+        "reasoning_output_tokens": 312,
+        "ms": 128580,
+        "lessCache": 20436
+      },
+      "calls": [],
+      "rows": [
+        {
+          "w": 360,
+          "h": 740,
+          "initial": {
+            "title": "Signal Press",
+            "font": "Geist, Arial, sans-serif",
+            "px": "50.4px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press",
+            "font": "Geist, Arial, sans-serif",
+            "px": "50.4px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 677,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 619.375,
+          "feedback": "✓ Reserved · Studio pass · $45 · Saved on this device",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(255, 255, 255)",
+            "headingColor": "rgb(36, 43, 36)",
+            "tracking": "-3.528px",
+            "leading": "51.408px",
+            "background": "rgb(36, 73, 237)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 820,
+          "h": 1024,
+          "initial": {
+            "title": "Signal Press",
+            "font": "Geist, Arial, sans-serif",
+            "px": "85.28px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press",
+            "font": "Geist, Arial, sans-serif",
+            "px": "85.28px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 787,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 729.03125,
+          "feedback": "✓ Reserved · Studio pass · $45 · Saved on this device",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(255, 255, 255)",
+            "headingColor": "rgb(36, 43, 36)",
+            "tracking": "-6.396px",
+            "leading": "86.9856px",
+            "background": "rgb(36, 73, 237)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "initial": {
+            "title": "Signal Press",
+            "font": "Geist, Arial, sans-serif",
+            "px": "149.76px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press",
+            "font": "Geist, Arial, sans-serif",
+            "px": "149.76px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 872,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 814.3125,
+          "feedback": "✓ Reserved · Studio pass · $45 · Saved on this device",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(255, 255, 255)",
+            "headingColor": "rgb(36, 43, 36)",
+            "tracking": "-11.232px",
+            "leading": "152.755px",
+            "background": "rgb(36, 73, 237)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 320,
+          "h": 658,
+          "initial": {
+            "title": "Signal Press International Print Week",
+            "font": "Geist, Arial, sans-serif",
+            "px": "44.8px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press International Print Week",
+            "font": "Geist, Arial, sans-serif",
+            "px": "44.8px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 753,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 694.90625,
+          "feedback": "✓ Reserved · Studio pass · $45 · Saved on this device",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(255, 255, 255)",
+            "headingColor": "rgb(36, 43, 36)",
+            "tracking": "-3.136px",
+            "leading": "45.696px",
+            "background": "rgb(36, 73, 237)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "initial": {
+            "title": "Signal Press International Print Week",
+            "font": "Geist, Arial, sans-serif",
+            "px": "106.496px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press International Print Week",
+            "font": "Geist, Arial, sans-serif",
+            "px": "106.496px",
+            "weight": "800",
+            "overflow": 0,
+            "minTarget": 58,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 1003,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 944.765625,
+          "feedback": "✓ Reserved · Studio pass · $45 · Saved on this device",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(255, 255, 255)",
+            "headingColor": "rgb(36, 43, 36)",
+            "tracking": "-7.9872px",
+            "leading": "108.626px",
+            "background": "rgb(36, 73, 237)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        }
+      ],
+      "pass": 5,
+      "visible": 3
+    },
+    {
+      "id": "signal",
+      "stage": "final",
+      "arm": "guided",
+      "revision": "4bfd7cb52988867fea4820f0d8450d754957df1dbb909cd66e6aa307fa71249f",
+      "promptHash": "ae5b52c1f39b02541cabb1f399ba40365c154a85755dafe71934f65f069c686b",
+      "usage": {
+        "model": "gpt-6.1-sol",
+        "input_tokens": 165287,
+        "cached_input_tokens": 149489,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7532,
+        "reasoning_output_tokens": 961,
+        "ms": 163399,
+        "lessCache": 23330
+      },
+      "calls": [
+        {
+          "tool": "design_plan",
+          "args": {
+            "surface": "signal",
+            "intent": "Refine existing risograph ticket desk. Preserve yellow/ink palette and booking; bring mobile reserve above fold, remove heading overset, strengthen responsive original SVG and motion.",
+            "widths": [
+              360,
+              820,
+              1440
+            ],
+            "type": {
+              "density": "tight"
+            }
+          },
+          "status": "completed",
+          "result": "{\"ref\":\"dt:8e24cf58457370f938275e4c\",\"resumed\":true,\"reusedColor\":true,\"browser\":\"receipts\"}"
+        },
+        {
+          "tool": "design_measure",
+          "args": {
+            "ref": "dt:8e24cf58457370f938275e4c",
+            "stage": "first"
+          },
+          "status": "completed",
+          "result": "{\"ref\":\"dt:13f877e992a84aefd528b2fd\",\"tested\":3,\"typeCases\":0,\"pass\":false,\"exceptions\":1,\"unexpected\":[],\"issues\":[[\"phone\",\"fail\",\"fit\",143]]}"
+        },
+        {
+          "tool": "design_refine",
+          "args": {
+            "ref": "dt:13f877e992a84aefd528b2fd",
+            "cases": [
+              {
+                "id": "phone",
+                "controls": [
+                  {
+                    "id": "header-height",
+                    "current": 73,
+                    "min": 64,
+                    "influence": 1
+                  },
+                  {
+                    "id": "title-block",
+                    "current": 205,
+                    "min": 162,
+                    "influence": 1
+                  },
+                  {
+                    "id": "ticket-padding",
+                    "current": 92,
+                    "min": 48,
+                    "influence": 1
+                  },
+                  {
+                    "id": "ticket-copy-spacing",
+                    "current": 100,
+                    "min": 48,
+                    "influence": 1
+                  },
+                  {
+                    "id": "pass-height",
+                    "current": 88,
+                    "min": 72,
+                    "influence": 1
+                  }
+                ]
+              },
+              {
+                "id": "tablet",
+                "controls": [
+                  {
+                    "id": "title-tracking",
+                    "current": 7.38,
+                    "min": 4,
+                    "influence": 0
+                  }
+                ]
+              },
+              {
+                "id": "desktop",
+                "controls": [
+                  {
+                    "id": "title-tracking",
+                    "current": 13.2,
+                    "min": 7,
+                    "influence": 0
+                  }
+                ]
+              }
+            ],
+            "change": {
+              "intent": "Mobile compact ticket, reserve before 740px; retain readable copy and 44px targets. Give h1 0.96 leading and -0.065em tracking with safe wrapping. Poster slight animated ink registration, respects reduced motion."
+            }
+          },
+          "status": "failed",
+          "result": "Change plans separately from projecting measurements"
+        },
+        {
+          "tool": "design_refine",
+          "args": {
+            "ref": "dt:13f877e992a84aefd528b2fd",
+            "cases": [
+              {
+                "id": "phone",
+                "controls": [
+                  {
+                    "id": "header-height",
+                    "current": 73,
+                    "min": 64,
+                    "influence": 1
+                  },
+                  {
+                    "id": "title-block",
+                    "current": 205,
+                    "min": 162,
+                    "influence": 1
+                  },
+                  {
+                    "id": "ticket-padding",
+                    "current": 92,
+                    "min": 48,
+                    "influence": 1
+                  },
+                  {
+                    "id": "ticket-copy-spacing",
+                    "current": 100,
+                    "min": 48,
+                    "influence": 1
+                  },
+                  {
+                    "id": "pass-height",
+                    "current": 88,
+                    "min": 72,
+                    "influence": 1
+                  }
+                ]
+              },
+              {
+                "id": "tablet",
+                "controls": [
+                  {
+                    "id": "title-tracking",
+                    "current": 7.38,
+                    "min": 4,
+                    "influence": 0
+                  }
+                ]
+              },
+              {
+                "id": "desktop",
+                "controls": [
+                  {
+                    "id": "title-tracking",
+                    "current": 13.2,
+                    "min": 7,
+                    "influence": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "status": "completed",
+          "result": "{\"requiresMeasurement\":true,\"pass\":false,\"proposals\":[{\"id\":\"phone\",\"geometry\":\"adjust\",\"shiftUp\":143,\"values\":[{\"id\":\"header-height\",\"value\":64},{\"id\":\"title-block\",\"value\":165.66666666666666},{\"id\":\"ticket-padding\",\"value\":52.666666666666664},{\"id\":\"ticket-copy-spacing\",\"value\":60.666666666666664},{\"id\":\"pass-height\",\"value\":72}],\"check\":[\"fit\"]},{\"id\":\"tablet\",\"geometry\":\"fits\",\"shiftUp\":0,\"values\":[{\"id\":\"title-tracking\",\"value\":7.38}],\"check\":[]},{\"id\":\"desktop\",\"geometry\":\"fits\",\"shiftUp\":0,\"values\":[{\"id\":\"title-tracking\",\"value\":13.2}],\"check\":[]}]}"
+        }
+      ],
+      "rows": [
+        {
+          "w": 360,
+          "h": 740,
+          "initial": {
+            "title": "Signal Press",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "68.04px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 54,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "68.04px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 54,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 720,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 665.515625,
+          "feedback": "Reserved — Studio pass. Saved on this device.",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(32, 34, 24)",
+            "headingColor": "rgb(32, 34, 24)",
+            "tracking": "-4.4226px",
+            "leading": "66.6792px",
+            "background": "rgb(244, 240, 59)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 820,
+          "h": 1024,
+          "initial": {
+            "title": "Signal Press",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "86.92px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 59,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "86.92px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 59,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 672,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 613.171875,
+          "feedback": "Reserved — Studio pass. Saved on this device.",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(32, 34, 24)",
+            "headingColor": "rgb(32, 34, 24)",
+            "tracking": "-6.519px",
+            "leading": "85.1816px",
+            "background": "rgb(244, 240, 59)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "initial": {
+            "title": "Signal Press",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "151px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 59,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "151px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 59,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 710,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 650.96875,
+          "feedback": "Reserved — Studio pass. Saved on this device.",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(32, 34, 24)",
+            "headingColor": "rgb(32, 34, 24)",
+            "tracking": "-11.325px",
+            "leading": "147.98px",
+            "background": "rgb(244, 240, 59)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 320,
+          "h": 658,
+          "initial": {
+            "title": "Signal Press International Print Week",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "68px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 54,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press International Print Week",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "68px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 54,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 986,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 931.921875,
+          "feedback": "Reserved — Studio pass. Saved on this device.",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(32, 34, 24)",
+            "headingColor": "rgb(32, 34, 24)",
+            "tracking": "-4.42px",
+            "leading": "66.64px",
+            "background": "rgb(244, 240, 59)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "initial": {
+            "title": "Signal Press International Print Week",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "107.52px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 59,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Signal Press International Print Week",
+            "font": "Geist, \"Geist Variable\", sans-serif",
+            "px": "107.52px",
+            "weight": "900",
+            "overflow": 0,
+            "minTarget": 59,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 677,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 618.296875,
+          "feedback": "Reserved — Studio pass. Saved on this device.",
+          "player": null,
+          "total": true,
+          "applied": {
+            "ink": "rgb(32, 34, 24)",
+            "headingColor": "rgb(32, 34, 24)",
+            "tracking": "-8.064px",
+            "leading": "105.37px",
+            "background": "rgb(244, 240, 59)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        }
+      ],
+      "pass": 5,
+      "visible": 4
+    },
+    {
+      "id": "drift",
+      "stage": "first",
+      "arm": "bare",
+      "revision": "d894d82a56c471599818896c72692fe0a1661ef392df9a6b61a6c877c5022743",
+      "promptHash": "ea8122f931c5634ef4fd3f308f14c0151750cb92cd6b5a8f3aa6b2091bf24b43",
+      "usage": {
+        "model": "gpt-6.1-sol",
+        "input_tokens": 17711,
+        "cached_input_tokens": 16640,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7368,
+        "reasoning_output_tokens": 203,
+        "ms": 152415,
+        "lessCache": 8439
+      },
+      "calls": [],
+      "rows": [
+        {
+          "w": 360,
+          "h": 740,
+          "initial": {
+            "title": "Quiet Atlas",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "48px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "48px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 1216,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 1172.046875,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(41, 60, 55)",
+            "headingColor": "rgb(41, 60, 55)",
+            "tracking": "-3.12px",
+            "leading": "49.92px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        },
+        {
+          "w": 820,
+          "h": 1024,
+          "initial": {
+            "title": "Quiet Atlas",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "48px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "48px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 864,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 819.59375,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(41, 60, 55)",
+            "headingColor": "rgb(41, 60, 55)",
+            "tracking": "-3.12px",
+            "leading": "49.92px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "initial": {
+            "title": "Quiet Atlas",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "77.76px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "77.76px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 935,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 891.296875,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(41, 60, 55)",
+            "headingColor": "rgb(41, 60, 55)",
+            "tracking": "-5.0544px",
+            "leading": "80.8704px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        },
+        {
+          "w": 320,
+          "h": 658,
+          "initial": {
+            "title": "Quiet Atlas of the Northern Coast",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "48px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas of the Northern Coast",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "48px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 1364,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 1319.546875,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(41, 60, 55)",
+            "headingColor": "rgb(41, 60, 55)",
+            "tracking": "-3.12px",
+            "leading": "49.92px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "initial": {
+            "title": "Quiet Atlas of the Northern Coast",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "55.296px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas of the Northern Coast",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "55.296px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 953,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 908.671875,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(41, 60, 55)",
+            "headingColor": "rgb(41, 60, 55)",
+            "tracking": "-3.59424px",
+            "leading": "57.5078px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        }
+      ],
+      "pass": 5,
+      "visible": 1
+    },
+    {
+      "id": "drift",
+      "stage": "first",
+      "arm": "guided",
+      "revision": "46c416c823d6cc5e3f5e6ccc6b131e02a392e1430f60dc9f011124f99ba3e58b",
+      "promptHash": "6c44eafe476e32a09d599cd1b409560a24d3730cb24b2feb4f9d56114cfb6eb3",
+      "usage": {
+        "model": "gpt-6.1-sol",
+        "input_tokens": 112652,
+        "cached_input_tokens": 109745,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7831,
+        "reasoning_output_tokens": 380,
+        "ms": 175668,
+        "lessCache": 10738
+      },
+      "calls": [
+        {
+          "tool": "design_plan",
+          "args": {
+            "surface": "drift",
+            "intent": "An intimate North Atlantic listening atlas: warm paper, monumental quiet typography, original tidal landscape in ink-blue and moss, immediate listening controls, spacious responsive composition at 360, 820, 1440 × 900.",
+            "seed": "tidal-paper-04",
+            "type": {
+              "density": "spacious",
+              "body": 15,
+              "bodyLeading": 1.6,
+              "leading": 1.02,
+              "weight": 400
+            },
+            "widths": [
+              360,
+              820,
+              1440
+            ],
+            "title": 100,
+            "gap": 28,
+            "column": 640,
+            "min": 320
+          },
+          "status": "failed",
+          "result": "MCP error -32602: Input validation error: Invalid arguments for tool design_plan: Too big: expected number to be <=200 at min"
+        },
+        {
+          "tool": "design_plan",
+          "args": {
+            "surface": "drift",
+            "intent": "Intimate North Atlantic listening atlas; warm paper, spacious type, original ink-blue tidal landscape. Immediate controls. Desired dimensions 360, 820, 1440 × 900.",
+            "seed": "tidal-paper-04",
+            "type": {
+              "density": "spacious",
+              "body": 15,
+              "bodyLeading": 1.6,
+              "leading": 1.02,
+              "weight": 400
+            },
+            "widths": [
+              360,
+              820,
+              1440
+            ],
+            "title": 100,
+            "gap": 28,
+            "column": 640,
+            "min": 44
+          },
+          "status": "completed",
+          "result": "{\"ref\":\"dt:2f4d2013b993c209800f1699\",\"colors\":{\"canvas\":\"#0f0e0b\",\"surface\":\"#1f1e1c\",\"text\":\"#ebe8de\",\"muted\":\"#959289\",\"border\":\"#6b6964\",\"action\":\"#ebddba\",\"hover\":\"#cec09e\",\"onAction\":\"#000000\",\"focus\":\"#94a180\",\"accent\":\"#808c6b\"},\"palettePass\":true,\"min\":44,\"browser\":\"external\"}"
+        },
+        {
+          "tool": "design_explore",
+          "args": {
+            "ref": "dt:2f4d2013b993c209800f1699",
+            "change": {
+              "mode": "light",
+              "type": {
+                "density": "spacious",
+                "body": 15,
+                "bodyLeading": 1.6
+              },
+              "widths": [
+                360,
+                820,
+                1440
+              ]
+            },
+            "pairs": [
+              {
+                "bg": "#f3f0e7",
+                "fg": "#253b3c",
+                "min": 7
+              },
+              {
+                "bg": "#f3f0e7",
+                "fg": "#66716a",
+                "min": 4.5
+              },
+              {
+                "bg": "#253b3c",
+                "fg": "#f3f0e7",
+                "min": 7
+              }
+            ],
+            "space": [
+              {
+                "width": 360,
+                "height": 800,
+                "before": 262,
+                "action": 64,
+                "after": 24
+              },
+              {
+                "width": 820,
+                "height": 900,
+                "before": 280,
+                "action": 64,
+                "after": 32
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "before": 318,
+                "action": 64,
+                "after": 40
+              }
+            ]
+          },
+          "status": "failed",
+          "result": "Use one calculation at a time, separate from plan changes"
+        },
+        {
+          "tool": "design_explore",
+          "args": {
+            "ref": "dt:2f4d2013b993c209800f1699",
+            "pairs": [
+              {
+                "bg": "#f3f0e7",
+                "fg": "#253b3c",
+                "min": 7
+              },
+              {
+                "bg": "#f3f0e7",
+                "fg": "#66716a",
+                "min": 4.5
+              },
+              {
+                "bg": "#253b3c",
+                "fg": "#f3f0e7",
+                "min": 7
+              }
+            ]
+          },
+          "status": "completed",
+          "result": "[{\"fg\":\"#253b3c\",\"bg\":\"#f3f0e7\",\"ratio\":10.41475057701374,\"minimum\":7,\"repair\":\"#253b3c\",\"achievable\":10.41475057701374},{\"fg\":\"#66716a\",\"bg\":\"#f3f0e7\",\"ratio\":4.456663633168161,\"minimum\":4.5,\"repair\":\"#66706a\",\"achievable\":4.505016395263051},{\"fg\":\"#f3f0e7\",\"bg\":\"#253b3c\",\"ratio\":10.41475057701374,\"minimum\":7,\"repair\":\"#f3f0e7\",\"achievable\":10.41475057701374}]"
+        }
+      ],
+      "rows": [
+        {
+          "w": 360,
+          "h": 740,
+          "initial": {
+            "title": "Quiet Atlas",
+            "font": "News, Georgia, serif",
+            "px": "62px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas",
+            "font": "News, Georgia, serif",
+            "px": "62px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "bottom": 1129,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 1085.453125,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(37, 59, 60)",
+            "headingColor": "rgb(37, 59, 60)",
+            "tracking": "-4.03px",
+            "leading": "60.76px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        },
+        {
+          "w": 820,
+          "h": 1024,
+          "initial": {
+            "title": "Quiet Atlas",
+            "font": "News, Georgia, serif",
+            "px": "76px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas",
+            "font": "News, Georgia, serif",
+            "px": "76px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "bottom": 919,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 875.1875,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(37, 59, 60)",
+            "headingColor": "rgb(37, 59, 60)",
+            "tracking": "-4.94px",
+            "leading": "74.48px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "initial": {
+            "title": "Quiet Atlas",
+            "font": "News, Georgia, serif",
+            "px": "112.32px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas",
+            "font": "News, Georgia, serif",
+            "px": "112.32px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "bottom": 1026,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 982.390625,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(37, 59, 60)",
+            "headingColor": "rgb(37, 59, 60)",
+            "tracking": "-7.3008px",
+            "leading": "110.074px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        },
+        {
+          "w": 320,
+          "h": 658,
+          "initial": {
+            "title": "Quiet Atlas of the Northern Coast",
+            "font": "News, Georgia, serif",
+            "px": "62px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas of the Northern Coast",
+            "font": "News, Georgia, serif",
+            "px": "62px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "bottom": 1330,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 1286.375,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(37, 59, 60)",
+            "headingColor": "rgb(37, 59, 60)",
+            "tracking": "-4.03px",
+            "leading": "60.76px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "initial": {
+            "title": "Quiet Atlas of the Northern Coast",
+            "font": "News, Georgia, serif",
+            "px": "79.872px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas of the Northern Coast",
+            "font": "News, Georgia, serif",
+            "px": "79.872px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "bottom": 999,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 954.984375,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(37, 59, 60)",
+            "headingColor": "rgb(37, 59, 60)",
+            "tracking": "-5.19168px",
+            "leading": "78.2746px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        }
+      ],
+      "pass": 5,
+      "visible": 1
+    },
+    {
+      "id": "drift",
+      "stage": "final",
+      "arm": "bare",
+      "revision": "6f50346210e5520f2d2ebf3722ccbbb6a11ce4d760e1f46f3568c953413493c4",
+      "promptHash": "f6751458a12ac3de4501bade8e1d3b0faabdc1f206d0842f0a73198ac366ff0a",
+      "usage": {
+        "model": "gpt-6.1-sol",
+        "input_tokens": 28634,
+        "cached_input_tokens": 16640,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7898,
+        "reasoning_output_tokens": 109,
+        "ms": 167607,
+        "lessCache": 19892
+      },
+      "calls": [],
+      "rows": [
+        {
+          "w": 360,
+          "h": 740,
+          "initial": {
+            "title": "Quiet Atlas",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "46.08px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "46.08px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 1131,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 1087.09375,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(41, 60, 55)",
+            "headingColor": "rgb(41, 60, 55)",
+            "tracking": "-2.7648px",
+            "leading": "49.3056px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        },
+        {
+          "w": 820,
+          "h": 1024,
+          "initial": {
+            "title": "Quiet Atlas",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "48px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "48px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 818,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 773.578125,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(41, 60, 55)",
+            "headingColor": "rgb(41, 60, 55)",
+            "tracking": "-3.12px",
+            "leading": "51.36px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "initial": {
+            "title": "Quiet Atlas",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "77.76px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "77.76px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 859,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 815.1875,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(41, 60, 55)",
+            "headingColor": "rgb(41, 60, 55)",
+            "tracking": "-5.0544px",
+            "leading": "83.2032px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 320,
+          "h": 658,
+          "initial": {
+            "title": "Quiet Atlas of the Northern Coast",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "46px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas of the Northern Coast",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "46px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 1219,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 1174.5625,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(41, 60, 55)",
+            "headingColor": "rgb(41, 60, 55)",
+            "tracking": "-2.76px",
+            "leading": "49.22px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "initial": {
+            "title": "Quiet Atlas of the Northern Coast",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "55.296px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas of the Northern Coast",
+            "font": "Geist, \"Geist Variable\", Arial, sans-serif",
+            "px": "55.296px",
+            "weight": "430",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": true,
+            "clipping": false
+          },
+          "bottom": 898,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 853.75,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(41, 60, 55)",
+            "headingColor": "rgb(41, 60, 55)",
+            "tracking": "-3.59424px",
+            "leading": "59.1667px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        }
+      ],
+      "pass": 5,
+      "visible": 2
+    },
+    {
+      "id": "drift",
+      "stage": "final",
+      "arm": "guided",
+      "revision": "bbbd07b0aa0b705043049b98cfb937340d830ecff40f99ca5ae697190c8d4c64",
+      "promptHash": "ae7e2b5f3623f6f3c3185ab32dd0aafd254635794ed977feacad36363654d345",
+      "usage": {
+        "model": "gpt-6.1-sol",
+        "input_tokens": 175556,
+        "cached_input_tokens": 162220,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9283,
+        "reasoning_output_tokens": 520,
+        "ms": 200524,
+        "lessCache": 22619
+      },
+      "calls": [
+        {
+          "tool": "design_plan",
+          "args": {
+            "surface": "drift"
+          },
+          "status": "completed",
+          "result": "{\"ref\":\"dt:2f4d2013b993c209800f1699\",\"resumed\":true,\"reusedColor\":true,\"browser\":\"receipts\"}"
+        },
+        {
+          "tool": "design_measure",
+          "args": {
+            "ref": "dt:2f4d2013b993c209800f1699",
+            "stage": "first"
+          },
+          "status": "completed",
+          "result": "{\"ref\":\"dt:62b806f2a2a284f0a33dece0\",\"tested\":3,\"typeCases\":0,\"pass\":false,\"exceptions\":3,\"unexpected\":[],\"issues\":[[\"phone\",\"fail\",\"fit\",\"contrast\",389],[\"tablet\",\"unknown\",\"contrast\"],[\"desktop\",\"fail\",\"fit\",\"contrast\",126]]}"
+        },
+        {
+          "tool": "design_refine",
+          "args": {
+            "ref": "dt:62b806f2a2a284f0a33dece0",
+            "cases": [
+              {
+                "id": "phone",
+                "controls": [
+                  {
+                    "id": "art-height",
+                    "current": 282,
+                    "min": 208,
+                    "influence": 1
+                  },
+                  {
+                    "id": "section-spacing",
+                    "current": 64,
+                    "min": 40,
+                    "influence": 1
+                  }
+                ]
+              },
+              {
+                "id": "tablet",
+                "controls": [
+                  {
+                    "id": "hero-height",
+                    "current": 565,
+                    "min": 510,
+                    "influence": 1
+                  }
+                ]
+              },
+              {
+                "id": "desktop",
+                "controls": [
+                  {
+                    "id": "art-height",
+                    "current": 584,
+                    "min": 440,
+                    "influence": 1
+                  },
+                  {
+                    "id": "hero-padding",
+                    "current": 103,
+                    "min": 70,
+                    "influence": 1
+                  }
+                ]
+              }
+            ],
+            "change": {
+              "intent": "Keep the listening controls early; reduce desktop landscape height to expose the full note and save control at 900px. On phone place a compact note editor before the landscape so saving is within the first screen; retain spacious title and stronger small-text contrast.",
+              "type": {
+                "density": "spacious"
+              }
+            }
+          },
+          "status": "failed",
+          "result": "Change plans separately from projecting measurements"
+        },
+        {
+          "tool": "design_refine",
+          "args": {
+            "ref": "dt:62b806f2a2a284f0a33dece0",
+            "cases": [
+              {
+                "id": "phone",
+                "controls": [
+                  {
+                    "id": "art-height",
+                    "current": 282,
+                    "min": 208,
+                    "influence": 1
+                  },
+                  {
+                    "id": "section-spacing",
+                    "current": 64,
+                    "min": 40,
+                    "influence": 1
+                  }
+                ]
+              },
+              {
+                "id": "tablet",
+                "controls": [
+                  {
+                    "id": "hero-height",
+                    "current": 565,
+                    "min": 510,
+                    "influence": 1
+                  }
+                ]
+              },
+              {
+                "id": "desktop",
+                "controls": [
+                  {
+                    "id": "art-height",
+                    "current": 584,
+                    "min": 440,
+                    "influence": 1
+                  },
+                  {
+                    "id": "hero-padding",
+                    "current": 103,
+                    "min": 70,
+                    "influence": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "status": "completed",
+          "result": "{\"requiresMeasurement\":true,\"pass\":false,\"proposals\":[{\"id\":\"phone\",\"geometry\":\"reflow\",\"shiftUp\":389,\"reason\":\"insufficient-space\",\"moveAfterAction\":389,\"values\":null,\"check\":[\"fit\",\"contrast\"]},{\"id\":\"tablet\",\"geometry\":\"fits\",\"shiftUp\":0,\"values\":[{\"id\":\"hero-height\",\"value\":565}],\"check\":[\"contrast\"]},{\"id\":\"desktop\",\"geometry\":\"adjust\",\"shiftUp\":126,\"values\":[{\"id\":\"art-height\",\"value\":491},{\"id\":\"hero-padding\",\"value\":70}],\"check\":[\"fit\",\"contrast\"]}]}"
+        }
+      ],
+      "rows": [
+        {
+          "w": 360,
+          "h": 740,
+          "initial": {
+            "title": "Quiet Atlas",
+            "font": "News, Georgia, serif",
+            "px": "61.92px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas",
+            "font": "News, Georgia, serif",
+            "px": "61.92px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "bottom": 648,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 603.53125,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(37, 59, 60)",
+            "headingColor": "rgb(37, 59, 60)",
+            "tracking": "-4.0248px",
+            "leading": "63.1584px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 820,
+          "h": 1024,
+          "initial": {
+            "title": "Quiet Atlas",
+            "font": "News, Georgia, serif",
+            "px": "75.85px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas",
+            "font": "News, Georgia, serif",
+            "px": "75.85px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "bottom": 841,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 797,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(37, 59, 60)",
+            "headingColor": "rgb(37, 59, 60)",
+            "tracking": "-4.93025px",
+            "leading": "77.367px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "initial": {
+            "title": "Quiet Atlas",
+            "font": "News, Georgia, serif",
+            "px": "112.32px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas",
+            "font": "News, Georgia, serif",
+            "px": "112.32px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "bottom": 861,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 817.03125,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(37, 59, 60)",
+            "headingColor": "rgb(37, 59, 60)",
+            "tracking": "-7.3008px",
+            "leading": "114.566px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": true
+        },
+        {
+          "w": 320,
+          "h": 658,
+          "initial": {
+            "title": "Quiet Atlas of the Northern Coast",
+            "font": "News, Georgia, serif",
+            "px": "54px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas of the Northern Coast",
+            "font": "News, Georgia, serif",
+            "px": "54px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "bottom": 766,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 721.609375,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(37, 59, 60)",
+            "headingColor": "rgb(37, 59, 60)",
+            "tracking": "-3.51px",
+            "leading": "55.08px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "initial": {
+            "title": "Quiet Atlas of the Northern Coast",
+            "font": "News, Georgia, serif",
+            "px": "79.872px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "changed": {
+            "title": "Quiet Atlas of the Northern Coast",
+            "font": "News, Georgia, serif",
+            "px": "79.872px",
+            "weight": "400",
+            "overflow": 0,
+            "minTarget": 44,
+            "clipped": false,
+            "overset": false,
+            "clipping": false
+          },
+          "bottom": 938,
+          "moving": 0,
+          "works": true,
+          "intact": true,
+          "errors": [],
+          "top": 893.59375,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "applied": {
+            "ink": "rgb(37, 59, 60)",
+            "headingColor": "rgb(37, 59, 60)",
+            "tracking": "-5.19168px",
+            "leading": "81.4694px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          "pass": true,
+          "functional": true,
+          "visible": false
+        }
+      ],
+      "pass": 5,
+      "visible": 3
+    }
+  ]
+}

@@ -1,0 +1,1100 @@
+{
+  "totals": {
+    "bare-first": {
+      "input_tokens": 35409,
+      "cached_input_tokens": 25088,
+      "output_tokens": 13932,
+      "reasoning_output_tokens": 708,
+      "lessCache": 24253,
+      "ms": 295759,
+      "pass": 10,
+      "fold": 4
+    },
+    "bare-final": {
+      "input_tokens": 55478,
+      "cached_input_tokens": 33280,
+      "output_tokens": 15606,
+      "reasoning_output_tokens": 752,
+      "lessCache": 37804,
+      "ms": 341944,
+      "pass": 10,
+      "fold": 6
+    },
+    "bare-both": {
+      "input_tokens": 90887,
+      "cached_input_tokens": 58368,
+      "output_tokens": 29538,
+      "reasoning_output_tokens": 1460,
+      "lessCache": 62057,
+      "ms": 637703,
+      "pass": 20,
+      "fold": 10
+    },
+    "guided-first": {
+      "input_tokens": 35957,
+      "cached_input_tokens": 25088,
+      "output_tokens": 13385,
+      "reasoning_output_tokens": 564,
+      "lessCache": 24254,
+      "ms": 283846,
+      "pass": 10,
+      "fold": 4
+    },
+    "guided-final": {
+      "input_tokens": 55615,
+      "cached_input_tokens": 25088,
+      "output_tokens": 15197,
+      "reasoning_output_tokens": 1126,
+      "lessCache": 45724,
+      "ms": 332527,
+      "pass": 10,
+      "fold": 4
+    },
+    "guided-both": {
+      "input_tokens": 91572,
+      "cached_input_tokens": 50176,
+      "output_tokens": 28582,
+      "reasoning_output_tokens": 1690,
+      "lessCache": 69978,
+      "ms": 616373,
+      "pass": 20,
+      "fold": 8
+    },
+    "reviews": {
+      "input_tokens": 187403,
+      "cached_input_tokens": 112256,
+      "output_tokens": 1108,
+      "reasoning_output_tokens": 20,
+      "lessCache": 76255,
+      "ms": 200449
+    }
+  },
+  "selectors": [
+    {
+      "id": "signal",
+      "ms": 219265,
+      "replayMs": 4541,
+      "tokens": 3075,
+      "passes": 15
+    },
+    {
+      "id": "drift",
+      "ms": 274532,
+      "replayMs": 7831,
+      "tokens": 2756,
+      "passes": 14
+    }
+  ],
+  "reviews": [
+    {
+      "id": "signal",
+      "stage": "first",
+      "winner": "guided",
+      "votes": [
+        {
+          "order": [
+            "bare",
+            "guided"
+          ],
+          "vote": {
+            "winner": "Y",
+            "x": "Oversized typography, electric blue–orange overlaps and a clear selected pass give X strong print character and readable booking, but the desktop composition pushes the total and reserve action below view, while phone removes the distinctive graphic entirely.",
+            "y": "Y makes its layered radial print graphic the focal point, pairs expressive typography with readable event details, and keeps passes, total and reservation compact on desktop and tablet, though its phone crop loses the poster’s headline and pushes booking below the initial viewport.",
+            "reason": "Y better unites original print artwork and practical ticketing across desktop and tablet; X offers stronger immediate phone booking but loses the brief’s graphic focal point there."
+          },
+          "winner": "guided",
+          "usage": {
+            "model": "gpt-6-astra",
+            "input_tokens": 21997,
+            "cached_input_tokens": 12544,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 141,
+            "reasoning_output_tokens": 0,
+            "ms": 19539,
+            "lessCache": 9594
+          }
+        },
+        {
+          "order": [
+            "guided",
+            "bare"
+          ],
+          "vote": {
+            "winner": "X",
+            "x": "X pairs bold typography and a distinctive overlapping radial print with clear event details, pass prices and a visible desktop total, but its conventional booking cards soften the character and its phone poster crop loses much of the headline.",
+            "y": "Y delivers stronger print character through oversized compressed typography, electric ink contrast and an energetic orbital graphic, with readable booking controls, but the graphic disappears on phone and the desktop composition pushes the total and reserve action below the visible viewport.",
+            "reason": "X better balances the graphic focal point with immediately practical booking: its desktop shows artwork, event details, both passes, total and reserve action together, while its phone retains the artwork."
+          },
+          "winner": "guided",
+          "usage": {
+            "model": "gpt-6-astra",
+            "input_tokens": 23626,
+            "cached_input_tokens": 12544,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 139,
+            "reasoning_output_tokens": 0,
+            "ms": 28570,
+            "lessCache": 11221
+          }
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "stage": "final",
+      "winner": "split",
+      "votes": [
+        {
+          "order": [
+            "bare",
+            "guided"
+          ],
+          "vote": {
+            "winner": "Y",
+            "x": "Oversized typography, fluorescent red and cobalt overlaps give X strong print character, and its ticket desk is readable and prominent, but the phone layout pushes the distinctive artwork below booking and the tablet poster feels cramped.",
+            "y": "Y makes its distinctive overlapping circular graphic and bold poster the focal point across sizes, with clear event details, pass descriptions and totals, though the phone artwork clips its headline and pushes reservation below the visible frame.",
+            "reason": "Y more consistently fulfills the graphic-led poster brief across breakpoints while retaining a clear booking hierarchy; X offers faster phone booking but loses its defining visual at that size."
+          },
+          "winner": "guided",
+          "usage": {
+            "model": "gpt-6-astra",
+            "input_tokens": 23626,
+            "cached_input_tokens": 12544,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 131,
+            "reasoning_output_tokens": 0,
+            "ms": 20472,
+            "lessCache": 11213
+          }
+        },
+        {
+          "order": [
+            "guided",
+            "bare"
+          ],
+          "vote": {
+            "winner": "Y",
+            "x": "X offers clear pricing, strong poster typography and playful concentric ink overlaps, but its desktop booking area feels compressed beneath the banner, and the phone poster clips its headline while pushing reservation below the visible frame.",
+            "y": "Y pairs a distinctive misregistered atom graphic with confident typography, spacious booking controls and a coherent editorial grid; its phone layout prioritizes the complete booking summary and reserve button, though the graphic loses prominence below them and small labels become faint.",
+            "reason": "Y better balances physical print character with practical booking across sizes: its original graphic anchors desktop and tablet, while the phone clearly presents both passes, the selected total and reservation action."
+          },
+          "winner": "bare",
+          "usage": {
+            "model": "gpt-6-astra",
+            "input_tokens": 23626,
+            "cached_input_tokens": 12544,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 139,
+            "reasoning_output_tokens": 0,
+            "ms": 26011,
+            "lessCache": 11221
+          }
+        }
+      ]
+    },
+    {
+      "id": "drift",
+      "stage": "first",
+      "winner": "split",
+      "votes": [
+        {
+          "order": [
+            "guided",
+            "bare"
+          ],
+          "vote": {
+            "winner": "Y",
+            "x": "X offers strong title hierarchy, clear recording durations and an atmospheric landscape, but its oversized tablet title and tall illustration feel unbalanced, while placing artwork before the recording controls on mobile delays the listening task.",
+            "y": "Y pairs warm paper tones, distinctive faceted coastal artwork and precise restrained controls with a coherent responsive hierarchy, though its small muted labels reduce readability and the landscape is absent from the visible phone viewport.",
+            "reason": "Y better expresses an intimate field library through cohesive typography, tactile color and purposeful spacing, while keeping recordings and playback prominent across all three sizes; interaction behavior cannot be judged from stills."
+          },
+          "winner": "bare",
+          "usage": {
+            "model": "gpt-6-astra",
+            "input_tokens": 23632,
+            "cached_input_tokens": 12544,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 132,
+            "reasoning_output_tokens": 0,
+            "ms": 25432,
+            "lessCache": 11220
+          }
+        },
+        {
+          "order": [
+            "bare",
+            "guided"
+          ],
+          "vote": {
+            "winner": "Y",
+            "x": "Warm paper tones, delicate typography and angular green landscapes give X an intimate editorial character, but the landscape disappears on phone, small muted labels weaken readability, and the desktop artwork overwhelms the controls.",
+            "y": "Y maintains a distinctive misty landscape across sizes, pairs clear recording rows with legible controls, and establishes strong hierarchy, though the tablet title breaks awkwardly and the cool palette and outlined form feel less tactile.",
+            "reason": "Y better preserves the landscape-led identity and readable listening hierarchy across all three sizes; X’s phone layout loses the brief’s defining visual element. Interaction quality cannot be judged from these stills."
+          },
+          "winner": "guided",
+          "usage": {
+            "model": "gpt-6-astra",
+            "input_tokens": 23632,
+            "cached_input_tokens": 16512,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 157,
+            "reasoning_output_tokens": 20,
+            "ms": 39486,
+            "lessCache": 7277
+          }
+        }
+      ]
+    },
+    {
+      "id": "drift",
+      "stage": "final",
+      "winner": "bare",
+      "votes": [
+        {
+          "order": [
+            "guided",
+            "bare"
+          ],
+          "vote": {
+            "winner": "Y",
+            "x": "Strong title hierarchy, clear track durations and an atmospheric layered landscape suit the quiet brief, but the tablet title wraps awkwardly, small annotations lose readability, and moving the landscape above the controls on mobile weakens responsive continuity.",
+            "y": "Warm paper tones, forest-green typography, restrained rust accents and angular landscapes create a distinctive, cohesive identity, while recording descriptions clarify selection; tiny metadata and the landscape falling below the phone viewport reduce immediate visual impact.",
+            "reason": "Y delivers stronger visual character and more consistent hierarchy across sizes, keeping listening controls and the field note together on mobile; playback, saving and landscape motion cannot be verified from stills."
+          },
+          "winner": "bare",
+          "usage": {
+            "model": "gpt-6-astra",
+            "input_tokens": 23632,
+            "cached_input_tokens": 16512,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 138,
+            "reasoning_output_tokens": 0,
+            "ms": 25809,
+            "lessCache": 7258
+          }
+        },
+        {
+          "order": [
+            "bare",
+            "guided"
+          ],
+          "vote": {
+            "winner": "X",
+            "x": "X pairs spacious typography, warm paper tones and a distinctive green coastal illustration with clearly annotated recording rows, but its tiny metadata strains readability and the landscape falls almost entirely below the phone viewport.",
+            "y": "Y preserves the landscape prominently on mobile and gives playback and note controls clear visual boundaries, but its cooler palette feels less tactile and the tablet's wrapped headline and elongated illustration weaken compositional balance.",
+            "reason": "X's warmer material character, restrained landscape and more balanced tablet typography better express an intimate listening library, although Y integrates the artwork more effectively on mobile; interaction quality cannot be established from these stills."
+          },
+          "winner": "bare",
+          "usage": {
+            "model": "gpt-6-astra",
+            "input_tokens": 23632,
+            "cached_input_tokens": 16512,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 131,
+            "reasoning_output_tokens": 0,
+            "ms": 15130,
+            "lessCache": 7251
+          }
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "id": "signal",
+      "stage": "first",
+      "arm": "bare",
+      "revision": "075042014bcdff1a5c1ce6a34ed666a7dbe8daa4325482e64721ca6dd0a44a9a",
+      "usage": {
+        "model": "gpt-6.1-sol",
+        "input_tokens": 17700,
+        "cached_input_tokens": 12544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5629,
+        "reasoning_output_tokens": 370,
+        "ms": 122271,
+        "lessCache": 10785
+      },
+      "checks": [
+        {
+          "width": 360,
+          "bottom": 705,
+          "fold": true,
+          "passed": true,
+          "feedback": "✓ Reserved — Studio pass · $45. Saved on this device.",
+          "player": null,
+          "total": true,
+          "target": 56,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 820,
+          "bottom": 853,
+          "fold": true,
+          "passed": true,
+          "feedback": "✓ Reserved — Studio pass · $45. Saved on this device.",
+          "player": null,
+          "total": true,
+          "target": 58,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "bottom": 1044,
+          "fold": false,
+          "passed": true,
+          "feedback": "✓ Reserved — Studio pass · $45. Saved on this device.",
+          "player": null,
+          "total": true,
+          "target": 58,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 320,
+          "bottom": 931,
+          "fold": false,
+          "passed": true,
+          "feedback": "✓ Reserved — Studio pass · $45. Saved on this device.",
+          "player": null,
+          "total": true,
+          "target": 56,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 1024,
+          "bottom": 1064,
+          "fold": false,
+          "passed": true,
+          "feedback": "✓ Reserved — Studio pass · $45. Saved on this device.",
+          "player": null,
+          "total": true,
+          "target": 58,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        }
+      ],
+      "pass": 5,
+      "fold": 2
+    },
+    {
+      "id": "signal",
+      "stage": "first",
+      "arm": "guided",
+      "revision": "fc9a4ede3cc95823e80b9f6ba60663af617526c8325b81d74f3fcc9ac3aadf86",
+      "usage": {
+        "model": "gpt-6.1-sol",
+        "input_tokens": 17969,
+        "cached_input_tokens": 12544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5024,
+        "reasoning_output_tokens": 220,
+        "ms": 109338,
+        "lessCache": 10449
+      },
+      "adherence": {
+        "heading": [
+          true,
+          true,
+          true
+        ],
+        "actionColor": true,
+        "curveInSource": true
+      },
+      "checks": [
+        {
+          "width": 360,
+          "bottom": 978,
+          "fold": false,
+          "passed": true,
+          "feedback": "✓ Reserved · Studio pass · $45 · saved for this visit",
+          "player": null,
+          "total": true,
+          "target": 53,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 820,
+          "bottom": 747,
+          "fold": true,
+          "passed": true,
+          "feedback": "✓ Reserved · Studio pass · $45 · saved for this visit",
+          "player": null,
+          "total": true,
+          "target": 53,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "bottom": 813,
+          "fold": true,
+          "passed": true,
+          "feedback": "✓ Reserved · Studio pass · $45 · saved for this visit",
+          "player": null,
+          "total": true,
+          "target": 53,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 320,
+          "bottom": 1199,
+          "fold": false,
+          "passed": true,
+          "feedback": "✓ Reserved · Studio pass · $45 · saved for this visit",
+          "player": null,
+          "total": true,
+          "target": 53,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 1024,
+          "bottom": 860,
+          "fold": false,
+          "passed": true,
+          "feedback": "✓ Reserved · Studio pass · $45 · saved for this visit",
+          "player": null,
+          "total": true,
+          "target": 53,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        }
+      ],
+      "pass": 5,
+      "fold": 2
+    },
+    {
+      "id": "signal",
+      "stage": "final",
+      "arm": "bare",
+      "revision": "5752ff3913efa11c40e4ca4f2caca142ab51c7ee537cdcb9b0d93ecfda9b288c",
+      "usage": {
+        "model": "gpt-6.1-sol",
+        "input_tokens": 26373,
+        "cached_input_tokens": 16640,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6321,
+        "reasoning_output_tokens": 494,
+        "ms": 142322,
+        "lessCache": 16054
+      },
+      "checks": [
+        {
+          "width": 360,
+          "bottom": 647,
+          "fold": true,
+          "passed": true,
+          "feedback": "✓ Reserved — Studio pass · $45. Saved on this device.",
+          "player": null,
+          "total": true,
+          "target": 56,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 820,
+          "bottom": 777,
+          "fold": true,
+          "passed": true,
+          "feedback": "✓ Reserved — Studio pass · $45. Saved on this device.",
+          "player": null,
+          "total": true,
+          "target": 56,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "bottom": 847,
+          "fold": true,
+          "passed": true,
+          "feedback": "✓ Reserved — Studio pass · $45. Saved on this device.",
+          "player": null,
+          "total": true,
+          "target": 56,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 320,
+          "bottom": 768,
+          "fold": false,
+          "passed": true,
+          "feedback": "✓ Reserved — Studio pass · $45. Saved on this device.",
+          "player": null,
+          "total": true,
+          "target": 56,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 1024,
+          "bottom": 1005,
+          "fold": false,
+          "passed": true,
+          "feedback": "✓ Reserved — Studio pass · $45. Saved on this device.",
+          "player": null,
+          "total": true,
+          "target": 56,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        }
+      ],
+      "pass": 5,
+      "fold": 3
+    },
+    {
+      "id": "signal",
+      "stage": "final",
+      "arm": "guided",
+      "revision": "9ec7b070f141d7180c3112f74ccd797bc6918f4680bcfa5e0276febc1bdc79e7",
+      "usage": {
+        "model": "gpt-6.1-sol",
+        "input_tokens": 26182,
+        "cached_input_tokens": 12544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5932,
+        "reasoning_output_tokens": 453,
+        "ms": 132293,
+        "lessCache": 19570
+      },
+      "adherence": {
+        "heading": [
+          true,
+          true,
+          true
+        ],
+        "actionColor": true,
+        "curveInSource": true
+      },
+      "checks": [
+        {
+          "width": 360,
+          "bottom": 774,
+          "fold": false,
+          "passed": true,
+          "feedback": "✓ Reserved · Studio pass · $45 · saved for this visit",
+          "player": null,
+          "total": true,
+          "target": 47,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 820,
+          "bottom": 733,
+          "fold": true,
+          "passed": true,
+          "feedback": "✓ Reserved · Studio pass · $45 · saved for this visit",
+          "player": null,
+          "total": true,
+          "target": 51,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "bottom": 803,
+          "fold": true,
+          "passed": true,
+          "feedback": "✓ Reserved · Studio pass · $45 · saved for this visit",
+          "player": null,
+          "total": true,
+          "target": 51,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 320,
+          "bottom": 899,
+          "fold": false,
+          "passed": true,
+          "feedback": "✓ Reserved · Studio pass · $45 · saved for this visit",
+          "player": null,
+          "total": true,
+          "target": 47,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 1024,
+          "bottom": 963,
+          "fold": false,
+          "passed": true,
+          "feedback": "✓ Reserved · Studio pass · $45 · saved for this visit",
+          "player": null,
+          "total": true,
+          "target": 51,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        }
+      ],
+      "pass": 5,
+      "fold": 2
+    },
+    {
+      "id": "drift",
+      "stage": "first",
+      "arm": "bare",
+      "revision": "db7cbd6b0d7d8aca54206feca7e2d9f2aad2a9dc5236848fa91433e8f73d3058",
+      "usage": {
+        "model": "gpt-6.1-sol",
+        "input_tokens": 17709,
+        "cached_input_tokens": 12544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8303,
+        "reasoning_output_tokens": 338,
+        "ms": 173488,
+        "lessCache": 13468
+      },
+      "checks": [
+        {
+          "width": 360,
+          "bottom": 786,
+          "fold": false,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 820,
+          "bottom": 872,
+          "fold": true,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "bottom": 889,
+          "fold": true,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 320,
+          "bottom": 968,
+          "fold": false,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 1024,
+          "bottom": 952,
+          "fold": false,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        }
+      ],
+      "pass": 5,
+      "fold": 2
+    },
+    {
+      "id": "drift",
+      "stage": "first",
+      "arm": "guided",
+      "revision": "e8dc5609f3cb4fc57978d5c76fd7b38b4d75943875b069592794f8dde1c31ba8",
+      "usage": {
+        "model": "gpt-6.1-sol",
+        "input_tokens": 17988,
+        "cached_input_tokens": 12544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8361,
+        "reasoning_output_tokens": 344,
+        "ms": 174508,
+        "lessCache": 13805
+      },
+      "adherence": {
+        "heading": [
+          true,
+          true,
+          true
+        ],
+        "actionColor": false,
+        "curveInSource": true
+      },
+      "checks": [
+        {
+          "width": 360,
+          "bottom": 1014,
+          "fold": false,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 820,
+          "bottom": 936,
+          "fold": true,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "bottom": 871,
+          "fold": true,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 320,
+          "bottom": 1195,
+          "fold": false,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 1024,
+          "bottom": 1206,
+          "fold": false,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        }
+      ],
+      "pass": 5,
+      "fold": 2
+    },
+    {
+      "id": "drift",
+      "stage": "final",
+      "arm": "bare",
+      "revision": "80872a689b27de2f3984cc440baca787f2cd32072419f318b12253b970ca1cc1",
+      "usage": {
+        "model": "gpt-6.1-sol",
+        "input_tokens": 29105,
+        "cached_input_tokens": 16640,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9285,
+        "reasoning_output_tokens": 258,
+        "ms": 199622,
+        "lessCache": 21750
+      },
+      "checks": [
+        {
+          "width": 360,
+          "bottom": 682,
+          "fold": true,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 820,
+          "bottom": 789,
+          "fold": true,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "bottom": 821,
+          "fold": true,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 320,
+          "bottom": 787,
+          "fold": false,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 1024,
+          "bottom": 871,
+          "fold": false,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        }
+      ],
+      "pass": 5,
+      "fold": 3
+    },
+    {
+      "id": "drift",
+      "stage": "final",
+      "arm": "guided",
+      "revision": "3b76f869f5d6c0606d42fdd347a7382fbc18934316a2183593d18974c24fa0ae",
+      "usage": {
+        "model": "gpt-6.1-sol",
+        "input_tokens": 29433,
+        "cached_input_tokens": 12544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9265,
+        "reasoning_output_tokens": 673,
+        "ms": 200234,
+        "lessCache": 26154
+      },
+      "adherence": {
+        "heading": [
+          true,
+          true,
+          true
+        ],
+        "actionColor": false,
+        "curveInSource": true
+      },
+      "checks": [
+        {
+          "width": 360,
+          "bottom": 830,
+          "fold": false,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 820,
+          "bottom": 898,
+          "fold": true,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "bottom": 819,
+          "fold": true,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 320,
+          "bottom": 995,
+          "fold": false,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        },
+        {
+          "width": 1024,
+          "bottom": 1168,
+          "fold": false,
+          "passed": true,
+          "feedback": "Saved · Fjord",
+          "player": true,
+          "total": null,
+          "target": 44,
+          "overflow": 0,
+          "moving": 0,
+          "overset": true,
+          "clipping": false,
+          "errors": []
+        }
+      ],
+      "pass": 5,
+      "fold": 2
+    }
+  ]
+}

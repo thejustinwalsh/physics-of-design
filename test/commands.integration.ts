@@ -12,6 +12,8 @@ import {
   parseState,
   hash,
   measurementKey,
+  compileRelationalKernels,
+  runDecisionWorkflow,
 } from '../dist/index.js';
 const state = JSON.parse(readFileSync('examples/hero.json', 'utf8'));
 const fieldBrief = JSON.parse(
@@ -272,6 +274,18 @@ const inputs: Record<string, unknown> = {
   'energy analyze': {
     program: velaProblem.program,
     assignment: velaDesign.handoff.assignment,
+    geometry: {
+      scenario: velaProblem.program.scenarios[0].id,
+      outputs: ['paneWidth', 'titleSize'],
+      wrt: ['width', 'textScale'],
+      envelope: {
+        input: 'width',
+        min: 390,
+        max: 1440,
+        precision: 0.25,
+        maxCells: 128,
+      },
+    },
   },
   'energy search': {
     program: velaProblem.program,
@@ -427,13 +441,6 @@ const inputs: Record<string, unknown> = {
   'rhythm analyze': { gaps: [8, 16, 8, 16], windowSize: 3 },
   emit: { state, target: 'stylex' },
   proof: { state, interactive: false },
-  'choice select': {
-    candidates: [{ id: 'only', state }],
-    criterion: 'A bold title.',
-    gguf: 'unused-single-choice.gguf',
-    widths: [390],
-    textScales: [1],
-  },
   evaluate: { trials: [], preferences: [] },
   'corpus validate': { records: corpus.records },
   'corpus analyze': {
@@ -443,6 +450,15 @@ const inputs: Record<string, unknown> = {
     probes: false,
   },
 };
+const contractKernel = compileRelationalKernels(
+  inputs['kernel compile'] as Parameters<typeof compileRelationalKernels>[0],
+);
+inputs['kernel resolve'] = {
+  input: contractKernel.input,
+  compilationIdentity: contractKernel.identity,
+  result: await runDecisionWorkflow({ workflow: contractKernel.workflow }),
+};
+
 async function cli(command: string, input: string, args: string[] = []) {
   const child = spawn(
     process.execPath,
@@ -482,6 +498,15 @@ test(
         assert.equal(result.err, '', command);
         const value = JSON.parse(result.out);
         assert.ok(value !== undefined, command);
+        if (command === 'energy analyze') {
+          assert.equal(value.geometry.outputs.length, 2);
+          assert.equal(value.geometry.engine, 'layout-calculus-v1');
+          assert.equal(
+            typeof value.geometry.outputs[0].sensitivity.value,
+            'number',
+          );
+          assert.ok(value.geometry.outputs[0].regimes.cells.length > 0);
+        }
         const mcp = await client.callTool({
           name: `design_${command.replaceAll(' ', '_')}`,
           arguments: input as Record<string, unknown>,

@@ -1,0 +1,1181 @@
+{
+  "scenarios": [
+    [
+      320,
+      568,
+      150
+    ],
+    [
+      375,
+      667,
+      200
+    ],
+    [
+      667,
+      375,
+      100
+    ],
+    [
+      844,
+      390,
+      125
+    ],
+    [
+      1024,
+      600,
+      150
+    ],
+    [
+      1280,
+      720,
+      200
+    ]
+  ],
+  "data": {
+    "brand": "Night Signal",
+    "objects": [
+      {
+        "id": "a",
+        "name": "Andromeda and the Great Star Cloud through the Northern Spiral Arm",
+        "window": "20:10–22:40",
+        "altitude": 62,
+        "kind": "Galaxy",
+        "mag": 3.4
+      },
+      {
+        "id": "b",
+        "name": "Orion Nebula and the Trapezium Cluster in the Winter Triangle",
+        "window": "21:05–23:50",
+        "altitude": 37,
+        "kind": "Nebula",
+        "mag": 4
+      },
+      {
+        "id": "c",
+        "name": "Pleiades",
+        "window": "22:20–01:10",
+        "altitude": 71,
+        "kind": "Cluster",
+        "mag": 1.6
+      },
+      {
+        "id": "d",
+        "name": "Saturn with Titan and the Rings",
+        "window": "19:18–21:45",
+        "altitude": 29,
+        "kind": "Planet",
+        "mag": 0.8
+      },
+      {
+        "id": "e",
+        "name": "Sombrero Galaxy",
+        "window": "03:20–04:55",
+        "altitude": 23,
+        "kind": "Galaxy",
+        "mag": 8
+      }
+    ]
+  },
+  "records": {
+    "ariel": {
+      "hash": "7f4e2e50976d710616daac45b558cc61fe3776f04a4997182d26a249d042051f",
+      "cases": [
+        {
+          "id": "320/tonight",
+          "reach": false,
+          "slack": -12.890625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "320/atlas",
+          "reach": true,
+          "slack": 244.6875,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "320/object",
+          "reach": false,
+          "slack": -16.28125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "320/saved",
+          "reach": true,
+          "slack": 211.421875,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "320/session",
+          "reach": false,
+          "slack": 171.46875,
+          "overflow": 8,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "375/tonight",
+          "reach": false,
+          "slack": -315.65625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "375/atlas",
+          "reach": true,
+          "slack": 287.921875,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "375/object",
+          "reach": false,
+          "slack": -390.765625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "375/saved",
+          "reach": true,
+          "slack": 222.90625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "375/session",
+          "reach": false,
+          "slack": 103.8125,
+          "overflow": 36,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "667/tonight",
+          "reach": false,
+          "slack": 32.265625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "667/atlas",
+          "reach": true,
+          "slack": 64.40625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "667/object",
+          "reach": true,
+          "slack": 90.296875,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "667/saved",
+          "reach": true,
+          "slack": 127.40625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "667/session",
+          "reach": false,
+          "slack": 49.40625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "844/tonight",
+          "reach": false,
+          "slack": -270.84375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "844/atlas",
+          "reach": true,
+          "slack": 138,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "844/object",
+          "reach": false,
+          "slack": -337.640625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "844/saved",
+          "reach": true,
+          "slack": 210,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "844/session",
+          "reach": true,
+          "slack": 118,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "1024/tonight",
+          "reach": false,
+          "slack": -136.53125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1024/atlas",
+          "reach": true,
+          "slack": 348,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "1024/object",
+          "reach": false,
+          "slack": -218.671875,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1024/saved",
+          "reach": true,
+          "slack": 420,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "1024/session",
+          "reach": true,
+          "slack": 328,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "1280/tonight",
+          "reach": false,
+          "slack": -846.640625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1280/atlas",
+          "reach": false,
+          "slack": -206,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1280/object",
+          "reach": false,
+          "slack": -1053.671875,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1280/saved",
+          "reach": false,
+          "slack": -134,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1280/session",
+          "reach": false,
+          "slack": -237.828125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        }
+      ]
+    },
+    "dione": {
+      "hash": "d8bc9d89901abc3f0b68379e8e7ae9e468fa4f670e6ee81142aa0bd25c355dc3",
+      "cases": [
+        {
+          "id": "320/tonight",
+          "reach": false,
+          "slack": -42.09375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "320/atlas",
+          "reach": true,
+          "slack": 164.3125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "320/object",
+          "reach": false,
+          "slack": -6.796875,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "320/saved",
+          "reach": true,
+          "slack": 130.640625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "320/session",
+          "reach": true,
+          "slack": 83.75,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "375/tonight",
+          "reach": false,
+          "slack": -230.375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "375/atlas",
+          "reach": true,
+          "slack": 186.796875,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "375/object",
+          "reach": false,
+          "slack": -176.734375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "375/saved",
+          "reach": true,
+          "slack": 76.0625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "375/session",
+          "reach": true,
+          "slack": 78.359375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "667/tonight",
+          "reach": false,
+          "slack": -13.109375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "667/atlas",
+          "reach": false,
+          "slack": 46.890625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "667/object",
+          "reach": false,
+          "slack": 9.421875,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "667/saved",
+          "reach": true,
+          "slack": 105.203125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "667/session",
+          "reach": false,
+          "slack": 27.765625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "844/tonight",
+          "reach": false,
+          "slack": -389.515625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "844/atlas",
+          "reach": true,
+          "slack": 45.109375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "844/object",
+          "reach": false,
+          "slack": -219.53125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "844/saved",
+          "reach": false,
+          "slack": -30.890625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "844/session",
+          "reach": false,
+          "slack": -107.4375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1024/tonight",
+          "reach": false,
+          "slack": -273.53125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1024/atlas",
+          "reach": true,
+          "slack": 219.328125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "1024/object",
+          "reach": false,
+          "slack": -97.21875,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1024/saved",
+          "reach": true,
+          "slack": 129.765625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "1024/session",
+          "reach": true,
+          "slack": 58.625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "1280/tonight",
+          "reach": false,
+          "slack": -425.4375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1280/atlas",
+          "reach": true,
+          "slack": 188.59375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "1280/object",
+          "reach": false,
+          "slack": -183.125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1280/saved",
+          "reach": true,
+          "slack": 70.8125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "1280/session",
+          "reach": true,
+          "slack": 7.03125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        }
+      ]
+    },
+    "rhea": {
+      "hash": "051e86e9fd4b1eaf2546523d6a930a7dee564755c4e941eb136145fe35cd39fe",
+      "cases": [
+        {
+          "id": "320/tonight",
+          "reach": false,
+          "slack": -239.25,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "320/atlas",
+          "reach": true,
+          "slack": 180.65625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "320/object",
+          "reach": false,
+          "slack": -284.375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "320/saved",
+          "reach": false,
+          "slack": 16.609375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "320/session",
+          "reach": false,
+          "slack": 27.625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "375/tonight",
+          "reach": false,
+          "slack": -450.0625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "375/atlas",
+          "reach": true,
+          "slack": 209.15625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "375/object",
+          "reach": false,
+          "slack": -589.90625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "375/saved",
+          "reach": false,
+          "slack": -83.125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "375/session",
+          "reach": false,
+          "slack": -25.5625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "667/tonight",
+          "reach": false,
+          "slack": -104.796875,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "667/atlas",
+          "reach": true,
+          "slack": 78.859375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "667/object",
+          "reach": false,
+          "slack": -61.765625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "667/saved",
+          "reach": false,
+          "slack": 16.359375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "667/session",
+          "reach": false,
+          "slack": -11.5,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "844/tonight",
+          "reach": false,
+          "slack": -423.515625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "844/atlas",
+          "reach": true,
+          "slack": 76.078125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "844/object",
+          "reach": false,
+          "slack": -348.28125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "844/saved",
+          "reach": false,
+          "slack": -169.671875,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "844/session",
+          "reach": false,
+          "slack": -116.25,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1024/tonight",
+          "reach": false,
+          "slack": -254.234375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1024/atlas",
+          "reach": true,
+          "slack": 270.109375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "1024/object",
+          "reach": false,
+          "slack": -191.125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1024/saved",
+          "reach": false,
+          "slack": -11.359375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1024/session",
+          "reach": true,
+          "slack": 60.328125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "1280/tonight",
+          "reach": false,
+          "slack": -757.78125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1280/atlas",
+          "reach": true,
+          "slack": 4.125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "1280/object",
+          "reach": false,
+          "slack": -1140.578125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1280/saved",
+          "reach": false,
+          "slack": -308.859375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1280/session",
+          "reach": false,
+          "slack": -197.59375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        }
+      ]
+    },
+    "io": {
+      "hash": "101bdabae872307434fee2dbe336059ac1aaa200ffece881985d417ceda5fafc",
+      "cases": [
+        {
+          "id": "320/tonight",
+          "reach": false,
+          "slack": -362.40625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "320/atlas",
+          "reach": true,
+          "slack": 61.4375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "320/object",
+          "reach": false,
+          "slack": -460.359375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "320/saved",
+          "reach": true,
+          "slack": 43.296875,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "320/session",
+          "reach": true,
+          "slack": 29.0625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "375/tonight",
+          "reach": false,
+          "slack": -543.78125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "375/atlas",
+          "reach": true,
+          "slack": 10.984375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": true
+        },
+        {
+          "id": "375/object",
+          "reach": false,
+          "slack": -826.5,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "375/saved",
+          "reach": false,
+          "slack": -107.25,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "375/session",
+          "reach": false,
+          "slack": -109.1875,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "667/tonight",
+          "reach": false,
+          "slack": -422.984375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "667/atlas",
+          "reach": false,
+          "slack": -102.28125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "667/object",
+          "reach": false,
+          "slack": -446.140625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "667/saved",
+          "reach": false,
+          "slack": -91.65625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "667/session",
+          "reach": false,
+          "slack": -125.09375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "844/tonight",
+          "reach": false,
+          "slack": -508.765625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "844/atlas",
+          "reach": false,
+          "slack": -116.859375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "844/object",
+          "reach": false,
+          "slack": -531.453125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "844/saved",
+          "reach": false,
+          "slack": -124.859375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "844/session",
+          "reach": false,
+          "slack": -149.640625,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1024/tonight",
+          "reach": false,
+          "slack": -693.53125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1024/atlas",
+          "reach": false,
+          "slack": -271.171875,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1024/object",
+          "reach": false,
+          "slack": -710,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1024/saved",
+          "reach": false,
+          "slack": -290.375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1024/session",
+          "reach": false,
+          "slack": -312.546875,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1280/tonight",
+          "reach": false,
+          "slack": -728.09375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1280/atlas",
+          "reach": false,
+          "slack": -107.734375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1280/object",
+          "reach": false,
+          "slack": -744.34375,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1280/saved",
+          "reach": false,
+          "slack": -151.328125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        },
+        {
+          "id": "1280/session",
+          "reach": false,
+          "slack": -156.203125,
+          "overflow": 0,
+          "clipped": false,
+          "name": true,
+          "pass": false
+        }
+      ]
+    }
+  }
+}

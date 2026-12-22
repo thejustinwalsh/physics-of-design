@@ -15,7 +15,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
   assertFullVerification,
-  currentFullVerificationStages,
+  version4FullVerificationStages,
 } from './evidence-policy.mjs';
 import {
   assertVerificationSourceSnapshot,
@@ -46,7 +46,7 @@ const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 // Expansions below use authored finite names, never names supplied by a receipt.
 export const currentEvidenceFiles = Object.freeze([
   `${lane}/summary.json`,
-  ...currentFullVerificationStages.map((stage) => `${lane}/${stage}.log`),
+  ...version4FullVerificationStages.map((stage) => `${lane}/${stage}.log`),
   'artifacts/design-theory/proof/report.json',
   ...['interactions-verification', 'interactions-verification-webkit'].map(
     (d) => `artifacts/design-theory/${d}/report.json`,
@@ -166,7 +166,7 @@ export function assertCurrentVerification(summary, currentSources) {
     'full',
     'Headless evidence cannot satisfy the current full checkpoint',
   );
-  assert.equal(currentFullVerificationStages.length, 34);
+  assert.equal(version4FullVerificationStages.length, 34);
   assertFullVerification(summary);
   assertVerificationSourceSnapshot(summary);
   assert.deepEqual(

@@ -317,7 +317,7 @@ export async function relax(
         'bounded discrete candidate search with renderer-guided continuous refinement; Pareto factors remain separate',
     },
     caveat:
-      'No automatic aesthetic acceptance. Coverage is limited to the returned stress scenarios. SemIf can select only among currently viable candidates.',
+      'No automatic aesthetic acceptance. Coverage is limited to the returned stress scenarios.',
   };
 }
 export type RelaxResult = Awaited<ReturnType<typeof relax>>;

@@ -1,0 +1,673 @@
+{
+  "handoff": {
+    "composition": "copy and controls left, full-height graphic right, art between title and controls on phone",
+    "columns": [
+      1,
+      2,
+      3
+    ],
+    "widths": [
+      360,
+      820,
+      1440
+    ],
+    "pad": 16,
+    "gap": 16,
+    "heading": {
+      "family": "Geist",
+      "style": "normal",
+      "weight": 480,
+      "px": [
+        50,
+        79,
+        79
+      ],
+      "trackingEm": [
+        0.0113,
+        0.0034,
+        0.0034
+      ],
+      "leading": 1.105
+    },
+    "body": {
+      "size": 16,
+      "leading": 1.6224,
+      "measureCh": 56
+    },
+    "colors": {
+      "canvas": "#f4f6fb",
+      "surface": "#fefeff",
+      "text": "#181a21",
+      "muted": "#6e717a",
+      "border": "#8a8c91",
+      "action": "#495371",
+      "hover": "#313b57",
+      "onAction": "#ffffff",
+      "focus": "#9788a8",
+      "accent": "#796a89"
+    },
+    "motion": {
+      "ms": 477,
+      "easing": "linear(0,0.113,0.314,0.505,0.656,0.767,0.844,0.897,0.933,0.956,0.972,0.982,1)",
+      "reduced": "instant"
+    }
+  },
+  "style": {
+    "density": "spacious",
+    "weight": 480
+  },
+  "palette": {
+    "source": {
+      "seed": "#425182",
+      "method": "CSS color",
+      "words": []
+    },
+    "mode": "light",
+    "contrast": 4.5,
+    "raw": {
+      "canvas": "#f4f6fb",
+      "surface": "#fefeff",
+      "text": "#181a21",
+      "muted": "#80838c",
+      "border": "#b5b7bc",
+      "action": "#495371",
+      "hover": "#667190",
+      "onAction": "#ffffff",
+      "focus": "#a394b5",
+      "accent": "#887999"
+    },
+    "tokens": {
+      "canvas": "#f4f6fb",
+      "surface": "#fefeff",
+      "text": "#181a21",
+      "muted": "#6e717a",
+      "border": "#8a8c91",
+      "action": "#495371",
+      "hover": "#313b57",
+      "onAction": "#ffffff",
+      "focus": "#9788a8",
+      "accent": "#796a89"
+    },
+    "checks": [
+      {
+        "role": "text",
+        "against": "canvas",
+        "use": "text",
+        "ratio": 16.070350606478463,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "text",
+        "against": "surface",
+        "use": "text",
+        "ratio": 17.239478336552317,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "muted",
+        "against": "canvas",
+        "use": "text",
+        "ratio": 4.510352903323749,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "muted",
+        "against": "surface",
+        "use": "text",
+        "ratio": 4.8384838060539686,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "border",
+        "against": "surface",
+        "use": "non-text",
+        "ratio": 3.3385208802469357,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "border",
+        "against": "canvas",
+        "use": "non-text",
+        "ratio": 3.11211279165347,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "action",
+        "against": "surface",
+        "use": "non-text",
+        "ratio": 7.551480854631812,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "action",
+        "against": "canvas",
+        "use": "non-text",
+        "ratio": 7.0393629414376075,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "hover",
+        "against": "surface",
+        "use": "non-text",
+        "ratio": 11.001612142202427,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "hover",
+        "against": "canvas",
+        "use": "non-text",
+        "ratio": 10.255517070190034,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "onAction",
+        "against": "action",
+        "use": "text",
+        "ratio": 7.611323795552124,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "onAction",
+        "against": "hover",
+        "use": "text",
+        "ratio": 11.088796210880849,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "focus",
+        "against": "surface",
+        "use": "non-text",
+        "ratio": 3.2539485753753827,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "focus",
+        "against": "canvas",
+        "use": "non-text",
+        "ratio": 3.033275917105928,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "accent",
+        "against": "surface",
+        "use": "text",
+        "ratio": 4.918724743658996,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "accent",
+        "against": "canvas",
+        "use": "text",
+        "ratio": 4.58515215044315,
+        "target": 4.5,
+        "pass": true
+      }
+    ],
+    "before": [
+      {
+        "role": "text",
+        "against": "canvas",
+        "use": "text",
+        "ratio": 16.070350606478463,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "text",
+        "against": "surface",
+        "use": "text",
+        "ratio": 17.239478336552317,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "muted",
+        "against": "canvas",
+        "use": "text",
+        "ratio": 3.5038359487245385,
+        "target": 4.5,
+        "pass": false
+      },
+      {
+        "role": "muted",
+        "against": "surface",
+        "use": "text",
+        "ratio": 3.758742134009139,
+        "target": 4.5,
+        "pass": false
+      },
+      {
+        "role": "border",
+        "against": "surface",
+        "use": "non-text",
+        "ratio": 1.9910421816569748,
+        "target": 3,
+        "pass": false
+      },
+      {
+        "role": "border",
+        "against": "canvas",
+        "use": "non-text",
+        "ratio": 1.8560159018079847,
+        "target": 3,
+        "pass": false
+      },
+      {
+        "role": "action",
+        "against": "surface",
+        "use": "non-text",
+        "ratio": 7.551480854631812,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "action",
+        "against": "canvas",
+        "use": "non-text",
+        "ratio": 7.0393629414376075,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "hover",
+        "against": "surface",
+        "use": "non-text",
+        "ratio": 4.812052697684235,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "hover",
+        "against": "canvas",
+        "use": "non-text",
+        "ratio": 4.4857142704064845,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "role": "onAction",
+        "against": "action",
+        "use": "text",
+        "ratio": 7.611323795552124,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "onAction",
+        "against": "hover",
+        "use": "text",
+        "ratio": 4.850186593649332,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "role": "focus",
+        "against": "surface",
+        "use": "non-text",
+        "ratio": 2.792690949267116,
+        "target": 3,
+        "pass": false
+      },
+      {
+        "role": "focus",
+        "against": "canvas",
+        "use": "non-text",
+        "ratio": 2.6032993466574386,
+        "target": 3,
+        "pass": false
+      },
+      {
+        "role": "accent",
+        "against": "surface",
+        "use": "text",
+        "ratio": 3.9747751031845175,
+        "target": 4.5,
+        "pass": false
+      },
+      {
+        "role": "accent",
+        "against": "canvas",
+        "use": "text",
+        "ratio": 3.705218234744522,
+        "target": 4.5,
+        "pass": false
+      }
+    ],
+    "pass": true,
+    "ramp": [
+      "#f1f5ff",
+      "#ccd8fc",
+      "#b1bde0",
+      "#96a2c4",
+      "#7d88a9",
+      "#646f8f",
+      "#4d5775",
+      "#36405d",
+      "#212a45",
+      "#0e152e",
+      "#020319"
+    ],
+    "corrections": [
+      {
+        "role": "muted",
+        "from": "#80838c",
+        "to": "#6e717a",
+        "delta": 0.06132601931680479
+      },
+      {
+        "role": "border",
+        "from": "#b5b7bc",
+        "to": "#8a8c91",
+        "delta": 0.13934802339461502
+      },
+      {
+        "role": "hover",
+        "from": "#667190",
+        "to": "#313b57",
+        "delta": 0.1949935382048864
+      },
+      {
+        "role": "focus",
+        "from": "#a394b5",
+        "to": "#9788a8",
+        "delta": 0.039699614458351934
+      },
+      {
+        "role": "accent",
+        "from": "#887999",
+        "to": "#796a89",
+        "delta": 0.05141427561797799
+      }
+    ],
+    "scope": "Opaque sRGB pairs only. Use a visible offset focus ring on the tested backgrounds. Preserve labels and non-color cues. Test actual CSS states and controls."
+  },
+  "decisions": [
+    {
+      "stage": "composition",
+      "key": "e269e07a3d00fc4880ea375199f24c491711bdf6f7407bdbfbbe73f9bccf3aa2",
+      "options": [
+        {
+          "id": "margin",
+          "description": "narrow illustration left, broad title and controls right; on phone art follows controls"
+        },
+        {
+          "id": "diptych",
+          "description": "copy and controls left, full-height graphic right, art between title and controls on phone"
+        },
+        {
+          "id": "broadside",
+          "description": "headline above a panoramic graphic, controls below"
+        }
+      ],
+      "identity": [
+        "qwen3.5-4b",
+        "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "balanced-v1"
+      ],
+      "selected": "diptych",
+      "tokens": 579,
+      "ms": 51446.458125,
+      "prompts": [
+        "2e39e09e9169f24bfa2fc9c652019b0b627f3147e11cd0ad77b4b044b0d2fbc0",
+        "83638b09851449863cf547cae75689d596d0a43a31354d6be0c5da27a33ae0cf",
+        "43eeddd33e52e305ec0c495a35bf556ce20018e926d266a5065a2ecec5aa65e2"
+      ],
+      "source": "semif",
+      "state": {
+        "brief": "An intimate field-recording listening library. Spacious type, restrained tactile landscapes, quiet pace and precise controls. Draw a distinctive original landscape that moves subtly with selection.",
+        "heading": "Quiet Atlas",
+        "task": "Save field note"
+      },
+      "question": "Which composition supports the visual focus and task?"
+    },
+    {
+      "stage": "type",
+      "key": "38d201214b2f1372d3fd47f1d850360bcbe5bed0e9f8b37b25f840e88bc1841d",
+      "options": [
+        {
+          "id": "book",
+          "description": "regular sans, restrained signage"
+        },
+        {
+          "id": "italic",
+          "description": "italic serif, lyrical editorial"
+        },
+        {
+          "id": "black",
+          "description": "heavy grotesk, poster impact"
+        }
+      ],
+      "identity": [
+        "qwen3.5-4b",
+        "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "balanced-v1"
+      ],
+      "selected": "book",
+      "tokens": 543,
+      "ms": 31862.280457999994,
+      "prompts": [
+        "d0f86888207612f43cec0a9b3b06af654486c73925dbbb502abacdaa666256da",
+        "1cec79031070fb59e70b8cf015c8e283cf3b7196b87d01033071c15f3159ec14",
+        "e7d1689d3ba8438490108e5df7e7e78cce4c1379628d5a99ee65888a7ffd337f"
+      ],
+      "source": "semif",
+      "state": {
+        "brief": "An intimate field-recording listening library. Spacious type, restrained tactile landscapes, quiet pace and precise controls. Draw a distinctive original landscape that moves subtly with selection.",
+        "heading": "Quiet Atlas",
+        "composition": "copy and controls left, full-height graphic right, art between title and controls on phone"
+      },
+      "question": "Which headline voice fits this brief?"
+    },
+    {
+      "stage": "rhythm",
+      "key": "ce8241ba7cfa4c83018f993d03d54b86740fd9cb5d455fe23e84b48dae3d1b7a",
+      "options": [
+        {
+          "id": "r0",
+          "description": "spacious type, 70px maximum, 16px gutters, lines 1/2/1"
+        },
+        {
+          "id": "r1",
+          "description": "spacious type, 79px maximum, 16px gutters, lines 1/2/1"
+        }
+      ],
+      "identity": [
+        "qwen3.5-4b",
+        "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "balanced-v1"
+      ],
+      "selected": "r1",
+      "tokens": 392,
+      "ms": 70625.726833,
+      "prompts": [
+        "5b1206d9f4f08cf1aa97166b9696a422d396e7ae445bac1723edda4d98ee6338",
+        "0e7562a006906cea978f363598ba9e302afb6d696037b70f1169c06ae16970aa"
+      ],
+      "source": "semif",
+      "state": {
+        "brief": "An intimate field-recording listening library. Spacious type, restrained tactile landscapes, quiet pace and precise controls. Draw a distinctive original landscape that moves subtly with selection.",
+        "heading": "Quiet Atlas",
+        "composition": "diptych",
+        "type": "regular sans, restrained signage"
+      },
+      "question": "Choose hierarchy and breathing room."
+    },
+    {
+      "stage": "palette",
+      "key": "ec86cc345b73d7514bbc8d621c02d63b93acc0f442ca1d00afcb293357dc6ca9",
+      "options": [
+        {
+          "id": "analogous",
+          "description": "soft neighboring tones"
+        },
+        {
+          "id": "complementary",
+          "description": "opposing vivid accent"
+        },
+        {
+          "id": "triadic",
+          "description": "saturated three-hue contrast"
+        }
+      ],
+      "identity": [
+        "qwen3.5-4b",
+        "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "balanced-v1"
+      ],
+      "selected": "analogous",
+      "tokens": 579,
+      "ms": 73559.521709,
+      "prompts": [
+        "2311783712e304aa9fb829162c53376e0ceb39c97f6fe132bf63105437453d30",
+        "e485594f851eb833e04c990bf37a82602cafdcf7d427b9366c707f98dc06d01e",
+        "c98664422cf3a5c9ac4b6df8e065852846674f097fc959a0eea2547355548384"
+      ],
+      "source": "semif",
+      "state": {
+        "brief": "An intimate field-recording listening library. Spacious type, restrained tactile landscapes, quiet pace and precise controls. Draw a distinctive original landscape that moves subtly with selection.",
+        "heading": "Quiet Atlas",
+        "seed": "#425182",
+        "mode": "light",
+        "type": "regular sans, restrained signage",
+        "composition": "diptych"
+      },
+      "question": "Choose a color relationship for the art and controls."
+    },
+    {
+      "stage": "motion",
+      "key": "ee10ae92e9f564aa56268f7e4e1ccd85bd7914a0b6b518a9b8746322ceb42171",
+      "options": [
+        {
+          "id": "snap",
+          "description": "immediate precise response, 237ms, 4% overshoot"
+        },
+        {
+          "id": "glide",
+          "description": "gentle unhurried ease, 477ms, 0% overshoot"
+        },
+        {
+          "id": "bounce",
+          "description": "playful recoil, 346ms, 11% overshoot"
+        }
+      ],
+      "identity": [
+        "qwen3.5-4b",
+        "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "balanced-v1"
+      ],
+      "selected": "glide",
+      "tokens": 663,
+      "ms": 32654.365290999995,
+      "prompts": [
+        "cf75fe1379c12bc0df14edd37203480647e51e2ff819571f6d3444cf7b1d7f40",
+        "5be46444cb7829158f359b83f37340456b0b4ef47519659dade355c3704c0885",
+        "266366a6100064878baaa7494e0dc56f9de971c8d4192209f30fffe0f54a053d"
+      ],
+      "source": "semif",
+      "state": {
+        "brief": "An intimate field-recording listening library. Spacious type, restrained tactile landscapes, quiet pace and precise controls. Draw a distinctive original landscape that moves subtly with selection.",
+        "heading": "Quiet Atlas",
+        "composition": "diptych",
+        "type": "regular sans, restrained signage",
+        "density": "spacious"
+      },
+      "question": "How should the graphic respond to a change of selection?"
+    }
+  ],
+  "evidence": {
+    "version": "159.0.8154.113",
+    "fonts": [
+      "67bf41ef6cef0fc7d3e1e5abe1e04e1e1d4ba0792ae2da13658b72c1b6b7c2ef",
+      "5dfcd10d24af8c82927ba57f7983dd997f7b200594c09c35a1b1ed9fc4597506"
+    ],
+    "tested": 90,
+    "rejected": {
+      "overflow": 0,
+      "height": 0,
+      "other": 0
+    },
+    "content": {
+      "heading": "Quiet Atlas",
+      "copy": "Volume 04 · North Atlantic. Two recordings: Skerry 08:43 and Fjord 12:07. Switch the current recording and save its field note locally. Include a working play/pause progress simulation; no audio needed.",
+      "action": "Save field note"
+    },
+    "viable": 90,
+    "metrics": [
+      {
+        "i": 50,
+        "w": 360,
+        "split": false,
+        "available": 328,
+        "lines": 1,
+        "bottom": 412,
+        "limit": 740,
+        "overflow": 0,
+        "pass": true
+      },
+      {
+        "i": 50,
+        "w": 820,
+        "split": true,
+        "available": 362,
+        "lines": 2,
+        "bottom": 413,
+        "limit": 850,
+        "overflow": 0,
+        "pass": true
+      },
+      {
+        "i": 50,
+        "w": 1440,
+        "split": true,
+        "available": 654,
+        "lines": 1,
+        "bottom": 274,
+        "limit": 850,
+        "overflow": 0,
+        "pass": true
+      }
+    ],
+    "factors": {
+      "deviation": 0.010459710743801654,
+      "wraps": [
+        1,
+        2,
+        1
+      ],
+      "slack": [
+        328,
+        437,
+        576
+      ]
+    },
+    "scope": "Chrome flex text and action proxy, opaque roles, analytic motion. Verify actual implementation."
+  },
+  "ms": 274532,
+  "ref": "dt:9d149c723663ab0ef5f4717c",
+  "replay": {
+    "ms": 7831,
+    "ref": "dt:084ea3b131763429d61957c2",
+    "sources": [
+      "replay",
+      "replay",
+      "replay",
+      "replay",
+      "replay"
+    ]
+  }
+}

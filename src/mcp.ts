@@ -8,7 +8,6 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { commandSchemas, execute, type Command } from './commands.js';
 import { designCatalog } from './catalog.js';
-import type { SelectorExecutionOptions } from './selector.js';
 import type { RequestHandlerExtra } from '@modelcontextprotocol/sdk/shared/protocol.js';
 import type {
   ServerRequest,
@@ -42,34 +41,14 @@ export async function serveMcp() {
     Object.hasOwn(commandSchemas, value);
   function execution(
     extra: RequestHandlerExtra<ServerRequest, ServerNotification>,
-  ): SelectorExecutionOptions {
-    let sequence = 0;
-    const token = extra._meta?.progressToken;
-    return {
-      signal: extra.signal,
-      ...(token !== undefined
-        ? {
-            onProgress: (progress) => {
-              void extra
-                .sendNotification({
-                  method: 'notifications/progress',
-                  params: {
-                    progressToken: token,
-                    progress: ++sequence,
-                    message: JSON.stringify(progress),
-                  },
-                })
-                .catch(() => {});
-            },
-          }
-        : {}),
-    };
+  ): { signal?: AbortSignal } {
+    return { signal: extra.signal };
   }
   async function run(
     command: Command,
     input: unknown,
     response: 'summary' | 'full',
-    options: SelectorExecutionOptions = {},
+    options: { signal?: AbortSignal } = {},
   ) {
     try {
       const resolved = store.resolve(input);
@@ -222,7 +201,6 @@ export async function serveMcp() {
           annotations: {
             readOnlyHint: ![
               'proof',
-              'choice select',
               'system relax',
               'composition solve',
               'decision run',

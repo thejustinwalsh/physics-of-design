@@ -1,14 +1,15 @@
 {
   "program": {
     "version": 1,
-    "id": "vela",
+    "id": "vela-momentum-fluid-v3",
     "brief": {
       "intent": "Vela is a bold, precise training journal for people who want purposeful movement, not a gamified medical authority. Ink, electric lime and cobalt; oversized confident numerals; asymmetric editorial hierarchy; generous grouped space; one primary action per screen; expressive spring page entrances with clear anticipation, hold and release. Phone-first native app, useful iPad split/rail adaptation and desktop companion. Content and accessible controls remain intact under text enlargement and reduced motion.",
       "source": "examples/vela/brief.md; user direction October 2026"
     },
     "identity": {
-      "policy": "vela-v1",
+      "policy": "vela-momentum-fluid-v3",
       "font": "808c62839c62dbce7de689af7603666fc7f8b81e0df537d8a5212c87580d4337",
+      "designDocument": "61c3bc22de4ec338b5596b2d7eaa3aad9f91bf10b6c4a1fd4c797dd9f9c67b6c",
       "math": "energy-v1",
       "motion": "stationary spring; RN 0.88 underdamped mapping"
     },
@@ -125,6 +126,60 @@
       }
     ],
     "scenarios": [
+      {
+        "id": "w320h740s1",
+        "values": {
+          "width": 320,
+          "height": 740,
+          "textScale": 1,
+          "reducedMotion": 0
+        }
+      },
+      {
+        "id": "w320h740s2",
+        "values": {
+          "width": 320,
+          "height": 740,
+          "textScale": 2,
+          "reducedMotion": 0
+        }
+      },
+      {
+        "id": "w320h740s3.6",
+        "values": {
+          "width": 320,
+          "height": 740,
+          "textScale": 3.6,
+          "reducedMotion": 0
+        }
+      },
+      {
+        "id": "w844h320s1",
+        "values": {
+          "width": 844,
+          "height": 320,
+          "textScale": 1,
+          "reducedMotion": 0
+        }
+      },
+      {
+        "id": "w844h320s2",
+        "values": {
+          "width": 844,
+          "height": 320,
+          "textScale": 2,
+          "reducedMotion": 0
+        }
+      },
+      {
+        "id": "w844h320s3.6",
+        "values": {
+          "width": 844,
+          "height": 320,
+          "textScale": 3.6,
+          "reducedMotion": 0
+        }
+      },
       {
         "id": "w390h700s1",
         "values": {
@@ -251,6 +306,27 @@
                 },
                 0.08
               ]
+            },
+            {
+              "op": "max",
+              "args": [
+                8,
+                {
+                  "op": "div",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "ref": "paneWidth"
+                        },
+                        280
+                      ]
+                    },
+                    2
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -350,48 +426,56 @@
       {
         "id": "titleSize",
         "expression": {
-          "op": "min",
+          "op": "max",
           "args": [
             {
-              "ref": "display"
+              "ref": "body"
             },
             {
-              "op": "max",
-              "args": [
-                40,
-                {
-                  "op": "mul",
-                  "args": [
-                    {
-                      "ref": "paneWidth"
-                    },
-                    0.18
-                  ]
-                }
-              ]
-            },
-            {
-              "op": "div",
+              "op": "min",
               "args": [
                 {
-                  "op": "sub",
-                  "args": [
-                    {
-                      "ref": "contentWidth"
-                    },
-                    2
-                  ]
+                  "ref": "display"
                 },
                 {
-                  "op": "add",
+                  "op": "max",
                   "args": [
-                    5.386,
+                    40,
                     {
                       "op": "mul",
                       "args": [
-                        8,
                         {
-                          "ref": "tracking"
+                          "ref": "paneWidth"
+                        },
+                        0.18
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "div",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "ref": "contentWidth"
+                        },
+                        2
+                      ]
+                    },
+                    {
+                      "op": "add",
+                      "args": [
+                        5.386,
+                        {
+                          "op": "mul",
+                          "args": [
+                            8,
+                            {
+                              "ref": "tracking"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -410,17 +494,61 @@
       {
         "id": "timerSize",
         "expression": {
-          "op": "mul",
+          "op": "max",
           "args": [
             {
-              "ref": "titleSize"
+              "ref": "body"
             },
-            1.1
+            {
+              "op": "min",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "ref": "titleSize"
+                    },
+                    1.1
+                  ]
+                },
+                {
+                  "op": "div",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "ref": "timerInnerWidth"
+                        },
+                        2
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "ref": "textScale"
+                        },
+                        {
+                          "op": "add",
+                          "args": [
+                            1.16,
+                            {
+                              "ref": "tracking"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           ]
         },
         "unit": "dp",
         "provenance": {
-          "kind": "calculated",
+          "kind": "predicted",
           "source": "Vela brief geometry v1; editable art direction, not universal beauty"
         }
       },
@@ -934,7 +1062,7 @@
                       "ref": "contentWidth"
                     },
                     {
-                      "ref": "gap"
+                      "ref": "sectionGap"
                     }
                   ]
                 },
@@ -949,6 +1077,54 @@
         "unit": "dp",
         "provenance": {
           "kind": "calculated",
+          "source": "Vela brief geometry v1; editable art direction, not universal beauty"
+        }
+      },
+      {
+        "id": "compactDirectionLabels",
+        "expression": {
+          "op": "lt",
+          "args": [
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "ref": "cardWidth"
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        2,
+                        {
+                          "ref": "pageGutter"
+                        }
+                      ]
+                    },
+                    28
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                5.2405,
+                {
+                  "ref": "body"
+                },
+                {
+                  "ref": "textScale"
+                }
+              ]
+            }
+          ]
+        },
+        "unit": "boolean",
+        "provenance": {
+          "kind": "predicted",
           "source": "Vela brief geometry v1; editable art direction, not universal beauty"
         }
       },
@@ -1263,15 +1439,35 @@
       {
         "id": "minimum-content",
         "expression": {
-          "ref": "contentWidth"
+          "op": "div",
+          "args": [
+            {
+              "ref": "contentWidth"
+            },
+            {
+              "op": "min",
+              "args": [
+                280,
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "ref": "paneWidth"
+                    },
+                    0.8
+                  ]
+                }
+              ]
+            }
+          ]
         },
         "bands": [
           {
-            "min": 280,
-            "max": 1440
+            "min": 1,
+            "max": 8
           }
         ],
-        "scale": 20,
+        "scale": 0.1,
         "weight": 1,
         "category": "content",
         "mode": "hard",
@@ -1497,27 +1693,27 @@
       "today": {
         "default": "Build\nmomentum",
         "compact": "Build\nyour pace",
-        "source": "examples/vela/brief.md — authored equivalent responsive copy, no user-generated content replacement"
+        "source": "examples/vela/content.json — authored product copy"
       },
       "detail": {
         "default": "Steady\nbuild",
         "compact": "Steady\nbuild",
-        "source": "examples/vela/brief.md — authored equivalent responsive copy, no user-generated content replacement"
+        "source": "examples/vela/content.json — authored product copy"
       },
       "complete": {
         "default": "You\nshowed up",
         "compact": "You\ndid it",
-        "source": "examples/vela/brief.md — authored equivalent responsive copy, no user-generated content replacement"
+        "source": "examples/vela/content.json — authored product copy"
       },
       "insights": {
         "default": "Your\nrhythm",
         "compact": "Your\npace",
-        "source": "examples/vela/brief.md — authored equivalent responsive copy, no user-generated content replacement"
+        "source": "examples/vela/content.json — authored product copy"
       },
       "profile": {
         "default": "Make\nit yours",
         "compact": "Make\nit yours",
-        "source": "examples/vela/brief.md — authored equivalent responsive copy, no user-generated content replacement"
+        "source": "examples/vela/content.json — authored product copy"
       },
       "phase-0": {
         "default": "Find your rhythm",
@@ -1538,6 +1734,51 @@
         "default": "No session\nsaved",
         "compact": "No time\nsaved",
         "source": "examples/vela/brief.md — authored equivalent responsive copy, no user-generated content replacement"
+      },
+      "today-expanded": {
+        "default": "Room for\nsteady progress",
+        "compact": "Room for\nsteady progress",
+        "source": "examples/vela/content.json — synthetic long-copy stress fixture, not human evidence"
+      },
+      "detail-expanded": {
+        "default": "A steadier\nkind of effort",
+        "compact": "A steadier\nkind of effort",
+        "source": "examples/vela/content.json — synthetic long-copy stress fixture, not human evidence"
+      },
+      "complete-expanded": {
+        "default": "Make room\nfor what comes next",
+        "compact": "Make room\nfor what comes next",
+        "source": "examples/vela/content.json — synthetic long-copy stress fixture, not human evidence"
+      },
+      "insights-expanded": {
+        "default": "Small steps\nacross a longer week",
+        "compact": "Small steps\nacross a longer week",
+        "source": "examples/vela/content.json — synthetic long-copy stress fixture, not human evidence"
+      },
+      "profile-expanded": {
+        "default": "A little more\nroom for yourself",
+        "compact": "A little more\nroom for yourself",
+        "source": "examples/vela/content.json — synthetic long-copy stress fixture, not human evidence"
+      },
+      "intro-description": {
+        "default": "Not every day needs a personal best. Just a place to start.",
+        "compact": "Not every day needs a personal best. Just a place to start.",
+        "source": "examples/vela/content.json — authored product copy"
+      },
+      "intro-description-expanded": {
+        "default": "Some days bring a little more room for movement. Others call for an easy beginning, a slower pace, and the freedom to change your plans. This journal keeps that space open without turning every session into a competition.",
+        "compact": "Some days bring a little more room for movement. Others call for an easy beginning, a slower pace, and the freedom to change your plans. This journal keeps that space open without turning every session into a competition.",
+        "source": "examples/vela/content.json — synthetic long-copy stress fixture, not human evidence"
+      },
+      "session-description": {
+        "default": "A little rhythm. A little effort. Enough room to finish feeling like you.",
+        "compact": "A little rhythm. A little effort. Enough room to finish feeling like you.",
+        "source": "examples/vela/content.json — authored product copy"
+      },
+      "session-description-expanded": {
+        "default": "Begin gently, build into a steady middle, and leave enough room to ease back. You can pause whenever you need to. The timer and your journal keep their place while you choose a different direction, revisit the details, or take a little longer to decide.",
+        "compact": "Begin gently, build into a steady middle, and leave enough room to ease back. You can pause whenever you need to. The timer and your journal keep their place while you choose a different direction, revisit the details, or take a little longer to decide.",
+        "source": "examples/vela/content.json — synthetic long-copy stress fixture, not human evidence"
       }
     },
     "states": [
@@ -1593,6 +1834,9 @@
               },
               "timerSize": {
                 "ref": "timerSize"
+              },
+              "compactDirectionLabels": {
+                "ref": "compactDirectionLabels"
               },
               "timerStacked": {
                 "ref": "timerStacked"
@@ -1720,6 +1964,9 @@
               "timerSize": {
                 "ref": "timerSize"
               },
+              "compactDirectionLabels": {
+                "ref": "compactDirectionLabels"
+              },
               "timerStacked": {
                 "ref": "timerStacked"
               },
@@ -1762,7 +2009,32 @@
               "headingSize": {
                 "ref": "sectionHeadingSize"
               },
-              "persistentActions": 1,
+              "persistentActions": {
+                "op": "lte",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      104,
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "ref": "body"
+                          },
+                          {
+                            "ref": "textScale"
+                          },
+                          6
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "ref": "height"
+                  }
+                ]
+              },
               "actionDockMaxHeight": {
                 "op": "mul",
                 "args": [
@@ -1841,6 +2113,9 @@
               "timerSize": {
                 "ref": "timerSize"
               },
+              "compactDirectionLabels": {
+                "ref": "compactDirectionLabels"
+              },
               "timerStacked": {
                 "ref": "timerStacked"
               },
@@ -1883,7 +2158,32 @@
               "headingSize": {
                 "ref": "operatingHeadingSize"
               },
-              "persistentActions": 1,
+              "persistentActions": {
+                "op": "lte",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      104,
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "ref": "body"
+                          },
+                          {
+                            "ref": "textScale"
+                          },
+                          6
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "ref": "height"
+                  }
+                ]
+              },
               "actionDockMaxHeight": {
                 "op": "mul",
                 "args": [
@@ -1967,6 +2267,9 @@
               "timerSize": {
                 "ref": "timerSize"
               },
+              "compactDirectionLabels": {
+                "ref": "compactDirectionLabels"
+              },
               "timerStacked": {
                 "ref": "timerStacked"
               },
@@ -2009,7 +2312,32 @@
               "headingSize": {
                 "ref": "expressiveHeadingSize"
               },
-              "persistentActions": 1,
+              "persistentActions": {
+                "op": "lte",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      104,
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "ref": "body"
+                          },
+                          {
+                            "ref": "textScale"
+                          },
+                          6
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "ref": "height"
+                  }
+                ]
+              },
               "actionDockMaxHeight": {
                 "op": "mul",
                 "args": [
@@ -2087,6 +2415,9 @@
               },
               "timerSize": {
                 "ref": "timerSize"
+              },
+              "compactDirectionLabels": {
+                "ref": "compactDirectionLabels"
               },
               "timerStacked": {
                 "ref": "timerStacked"
@@ -2209,6 +2540,9 @@
               "timerSize": {
                 "ref": "timerSize"
               },
+              "compactDirectionLabels": {
+                "ref": "compactDirectionLabels"
+              },
               "timerStacked": {
                 "ref": "timerStacked"
               },
@@ -2296,6 +2630,8 @@
       "web": "React + StyleX",
       "native": "React Native Text + Yoga",
       "requirements": [
+        "Test scenarios are samples, not viewport admission limits; positive runtime dimensions reflow through the identity-bound input domain.",
+        "Preserve readable content and scroll access; use inline actions when a fixed dock would consume the viewport.",
         "Use resolved region bindings and transition topology, not hardcoded replacement geometry",
         "Maintain natural text heights, 44pt minimum iOS control targets and safe areas",
         "Native font scaling stays enabled; reflow topology changes with text scale",

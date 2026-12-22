@@ -1,0 +1,50 @@
+{
+  "river": {
+    "tokens": {
+      "input_tokens": 124309,
+      "cached_input_tokens": 109883,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 8407,
+      "reasoning_output_tokens": 1245,
+      "total_tokens": 132716
+    },
+    "calls": 5,
+    "skillRead": false,
+    "readme": false,
+    "condition": "React only",
+    "elapsedSeconds": 174.458,
+    "paletteCommands": 0
+  },
+  "pulse": {
+    "tokens": {
+      "input_tokens": 111291,
+      "cached_input_tokens": 99566,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 8393,
+      "reasoning_output_tokens": 1112,
+      "total_tokens": 119684
+    },
+    "calls": 4,
+    "skillRead": false,
+    "readme": true,
+    "condition": "SDK + README",
+    "elapsedSeconds": 177.017,
+    "paletteCommands": 0
+  },
+  "glass": {
+    "tokens": {
+      "input_tokens": 240002,
+      "cached_input_tokens": 226221,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10450,
+      "reasoning_output_tokens": 2473,
+      "total_tokens": 250452
+    },
+    "calls": 9,
+    "skillRead": true,
+    "readme": true,
+    "condition": "SDK + revised skill",
+    "elapsedSeconds": 220.462,
+    "paletteCommands": 2
+  }
+}

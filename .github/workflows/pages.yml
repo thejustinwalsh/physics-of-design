@@ -1,0 +1,79 @@
+name: Design Theory Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: design-theory-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            spatial/package-lock.json
+      - name: Read the public Pages URL
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Install the toolkit and site
+        run: |
+          npm ci
+          npm ci --prefix spatial
+      - name: Install the poster renderer and test browsers
+        working-directory: spatial
+        run: npx playwright install --with-deps chromium webkit --only-shell
+      - name: Build and check the site at its published path
+        working-directory: spatial
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}/
+        run: |
+          npm run check
+          npm test
+          npm run build
+          # Serve the artifact under the same path used by GitHub Pages.
+          prefix=$(node -p "new URL(process.env.SITE_URL).pathname")
+          root=$(mktemp -d)
+          mkdir -p "$root$prefix"
+          cp -R dist/. "$root$prefix"
+          python3 -m http.server 4177 --bind 127.0.0.1 --directory "$root" > "$RUNNER_TEMP/preview.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          export SITE="http://127.0.0.1:4177$prefix"
+          curl --fail --retry 5 --retry-connrefused --silent --show-error "$SITE" -o /dev/null
+          node test/social.mjs
+          npm run test:pages
+          npm run test:site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: spatial/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the checked artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
