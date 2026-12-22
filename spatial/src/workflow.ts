@@ -99,7 +99,7 @@ export const receipt = z
   .object({ revision: id, min: size, rows: z.array(row).min(1).max(512) })
   .strict();
 export type Receipt = z.infer<typeof receipt>;
-type Plan = z.infer<typeof choices>;
+export type Plan = z.infer<typeof choices>;
 export const tools = {
   design_plan: {
     description:
@@ -162,6 +162,8 @@ export const tools = {
           'plan',
           'palette',
           'alternatives',
+          'decisions',
+          'proof',
           'failures',
           'rows',
           'history',
@@ -184,7 +186,7 @@ const defaults = {
   gap: 16,
   min: 44,
 };
-function explore(p: Plan) {
+export function explore(p: Plan) {
   const candidates = [];
   for (const pad of [12, 16, 20, 24, 32])
     for (const gap of new Set([8, 12, 16, 20, 24, p.gap]))
@@ -305,7 +307,25 @@ function analyze(
     };
   });
 }
+export type Selection = {
+  handoff: Record<string, unknown>;
+  decisions: {
+    stage: string;
+    selected: string;
+    source: string;
+    tokens: number;
+  }[];
+  evidence: {
+    excluded?: string[];
+    content: unknown;
+    viable: number;
+    tested: number;
+  };
+  style: Plan['type'];
+  palette: ReturnType<typeof createTheme>;
+};
 type RecordData = {
+  selection?: Selection;
   surface?: string;
   plan: Plan;
   parent?: string;
@@ -453,12 +473,29 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
             };
       const p = choices.parse({
         ...defaults,
+        ...(!prev && delta.column === undefined && delta.widths
+          ? {
+              column: Math.max(
+                1,
+                Math.min(
+                  defaults.column,
+                  Math.min(...delta.widths) - 2 * (delta.gap ?? defaults.gap),
+                ),
+              ),
+            }
+          : {}),
         ...prev?.plan,
-        ...delta,
+        ...Object.fromEntries(
+          Object.entries(delta).filter(([, v]) => v !== undefined),
+        ),
         type,
       });
+      const samePlan = prev && digest(prev.plan) === digest(p);
       const reuseColor =
-        prev && prev.plan.seed === p.seed && prev.plan.mode === p.mode;
+        prev &&
+        (!prev.selection || samePlan) &&
+        prev.plan.seed === p.seed &&
+        prev.plan.mode === p.mode;
       const palette = reuseColor
         ? prev.palette
         : createTheme(p.seed, { mode: p.mode });
@@ -474,7 +511,7 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
       const surface = start?.surface ?? prev?.surface;
       const next = { surface, parent: ref, plan: p, palette, layout };
       // A named reopen is a read. Do not grow history or carry verification forward.
-      const unchanged = resumed && prev && digest(prev.plan) === digest(p);
+      const unchanged = resumed && samePlan;
       const result = {
         ref: unchanged ? resumed : save(next),
         ...(resumed ? { resumed: true } : {}),
@@ -483,6 +520,13 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
           : { colors: palette.tokens, palettePass: palette.pass }),
         ...(p.min !== prev?.plan.min ? { min: p.min } : {}),
       };
+      if (unchanged && prev?.selection)
+        return {
+          ...result,
+          selected: true,
+          handoff: prev.selection.handoff,
+          proof: 'saved',
+        };
       if (!layout) return result;
       if (reuseLayout && !resumed) return { ...result, reusedLayout: true };
       const c = layout.alternatives[0];
@@ -514,7 +558,9 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
         m,
         Math.max(prev.plan.min, m.min),
         adapter.search ?? [],
-        prev.plan,
+        prev.selection
+          ? { ...prev.plan, type: prev.selection.style }
+          : prev.plan,
         adapter.typography ?? [],
       );
       const next = {
@@ -599,6 +645,9 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
     }
     const { section, offset, limit } = tools.design_inspect.schema.parse(args);
     if (section === 'plan') return prev.plan;
+    if (section === 'proof') return prev.selection?.evidence ?? null;
+    if (section === 'decisions')
+      return prev.selection?.decisions.slice(offset, offset + limit) ?? [];
     if (section === 'palette')
       return {
         tokens: prev.palette.tokens,

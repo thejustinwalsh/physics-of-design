@@ -10,6 +10,10 @@ For Codex run `npx design-theory init` once from the project containing the inst
 
 Ask for the design in ordinary language. For example, “Build a responsive museum ticket page with a warm red accent and a clear booking action.” Later ask “Keep the ticket layout and change the accent to violet.” The project instructions direct the agent to reopen the same surface. Other MCP clients can use the stdio command below and the packaged skill. For SDK-only use, skip init.
 
+### Optional System One host
+
+With the full repository checkout, set DT_SYSTEM_ONE in the MCP host to the absolute path of spatial/system-one/index.mjs. The host needs the local SemIf runtime, Qwen 3.5 4B, Chrome and both project builds. Follow spatial/system-one/README.md in the repository. This enables a measured creative search when design_explore receives real content. Without this host the SDK returns numeric proposals. The deployed website needs neither model nor server.
+
 ### Plain React
 
 Use React 19.2 for the optional hooks. This example keeps the same button mounted across reflows. Define each arrangement in your own CSS. For example, use a flex row for wide and a column for stacked.
