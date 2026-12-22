@@ -272,6 +272,13 @@ export function Field() {
       <div className="field-method">
         <p>
           {project.method}{' '}
+          {project.id === 'signal' && (
+            <>
+              B now uses the{' '}
+              <a href="./signal-palette.txt">Cobalt Poppy palette</a>. The study
+              used yellow.{' '}
+            </>
+          )}
           <a href={'./evidence.html#' + project.study}>Study details ↗</a>
         </p>
         <p>

@@ -1,9 +1,62 @@
 import { chromium, webkit } from 'playwright';
 import assert from 'node:assert/strict';
 import { projects, devices, viewports } from '../site/field-projects.ts';
+import { createTheme } from '../lib/theme.js';
 import { readFileSync } from 'node:fs';
 const url = process.env.SITE ?? 'http://127.0.0.1:4177/';
 const results = JSON.parse(readFileSync('eval/direct/app-replay.json'));
+const theme = createTheme('cobalt poppy');
+async function verifyPalette(frame, slug) {
+  const style = frame.locator('#signal-inks');
+  if (!/^case-signal-(first|final)$/.test(slug)) {
+    assert.equal(await style.count(), 0);
+    return;
+  }
+  const colors = await style.evaluate((el) => {
+    // Compare the very same DOM with and without the published color sheet.
+    const boxes = () =>
+      Array.from(document.querySelectorAll('.signal *:not(style)'), (el) => {
+        const { offsetLeft, offsetTop, offsetWidth, offsetHeight } = el;
+        return [offsetLeft, offsetTop, offsetWidth, offsetHeight];
+      });
+    const before = boxes();
+    el.sheet.disabled = true;
+    const original = boxes();
+    el.sheet.disabled = false;
+    if (JSON.stringify(before) !== JSON.stringify(original))
+      throw Error('Palette changed geometry');
+    const read = (selector, key = 'color') =>
+      getComputedStyle(document.querySelector(selector))[key];
+    return [
+      read('.signal', 'backgroundColor'),
+      read('h1'),
+      read('.ticket-paper', 'backgroundColor'),
+      read('.reserve', 'backgroundColor'),
+      read('.reserve'),
+      ...Array.from(
+        document.querySelectorAll('.poster ellipse[stroke^="#"]'),
+        (el) => getComputedStyle(el).stroke,
+      ),
+    ];
+  });
+  const t = theme.tokens;
+  const ribbons = slug.endsWith('-first')
+    ? [t.focus, t.action, t.focus]
+    : [t.action, t.focus, t.accent];
+  assert.deepEqual(
+    colors,
+    [t.canvas, t.action, t.surface, t.accent, t.onAction, ...ribbons].map(
+      (hex) =>
+        'rgb(' +
+        hex
+          .slice(1)
+          .match(/../g)
+          .map((s) => parseInt(s, 16))
+          .join(', ') +
+        ')',
+    ),
+  );
+}
 async function exercise(f, id, index) {
   const get = (name) => f.getByRole('button', { name, exact: true });
   if (id === 'signal') {
@@ -123,6 +176,7 @@ for (const engine of process.env.CHROMIUM_ONLY
                 { index, selector: project.selector },
               );
             };
+            await verifyPalette(f, slug);
             await check();
             if (width === 390 || width === 1440) {
               console.log(engine.name(), width, slug);
