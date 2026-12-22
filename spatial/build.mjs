@@ -250,3 +250,4 @@ for (const name of (await readdir('dist')).sort()) {
     );
   }
 }
+await import('./site/render-social.mjs');

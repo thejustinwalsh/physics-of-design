@@ -11,6 +11,7 @@ import {
 } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import { createAgent } from '@ui-sdk/react/agent';
+import { comparisonFor } from './field-projects';
 import { Field } from './Field';
 import { Press, Examples } from './Press';
 import { typeStyles, type Density } from '../src/type';
@@ -583,7 +584,8 @@ function App() {
 const root = createRoot(document.querySelector('#root')!);
 void loadType(document).then(() => {
   root.render(
-    location.pathname.endsWith('/cases.html') ? (
+    location.pathname.endsWith('/cases.html') ||
+      comparisonFor(location.pathname) ? (
       <main id="top" {...stylex.props(styles.main)}>
         <nav className="case-nav">
           <a href="./">← Design Theory</a>

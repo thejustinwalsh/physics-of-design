@@ -83,3 +83,7 @@ export const viewports = [
   [1440, 900],
 ];
 export const replaySizes = [...viewports, [320, 568], [1024, 768], [844, 390]];
+
+export const comparisonPage = (id: string) => 'compare-' + id + '.html';
+export const comparisonFor = (path: string) =>
+  projects.find((p) => path.endsWith('/' + comparisonPage(p.id)));

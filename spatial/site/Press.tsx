@@ -6,6 +6,7 @@ import {
   useLayoutEffect,
   useSyncExternalStore,
 } from 'react';
+import { comparisonPage } from './field-projects';
 import { Collection } from './Collection';
 import { Bloom } from './Bloom';
 import { Segments, Range } from './Controls';
@@ -630,7 +631,7 @@ export function Examples() {
             'React · SDK + skill',
           ],
         ].map(([image, link, name, copy, tag]) => (
-          <a key={link} href={'./cases.html?app=' + link}>
+          <a key={link} href={'./' + comparisonPage(link)}>
             <div>
               <img src={'./' + image + '.png'} alt="" loading="lazy" />
             </div>

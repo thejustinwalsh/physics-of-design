@@ -6,6 +6,8 @@ import { hatch } from './home-patterns';
 
 import {
   projects,
+  comparisonFor,
+  comparisonPage,
   devices,
   viewports,
   replaySizes,
@@ -150,10 +152,11 @@ function Preview({
 }
 
 const params = new URLSearchParams(location.search);
+const initial =
+  comparisonFor(location.pathname) ??
+  projects.find((p) => p.id === params.get('app'));
 export function Field() {
-  const [project, select] = useState(
-    projects.find((p) => p.id === params.get('app')) ?? projects[0],
-  );
+  const [project, select] = useState(initial ?? projects[0]);
   const [stage, setStage] = useState(
     params.get('stage') === 'first' ? stages[0] : stages[1],
   );
@@ -166,7 +169,11 @@ export function Field() {
   const pair = (first && project.first) || project.final;
   useEffect(() => {
     const url = new URL(location.href);
-    url.searchParams.set('app', project.id);
+    if (initial || project !== projects[0] || comparisonFor(url.pathname)) {
+      url.pathname = new URL(comparisonPage(project.id), url).pathname;
+      url.searchParams.delete('app');
+      document.title = project.title + ' · Compare builds · Design Theory';
+    }
     if (first) url.searchParams.set('stage', 'first');
     else url.searchParams.delete('stage');
     if (device !== devices[0])
@@ -317,7 +324,7 @@ export function Field() {
           {projects.map((p) => (
             <div role="row" key={p.id}>
               <span role="rowheader">
-                <a href={'./cases.html?app=' + p.id}>{p.title} ↗</a>
+                <a href={'./' + comparisonPage(p.id)}>{p.title} ↗</a>
                 <small>{p.action}</small>
               </span>
               {p.final.map((slug) => (
@@ -368,7 +375,7 @@ export function Field() {
             {projects.map((p) => (
               <div role="row" key={p.id}>
                 <span role="rowheader">
-                  <a href={'./cases.html?app=' + p.id}>{p.title} ↗</a>
+                  <a href={'./' + comparisonPage(p.id)}>{p.title} ↗</a>
                   <small>{p.metric}</small>
                 </span>
                 {original[p.id].map((value, i) => (

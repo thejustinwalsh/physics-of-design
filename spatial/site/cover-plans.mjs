@@ -88,8 +88,8 @@ export const printBrief = {
     measureCh: 40,
   },
 };
-export async function printPlan() {
-  const client = new Client({ name: 'night-garden-prints', version: '1' });
+export async function drawingPlan(input) {
+  const client = new Client({ name: input.surface, version: '1' });
   try {
     await client.connect(
       new StdioClientTransport({
@@ -103,11 +103,12 @@ export async function printPlan() {
       if (out.isError) throw Error(out.content[0].text);
       return JSON.parse(out.content[0].text);
     }
-    const plan = await call('design_plan', printBrief);
+    const plan = await call('design_plan', input);
     const result = await call('design_explore', { ref: plan.ref });
-    if (!result.handoff) throw Error('No print plan');
-    return { input: printBrief, plan, result };
+    if (!result.handoff) throw Error('No plan for ' + input.surface);
+    return { input, plan, result };
   } finally {
     await client.close();
   }
 }
+export const printPlan = () => drawingPlan(printBrief);
