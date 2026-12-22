@@ -57,7 +57,7 @@ export function useType(
     };
     const fonts = el.ownerDocument.fonts;
     update();
-    fonts.ready.then(update);
+    if (fonts.status === 'loading') void fonts.ready.then(update);
     fonts.addEventListener('loadingdone', update);
     return () => {
       live = false;

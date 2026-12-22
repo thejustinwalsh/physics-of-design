@@ -23,6 +23,7 @@ const sources = [
   'prints.js',
   'site.css',
   'prints.css',
+  ...editions.map((name) => name + '.png'),
   'news.woff2',
   'geist.woff2',
   'mono.woff2',
@@ -288,6 +289,13 @@ for (const engine of process.env.CHROMIUM_ONLY
     const demo = p.locator('#layout'),
       frame = p.frameLocator('#layout iframe');
     await demo.locator('.record [data-pass=true]').waitFor();
+    assert.deepEqual(
+      await frame.locator('.print-list img').evaluateAll(async (images) => {
+        await Promise.all(images.map((img) => img.decode()));
+        return images.map((img) => img.naturalWidth);
+      }),
+      [320, 320, 320],
+    );
     await p.emulateMedia({ reducedMotion: 'no-preference' });
     assert.equal(
       await frame
@@ -309,12 +317,12 @@ for (const engine of process.env.CHROMIUM_ONLY
         .waitFor();
       await demo.locator('[data-pass=true]').waitFor();
     }
-    await demo.getByText('Larger print', { exact: true }).tap();
+    await demo.getByRole('button', { name: 'Larger print', exact: true }).tap();
     await frame.locator('[data-priority=art]').waitFor();
     const size = await frame
       .locator('h1')
       .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-    await demo.getByText('Larger type', { exact: true }).tap();
+    await demo.getByRole('button', { name: 'Larger type', exact: true }).tap();
     await frame.locator('[data-priority=type]').waitFor();
     assert.ok(
       (await frame

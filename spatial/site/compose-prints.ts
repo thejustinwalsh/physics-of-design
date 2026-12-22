@@ -31,11 +31,21 @@ const gallery = createLayout([
   { id: 'Portrait', columns: [0] },
 ]);
 
+export type PrintFits = Map<string, ReturnType<typeof fitText>>;
+
 // The agent sets the preferred prominence of the print. Test actual line breaks,
 // then solve the remaining vertical deficit with bounded changes to art and gaps.
-export function compose(root: HTMLElement, edition: Edition): Report {
+export function compose(
+  root: HTMLElement,
+  edition: Edition,
+  fits: PrintFits,
+): Report {
+  const document = root.ownerDocument;
+  const window = document.defaultView!;
+  const { scrollY } = window;
   const find = (sel: string) => root.querySelector<HTMLElement>(sel)!;
-  const title = find('h1'),
+  const collection = find('.collection'),
+    title = find('h1'),
     copy = find('.caption p'),
     art = find('.plate-art'),
     action = find('[data-action]');
@@ -56,20 +66,35 @@ export function compose(root: HTMLElement, edition: Edition): Report {
   ) {
     root.dataset.priority = artFirst ? 'art' : 'type';
     root.dataset.mode = id;
-    root.style.setProperty('--height', artHeight + 'px');
-    root.style.setProperty('--space', space + 'px');
-    const fit = fitText(title, {
-      min: 28,
-      max: Math.min(
-        artFirst ? Math.round(handoff.title * 0.6) : handoff.title,
-        id === 'Facing'
-          ? Math.max(28, Math.floor(height * 0.145))
-          : handoff.title,
-      ),
-      step: 2,
-      lines: 2,
-      rhythm: input.type,
-    });
+    // Keep trial geometry local. Inherited variables force style work on
+    // every petal, vein and seed for each rejected candidate.
+    art.style.height = artHeight + 'px';
+    collection.style.rowGap = collection.style.paddingTop = space + 'px';
+    const max = Math.min(
+      artFirst ? Math.round(handoff.title * 0.6) : handoff.title,
+      id === 'Facing'
+        ? Math.max(28, Math.floor(height * 0.145))
+        : handoff.title,
+    );
+    // This plate has a single heading face, rhythm and line limit. Share a
+    // shaping search across art/gap trials, never a hit test or fold reading.
+    const key = JSON.stringify([
+      title.textContent,
+      window.getComputedStyle(title).width,
+      max,
+    ]);
+    let fit = fits.get(key);
+    if (!fit) {
+      fit = fitText(title, {
+        min: 28,
+        max,
+        step: 2,
+        lines: 2,
+        rhythm: input.type,
+      });
+      if (fits.size >= 64) fits.clear();
+      fits.set(key, fit);
+    }
     const style = typeStyles(fit.rhythm!);
     Object.assign(title.style, style.title);
     Object.assign(copy.style, style.body);
@@ -119,6 +144,7 @@ export function compose(root: HTMLElement, edition: Edition): Report {
     const pass =
       chooseArrangement([row], plan.min).choice !== null &&
       typography.intact &&
+      typography.lines === fit.lines &&
       fit.fit;
     const t: Trial = {
       id,
@@ -221,10 +247,11 @@ export function compose(root: HTMLElement, edition: Edition): Report {
     return { trials, final };
   }
   const alternative = solve(!edition.artFirst).final.t;
-  // Reapply the master after the other priority has changed the DOM.
-  if (first === 'Portrait' && !edition.artFirst)
-    render('Portrait', master, gap);
   const chosen = solve(edition.artFirst);
+  // A successful portrait needs no adjustment. Restore it only when the
+  // alternative is still mounted after the two searches.
+  if (!edition.draft && chosen.final === original)
+    chosen.final = render('Portrait', master, gap);
   const final = edition.draft ? render('Portrait', master, gap) : chosen.final;
   return {
     edition,

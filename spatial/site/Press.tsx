@@ -1,4 +1,5 @@
 import {
+  memo,
   useRef,
   useState,
   useMemo,
@@ -36,6 +37,7 @@ const subscribe = (notify: () => void) => {
   preference.addEventListener('change', notify);
   return () => preference.removeEventListener('change', notify);
 };
+const CoverBloom = memo(Bloom);
 const steps = ['Original', 'Violet', 'Quiet'];
 export function Press({
   density,
@@ -175,7 +177,7 @@ export function Press({
         <div className="cover-art" aria-hidden="true">
           <div className="orbits" />
           <div className="hero-flower" key={replay}>
-            <Bloom hue={hue} value={bloom} />
+            <CoverBloom hue={hue} value={bloom} />
           </div>
         </div>
         <div className="cover-type" style={style.group}>

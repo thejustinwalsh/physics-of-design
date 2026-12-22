@@ -56,3 +56,7 @@ Keep the botanical cover and its controls. Move the yellow ticket comparison to 
 ## Night Garden print collection
 
 Restore Cosmos, Dahlia and Aster. Lead with the full collection right after the hero. Let readers browse and download an illustrated print, compare phone, iPad and desktop and stress the headline. Preserve the expressive artwork, readable type and complete action. Let the agent supply art direction and possible compositions. Use the recorded MCP plan, trial each feasible arrangement in its own rendered viewport, project necessary space reductions and remeasure. Surface both rejected and adopted geometry. Keep the original three-print width exercise as an optional inspection detail. No invented conversation or preference score.
+
+## Stable state changes
+
+Preserve the Night Garden bloom and replay. On each device, print, layout or cover change, keep controls and following sections anchored. Show the selected artwork, fitted words, guides and live measurements together on the first paint. Inspect individual frames through rapid changes at phone, iPad and desktop sizes, including reduced motion.

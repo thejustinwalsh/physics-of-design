@@ -82,19 +82,22 @@ export function coverGraph() {
     },
     Typography: {
       depends: ['title', 'spacing', 'Layout', 'available'],
-      choose: ({ spacing, Layout, available }) =>
-        JSON.stringify({
+      choose: ({ spacing, Layout, available }) => {
+        // Stacked art and type share the same vertical space. Keep two lines
+        // within roughly 30% of the live cover width, even at spacious leading.
+        const fraction =
+          Layout === 'Stack' ? 0.132 : Layout === 'Split' ? 0.155 : 0.2;
+        return JSON.stringify({
           density: spacing,
           max: Math.max(
             44,
             Math.min(
               plans[0].handoff.title * 2,
-              Math.round(
-                Number(available) * (Layout === 'Split' ? 0.155 : 0.2),
-              ),
+              Math.round(Number(available) * fraction),
             ),
           ),
-        }),
+        });
+      },
     },
     Color: {
       depends: ['edition'],

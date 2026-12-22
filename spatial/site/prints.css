@@ -6,8 +6,6 @@
 .print-room {
   position: relative;
   --pad: 20px;
-  --space: 24px;
-  --height: 350px;
   padding: 0 var(--pad) var(--pad);
   background: #faf4e9;
   min-height: 100vh;
@@ -38,13 +36,13 @@
 }
 .collection {
   display: flex;
-  gap: var(--space) var(--margin);
+  gap: var(--margin);
   flex-wrap: wrap;
   align-items: center;
-  padding-top: var(--space);
+  padding-top: var(--margin);
 }
 .plate-art {
-  height: var(--height);
+  height: 350px;
   flex: 1 0 100%;
   position: relative;
   overflow: hidden;
@@ -170,6 +168,7 @@
   height: clamp(74px, 12vw, 130px);
 }
 .print-list .bloom {
+  object-fit: contain;
   height: 120%;
   transition: transform 0.55s var(--unfurl, ease);
 }

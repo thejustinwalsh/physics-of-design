@@ -1,4 +1,6 @@
-import { useRef, useLayoutEffect, useState } from 'react';
+import { memo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Plate } from './Plate';
 import { Sample } from './Code';
 import {
   devices,
@@ -18,9 +20,9 @@ function Decision({ report }: { report: Report }) {
   const distance = c.height - c.bottom;
   const change =
     last.id === 'Triptych'
-      ? 'Moved the title and print index beside the artwork. All three prints stay visible.'
+      ? 'Moved the title and index beside the artwork to show all three prints.'
       : last.id === 'Spread'
-        ? 'Paired the title with the index below the illustration. That leaves room for a wide print.'
+        ? 'Paired the title and index below the wide print.'
         : last.id === 'Facing'
           ? 'Placed the print alongside the title, with the index on its own line.'
           : last.id === 'Pocket'
@@ -48,9 +50,9 @@ function Decision({ report }: { report: Report }) {
       </div>
       <p>
         {first.bottom > first.height
-          ? 'The first layout put the bottom of the button ' +
+          ? 'The button started ' +
             px(first.bottom - first.height) +
-            ' below the screen. '
+            ' below the fold. '
           : ''}
         {edition.draft
           ? 'Turn off the first layout to see the measured fit.'
@@ -94,47 +96,25 @@ const start: Edition = {
   guides: false,
   draft: false,
 };
-export function Collection() {
+// Keep the real device viewport but commit its contents and readings through
+// one React tree. The frame has no independent app or message queue.
+const shell = `<!doctype html><html lang="en"><head>
+<link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="./prints.css">
+</head><body><div id="root"></div></body></html>`;
+
+export const Collection = memo(function Collection() {
   const [device, select] = useState(() =>
     window.innerWidth < 650 ? 0 : window.innerWidth < 1050 ? 1 : 2,
   );
   const [edition, set] = useState(start);
-  const [reading, record] = useState<Report>();
-  const [ready, load] = useState(false);
-  const frame = useRef<HTMLIFrameElement>(null);
+  const [report, record] = useState<Report>();
+  const [mount, load] = useState<HTMLElement | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   const available = useWidth(panel);
   const [name, width, height] = devices[device];
-  const scale = Math.min(1, (available || width) / width, 765 / height);
-  const report =
-    reading?.width === width &&
-    reading.height === height &&
-    Object.entries(edition).every(
-      ([k, v]) => reading.edition[k as keyof Edition] === v,
-    )
-      ? reading
-      : undefined;
-  useLayoutEffect(() => {
-    const update = (e: MessageEvent) => {
-      if (
-        e.origin !== location.origin ||
-        e.source !== frame.current?.contentWindow
-      )
-        return;
-      if (e.data?.kind === 'print-select' && flowers[e.data.index])
-        set((prev) => ({ ...prev, index: e.data.index }));
-      if (e.data?.kind === 'print-reading') record(e.data.result);
-    };
-    window.addEventListener('message', update);
-    return () => window.removeEventListener('message', update);
-  }, []);
-  useLayoutEffect(() => {
-    if (ready)
-      frame.current?.contentWindow?.postMessage(
-        { kind: 'print-change', edition },
-        location.origin,
-      );
-  }, [ready, edition, device]);
+  const stage = Math.min(710, Math.max(440, available * 1.45));
+  const scale = Math.min(1, available / width, stage / height);
   const change = (patch: Partial<Edition>) => set((v) => ({ ...v, ...patch }));
   const href =
     './prints.html?print=' +
@@ -177,20 +157,36 @@ export function Collection() {
         </a>
       </div>
       <div className="collection-work">
-        <div className="projection" ref={panel}>
+        <div
+          className="projection"
+          ref={panel}
+          style={{ minHeight: stage + 'px' }}
+        >
           <div
             className="print-crop"
             style={{ width: width * scale, height: height * scale }}
           >
             <iframe
-              ref={frame}
               title="Night Garden print collection"
-              src="./prints.html"
+              srcDoc={shell}
               width={width}
               height={height}
               style={{ transform: 'scale(' + scale + ')' }}
-              onLoad={() => load(true)}
+              onLoad={(event) => {
+                const doc = event.currentTarget.contentDocument!;
+                load(doc.getElementById('root'));
+              }}
             />
+            {mount &&
+              createPortal(
+                <Plate
+                  edition={edition}
+                  viewport={device}
+                  onChange={set}
+                  onReport={record}
+                />,
+                mount,
+              )}
           </div>
           <span>
             {name} &nbsp; {width} × {height}
@@ -276,12 +272,17 @@ export function Collection() {
         <summary>Inspect the agent’s measurements</summary>
         {report && (
           <div className="trial-data">
-            <p>
-              Live browser readings for {flowers[edition.index].name} at {width}{' '}
-              × {height}. A negative margin puts part of the button below the
-              screen.
-            </p>
-            <table>
+            <p>A negative margin puts part of the button below the screen.</p>
+            <table
+              aria-label={
+                flowers[edition.index].name +
+                ' at ' +
+                width +
+                ' by ' +
+                height +
+                ' pixels'
+              }
+            >
               <thead>
                 <tr>
                   <th>Layout</th>
@@ -305,14 +306,18 @@ export function Collection() {
                     <td>{px(t.height - t.bottom)}</td>
                   </tr>
                 ))}
+                <tr className="other-direction">
+                  <th scope="row">
+                    {edition.artFirst ? 'Larger type' : 'Larger print'}
+                  </th>
+                  <td>{report.alternative.art}</td>
+                  <td>{report.alternative.size}</td>
+                  <td>
+                    {px(report.alternative.height - report.alternative.bottom)}
+                  </td>
+                </tr>
               </tbody>
             </table>
-            <p>
-              For the other direction, the browser measured a{' '}
-              {report.alternative.size}px title and {report.alternative.art}px
-              print height. The bottom margin would be{' '}
-              {px(report.alternative.height - report.alternative.bottom)}.
-            </p>
             <a
               download="night-garden.json"
               href={
@@ -333,4 +338,4 @@ export function Collection() {
       </details>
     </section>
   );
-}
+});

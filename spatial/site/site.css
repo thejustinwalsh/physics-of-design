@@ -2134,7 +2134,7 @@ body:has(#top){background:#faf9f4}
 .orbits{position:absolute;right:-32%;top:47%;width:117%;aspect-ratio:1;border-radius:50%;transform:translateY(-50%);border:1px solid var(--pigment);opacity:.53}
 .orbits:before,.orbits:after{content:"";position:absolute;inset:7%;border:inherit;border-radius:inherit}
 .orbits:after{inset:15%}
-.cover-type{display:flex;flex-direction:column;justify-content:flex-end;padding-top:clamp(190px,17vw,280px);margin:0 0 20px;position:relative;isolation:isolate}
+.cover-type{display:flex;flex-direction:column;justify-content:flex-end;padding-top:12cqi;margin:0 0 20px;position:relative;isolation:isolate}
 .cover-type:before{content:"";position:absolute;inset:0 calc(0px - clamp(18px,2.2vw,36px)) -110px;background:linear-gradient(transparent 5%,color-mix(in srgb,var(--paper) 80%,transparent) 52%,var(--paper) 81%);z-index:-1}
 .cover-type h2{color:#fff6db;font-family:News,serif;font-style:italic;letter-spacing:0;margin:0;width:100%;text-wrap:balance;overflow-wrap:anywhere;font-optical-sizing:auto}
 .cover-type p{margin:0;color:#fff8ee;width:100%;font-weight:400}
@@ -2177,7 +2177,6 @@ body:has(#top){background:#faf9f4}
 .press-links a{font-size:14px;padding:10px 12px;min-height:44px;gap:7px}
 .press-links{flex-direction:row;align-items:center;gap:6px}
 .cover {min-height:0}
-.cover-type{padding-top:40vw}
 .cover-art .hero-flower{bottom:auto;top:7%;transform:none;width:95%}
 .imprint{font-size:10px}
 .example-row a{flex-basis:100%}
@@ -2282,7 +2281,14 @@ body:has(#top){background:#faf9f4}
 .cover .imprint {
   z-index: 1;
 }
+/* Reserve the same field for the overlapping and stacked editions. Text
+   can still expand the field for edits or enlarged user fonts. */
 .cover .composition {
+  --art-space: clamp(190px, 17vw, 280px);
+  min-height: max(
+    calc(var(--art-space) + min(40cqi, 224px) + 80px),
+    calc(min(43cqi, 200px) + min(30cqi, 186px) + 134px)
+  );
   display: flex;
   flex: 1;
   align-items: flex-end;
@@ -2346,7 +2352,7 @@ body:has(#top){background:#faf9f4}
   align-items: center;
 }
 .cover[data-layout='Stack'] .cover-art {
-  width: min(65%, 270px);
+  width: min(43cqi, 200px);
 }
 .cover[data-layout='Stack'] .cover-type p {
   max-width: 32ch;
@@ -2594,8 +2600,8 @@ body:has(#top){background:#faf9f4}
     padding: 8px 10px;
     gap: 6px;
   }
-  .press .cover-type {
-    padding-top: 35vw;
+  .cover .composition {
+    --art-space: 35vw;
   }
 }
 @media (max-width: 380px) {
@@ -2736,6 +2742,7 @@ body:has(#top){background:#faf9f4}
 }
 .work-controls .decision strong b {
   width: 30px;
+  line-height: 1.3;
 }
 .work-controls .decision[data-choice='Color'] b {
   width: 23px;
@@ -2964,6 +2971,7 @@ body:has(#top){background:#faf9f4}
   gap: 0;
 }
 .projection {
+  box-sizing: content-box;
   position: relative;
   background: #eae5dc;
   display: flex;
@@ -3067,6 +3075,7 @@ body:has(#top){background:#faf9f4}
   background: #301728;
 }
 .record {
+  container-type: inline-size;
   min-height: 312px;
   margin-top: 32px;
 }
@@ -3081,13 +3090,19 @@ body:has(#top){background:#faf9f4}
   font: 12px Mono;
 }
 .record .decision-readout output {
-  font: italic 430 clamp(31px, 2.9vw, 43px)/1 News;
+  font: italic 430 min(12cqi, 40px)/1 News;
   letter-spacing: -0.04em;
 }
 .record p {
   font-size: 16px;
   line-height: 1.4;
   color: #f0dfd7;
+}
+.record > p {
+  min-height: 4lh;
+}
+.record .small-note {
+  min-height: 3lh;
 }
 .record dl {
   margin: 22px 0;
@@ -3243,6 +3258,9 @@ body:has(#top){background:#faf9f4}
 }
 .trial-data table {
   width: 100%;
+  /* Some fits skip a refit. Keep the download and next section in place
+     while allowing more trials or larger user fonts to expand the table. */
+  height: calc(5lh + 106px);
   margin: 12px 0 20px;
   border-collapse: collapse;
   font: 13px Mono;
@@ -3252,6 +3270,10 @@ body:has(#top){background:#faf9f4}
   border-bottom: 1px solid var(--hairline);
   padding: 10px 2px;
   text-align: right;
+}
+.trial-data .other-direction {
+  color: #853c25;
+  background: #f1ede5;
 }
 .trial-data th:first-child {
   text-align: left;
