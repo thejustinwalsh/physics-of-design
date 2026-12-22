@@ -6,11 +6,18 @@ function resize(frame) {
   const title = doc?.querySelector('h1');
   if (!title) return;
   const size = Number(width.value);
-  const scale = Math.min(1, frame.parentElement.clientWidth / size);
-  const height = doc.querySelector('#root').offsetHeight;
+  const scale = Math.min(
+    1,
+    parseFloat(getComputedStyle(frame.parentElement).width) / size,
+  );
+  // Match the reserved viewport, expanding for stacks and longer titles.
+  const height = Math.max(
+    Number(frame.height),
+    doc.querySelector('#root').offsetHeight,
+  );
   frame.style.height = height + 'px';
   frame.style.transform = 'scale(' + scale + ')';
-  frame.parentElement.style.height = Math.ceil(height * scale) + 'px';
+  frame.parentElement.style.height = height * scale + 'px';
   const art = doc.querySelector('[data-art]').getBoundingClientRect();
   const info = doc.querySelector('[data-info]').getBoundingClientRect();
   const mode = info.x >= art.right ? 'Split' : 'Stack';

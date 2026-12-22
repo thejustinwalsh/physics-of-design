@@ -36,23 +36,33 @@ export type PrintFits = Map<string, ReturnType<typeof fitText>>;
 // The agent sets the preferred prominence of the print. Test actual line breaks,
 // then solve the remaining vertical deficit with bounded changes to art and gaps.
 export function compose(
-  root: HTMLElement,
+  live: HTMLElement,
   edition: Edition,
   fits: PrintFits,
 ): Report {
-  const document = root.ownerDocument;
+  const document = live.ownerDocument;
   const window = document.defaultView!;
   const { scrollY } = window;
-  const find = (sel: string) => root.querySelector<HTMLElement>(sel)!;
-  const collection = find('.collection'),
-    title = find('h1'),
-    copy = find('.caption p'),
-    art = find('.plate-art'),
-    action = find('[data-action]');
-  const width = root.clientWidth,
+  const width = live.parentElement!.clientWidth,
     height = window.innerHeight;
   const pad = Math.min(handoff.pad, Math.floor(width * 0.05));
-  root.style.setProperty('--pad', pad + 'px');
+  // Make a light, same-document specimen. The artwork is absolutely
+  // positioned and contributes no intrinsic dimensions to its frame.
+  const specimen = live.cloneNode(false) as HTMLElement;
+  specimen.setAttribute('aria-hidden', 'true');
+  const collection = live.querySelector('.collection')!;
+  const shell = collection.cloneNode(false) as HTMLElement;
+  shell.append(
+    collection.querySelector('.plate-art')!.cloneNode(false),
+    collection.querySelector('.plate-notes')!.cloneNode(true),
+    collection.querySelector('.print-list')!.cloneNode(true),
+  );
+  specimen.append(live.querySelector('.print-head')!.cloneNode(true), shell);
+  Object.assign(specimen.style, {
+    position: 'fixed',
+    inset: '0 0 auto',
+    width: width + 'px',
+  });
   const available = gallery(Math.max(0, width - 2 * pad));
   const first = available.choice!.id as Mode;
   const gap = handoff.gap;
@@ -63,107 +73,124 @@ export function compose(
     artHeight: number,
     space: number,
     artFirst = false,
+    commit = false,
   ) {
-    root.dataset.priority = artFirst ? 'art' : 'type';
-    root.dataset.mode = id;
-    // Keep trial geometry local. Inherited variables force style work on
-    // every petal, vein and seed for each rejected candidate.
-    art.style.height = artHeight + 'px';
-    collection.style.rowGap = collection.style.paddingTop = space + 'px';
-    const max = Math.min(
-      artFirst ? Math.round(handoff.title * 0.6) : handoff.title,
-      id === 'Facing'
-        ? Math.max(28, Math.floor(height * 0.145))
-        : handoff.title,
-    );
-    // This plate has a single heading face, rhythm and line limit. Share a
-    // shaping search across art/gap trials, never a hit test or fold reading.
-    const key = JSON.stringify([
-      title.textContent,
-      window.getComputedStyle(title).width,
-      max,
-    ]);
-    let fit = fits.get(key);
-    if (!fit) {
-      fit = fitText(title, {
-        min: 28,
-        max,
-        step: 2,
-        lines: 2,
-        rhythm: input.type,
-      });
-      if (fits.size >= 64) fits.clear();
-      fits.set(key, fit);
-    }
-    const style = typeStyles(fit.rhythm!);
-    Object.assign(title.style, style.title);
-    Object.assign(copy.style, style.body);
-    Object.assign(title.parentElement!.style, style.group);
-    const typography = readTypography(title, copy);
-    const reading = measureFold(action, { id, controls: [] });
-    if (!reading) throw Error('Expected the mounted download action');
-    const bounds = action.getBoundingClientRect();
-    const clear =
-      reading.reachable &&
-      !reading.clipped &&
-      [
-        [0.1, 0.15],
-        [0.9, 0.15],
-        [0.1, 0.85],
-        [0.9, 0.85],
-      ].every(([x, y]) =>
-        action.contains(
-          document.elementFromPoint(
-            bounds.x + bounds.width * x,
-            bounds.y + bounds.height * y,
-          ),
-        ),
+    // Each trial gets its own boxes. Hit testing forces a paint lifecycle
+    // update, so recycling the visible plate here would expose rejected fits.
+    const root = commit ? live : (specimen.cloneNode(true) as HTMLElement);
+    if (!commit) document.body.append(root);
+    else live.dataset.composed = 'true';
+    try {
+      const find = (sel: string) => root.querySelector<HTMLElement>(sel)!;
+      const collection = find('.collection'),
+        title = find('h1'),
+        copy = find('.caption p'),
+        art = find('.plate-art'),
+        action = find('[data-action]');
+      root.style.setProperty('--pad', pad + 'px');
+      root.dataset.priority = artFirst ? 'art' : 'type';
+      root.dataset.mode = id;
+      // Keep trial geometry local. Inherited variables force style work on
+      // every petal, vein and seed for each rejected candidate.
+      art.style.height = artHeight + 'px';
+      collection.style.rowGap = collection.style.paddingTop = space + 'px';
+      const max = Math.min(
+        artFirst ? Math.round(handoff.title * 0.6) : handoff.title,
+        id === 'Facing'
+          ? Math.max(28, Math.floor(height * 0.145))
+          : handoff.title,
       );
-    const overflow = Math.max(
-      0,
-      root.scrollWidth - width,
-      title.scrollWidth - title.clientWidth,
-      copy.scrollWidth - copy.clientWidth,
-    );
-    const minTarget = Math.min(
-      ...Array.from(root.querySelectorAll<HTMLElement>('button'), (el) => {
-        const r = el.getBoundingClientRect();
-        return Math.min(r.width, r.height);
-      }),
-    );
-    const row = {
-      ...reading.observation,
-      top: bounds.top + scrollY,
-      bottom: bounds.bottom + scrollY,
-      height,
-      insetBottom: pad,
-      clear,
-      minTarget,
-      overflow,
-    };
-    const pass =
-      chooseArrangement([row], plan.min).choice !== null &&
-      typography.intact &&
-      typography.lines === fit.lines &&
-      fit.fit;
-    const t: Trial = {
-      id,
-      art: art.offsetHeight,
-      artWidth: art.offsetWidth,
-      size: typography.title,
-      lines: typography.lines,
-      slack: height - pad - row.bottom,
-      clear,
-      overflow,
-      minTarget,
-      crossAxisFits: row.crossAxisFits,
-      top: row.top,
-      bottom: row.bottom,
-      height,
-      pass,
-      gap: space,
-    };
-    return { t, typography, attempts: fit.trials.length, row };
+      // This plate has a single heading face, rhythm and line limit. Share a
+      // shaping search across art/gap trials, never a hit test or fold reading.
+      const key = JSON.stringify([
+        title.textContent,
+        window.getComputedStyle(title).width,
+        max,
+      ]);
+      let fit = fits.get(key);
+      if (!fit) {
+        fit = fitText(title, {
+          min: 28,
+          max,
+          step: 2,
+          lines: 2,
+          rhythm: input.type,
+        });
+        if (fits.size >= 64) fits.clear();
+        fits.set(key, fit);
+      }
+      const style = typeStyles(fit.rhythm!);
+      Object.assign(title.style, style.title);
+      Object.assign(copy.style, style.body);
+      Object.assign(title.parentElement!.style, style.group);
+      const typography = readTypography(title, copy);
+      const reading = measureFold(action, { id, controls: [] });
+      if (!reading) throw Error('Expected the mounted download action');
+      const bounds = action.getBoundingClientRect();
+      const clear =
+        reading.reachable &&
+        !reading.clipped &&
+        [
+          [0.1, 0.15],
+          [0.9, 0.15],
+          [0.1, 0.85],
+          [0.9, 0.85],
+        ].every(([x, y]) =>
+          action.contains(
+            document.elementFromPoint(
+              bounds.x + bounds.width * x,
+              bounds.y + bounds.height * y,
+            ),
+          ),
+        );
+      const overflow = Math.max(
+        0,
+        root.scrollWidth - width,
+        title.scrollWidth - title.clientWidth,
+        copy.scrollWidth - copy.clientWidth,
+      );
+      const minTarget = Math.min(
+        ...Array.from(root.querySelectorAll<HTMLElement>('button'), (el) => {
+          const r = el.getBoundingClientRect();
+          return Math.min(r.width, r.height);
+        }),
+      );
+      const row = {
+        ...reading.observation,
+        top: bounds.top + scrollY,
+        bottom: bounds.bottom + scrollY,
+        height,
+        insetBottom: pad,
+        clear,
+        minTarget,
+        overflow,
+      };
+      const pass =
+        chooseArrangement([row], plan.min).choice !== null &&
+        typography.intact &&
+        typography.lines === fit.lines &&
+        fit.fit;
+      const t: Trial = {
+        id,
+        art: art.offsetHeight,
+        artWidth: art.offsetWidth,
+        size: typography.title,
+        lines: typography.lines,
+        slack: height - pad - row.bottom,
+        clear,
+        overflow,
+        minTarget,
+        crossAxisFits: row.crossAxisFits,
+        top: row.top,
+        bottom: row.bottom,
+        height,
+        pass,
+        gap: space,
+      };
+      return { t, typography, attempts: fit.trials.length, row };
+    } finally {
+      if (!commit) root.remove();
+    }
   }
   const original = render('Portrait', master, gap);
   function solve(artFirst: boolean) {
@@ -248,11 +275,15 @@ export function compose(
   }
   const alternative = solve(!edition.artFirst).final.t;
   const chosen = solve(edition.artFirst);
-  // A successful portrait needs no adjustment. Restore it only when the
-  // alternative is still mounted after the two searches.
-  if (!edition.draft && chosen.final === original)
-    chosen.final = render('Portrait', master, gap);
-  const final = edition.draft ? render('Portrait', master, gap) : chosen.final;
+  // Remeasure the actual interactive nodes with the winning geometry.
+  const selected = edition.draft ? original.t : chosen.final.t;
+  const final = render(
+    selected.id,
+    selected.art,
+    selected.gap,
+    !edition.draft && edition.artFirst,
+    true,
+  );
   return {
     edition,
     trials: chosen.trials,

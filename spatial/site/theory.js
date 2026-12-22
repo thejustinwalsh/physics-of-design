@@ -1,6 +1,5 @@
 import { projectFlowGap } from '../src/flow-gap.ts';
 import {
-  fitText,
   createTheme,
   swatch,
   contrastRatio,
@@ -83,38 +82,6 @@ wire('extent', ' px', (extent) => {
         result.predicted[0].end +
         ' px';
 });
-import { typeStyles } from '../src/type.ts';
-const direction = byId('type-direction');
-direction.addEventListener('change', fit);
-const trial = byId('trial');
-function fit() {
-  if (!trial.clientWidth) return;
-  const r = fitText(trial, {
-    min: 16,
-    max: 86,
-    lines: 2,
-    rhythm: { density: direction.value.toLowerCase(), weight: 400 },
-  });
-  Object.assign(trial.style, typeStyles(r.rhythm).title);
-  byId('type-note').textContent =
-    r.size +
-    ' px · ' +
-    r.lines +
-    (r.lines === 1 ? ' line · ' : ' lines · ') +
-    r.trials.length +
-    ' sizes measured · ' +
-    r.rhythm.trackingEm +
-    'em tracking · ' +
-    r.rhythm.leading +
-    '× leading';
-}
-wire('measure', '%', (width) => {
-  trial.style.width = width + '%';
-  fit();
-});
-document.fonts.ready.then(fit);
-const observer = new ResizeObserver(fit);
-observer.observe(trial.parentElement);
 wire('hue', '°', (h) => {
   const seed = swatch(0.74, 0.24, h).hex;
   const { tokens, raw } = createTheme(seed, { harmony: 'analogous' });
@@ -136,7 +103,6 @@ const stop = observeGrowth(
 );
 addEventListener('pagehide', (e) => {
   if (!e.persisted) {
-    observer.disconnect();
     stop();
   }
 });

@@ -8,6 +8,7 @@ import {
   appendFile,
   copyFile,
   readFile,
+  readdir,
   mkdir,
   writeFile,
 } from 'node:fs/promises';
@@ -53,6 +54,15 @@ const archive = execFileSync('npm', ['pack', '--silent'], {
   encoding: 'utf8',
 }).trim();
 await copyFile(archive, 'dist/' + archive);
+// The type specimen needs the real fitter as soon as its markup is parsed.
+// Keep the larger color, spacing and interaction bundle deferred.
+const typeTrial = await build({
+  entryPoints: ['site/theory-type.js'],
+  write: false,
+  bundle: true,
+  minify: true,
+  format: 'iife',
+});
 const samples = await staticExamples();
 await build({
   entryPoints: ['site/theory.js'],
@@ -155,3 +165,86 @@ await appendFile(
     curve.join(',') +
     ')}}\n',
 );
+
+// Put the initial faces in render-blocking stylesheets. Start decoding
+// before the parser reaches static text, including for the KaTeX equations.
+const mathFaces = [
+  'KaTeX-Math-Italic',
+  'KaTeX-Main-Regular',
+  'KaTeX-Size2-Regular',
+];
+const fonts = new Map();
+for (const name of ['geist', 'mono', 'news', ...mathFaces]) {
+  const bytes = await readFile('dist/' + name + '.woff2');
+  fonts.set(
+    name,
+    'url(data:font/woff2;base64,' + bytes.toString('base64') + ')',
+  );
+}
+function embed(css) {
+  return css.replace(
+    /url\(([\w-]+)\.woff2\)/g,
+    (url, name) => fonts.get(name) ?? url,
+  );
+}
+for (const name of ['site', 'math']) {
+  const file = 'dist/' + name + '.css';
+  await writeFile(file, embed(await readFile(file, 'utf8')));
+}
+// Only start faces included in the sheet. Avoid downloading every KaTeX
+// weight or variant for a page which uses three of them.
+function startFaces() {
+  for (const face of document.fonts) {
+    if (
+      face.family.startsWith('KaTeX') &&
+      !(
+        face.weight === '400' &&
+        [
+          'KaTeX_Main normal',
+          'KaTeX_Math italic',
+          'KaTeX_Size2 normal',
+        ].includes(face.family + ' ' + face.style)
+      )
+    )
+      continue;
+    face.load().catch(() => {});
+  }
+}
+const decode = '<script>(' + startFaces.toString() + ')()</script>';
+// The study hosts use different font-weight ranges. Deduplicate identical
+// declarations and keep their original customizations and frozen source.
+const sheets = new Map();
+for (const name of (await readdir('dist')).sort()) {
+  if (!name.endsWith('.html')) continue;
+  const file = 'dist/' + name;
+  const html = await readFile(file, 'utf8');
+  const block = html.match(/<style>\s*((?:@font-face\s*\{[^}]+\}\s*)+)/);
+  if (block && block[1].includes('url(geist.woff2)')) {
+    const css = block[1];
+    if (!sheets.has(css)) {
+      const sheet = 'type-' + sheets.size + '.css';
+      sheets.set(css, sheet);
+      await writeFile('dist/' + sheet, embed(css));
+    }
+    await writeFile(
+      file,
+      html.replace(
+        block[0],
+        '<link rel="stylesheet" href="./' +
+          sheets.get(css) +
+          '">' +
+          decode +
+          '<style>',
+      ),
+    );
+  } else if (html.includes('<main class="book-page ')) {
+    const page = html.replace('</head>', decode + '</head>');
+    await writeFile(
+      file,
+      page.replace(
+        '<!--type-trial-->',
+        () => '<script>' + typeTrial.outputFiles[0].text + '</script>',
+      ),
+    );
+  }
+}

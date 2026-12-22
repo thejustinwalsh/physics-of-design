@@ -1,3 +1,4 @@
+import { loadType } from './fonts';
 // Page and poster structure adapted from Vercel Labs UI SDK docs. See NOTICE.txt.
 import { createRoot } from 'react-dom/client';
 import {
@@ -577,21 +578,23 @@ function App() {
   );
 }
 const root = createRoot(document.querySelector('#root')!);
-root.render(
-  location.pathname.endsWith('/cases.html') ? (
-    <main id="top" {...stylex.props(styles.main)}>
-      <nav className="case-nav">
-        <a href="./">← Design Theory</a>
-        <a href="./evidence.html#direct">Read the study ↗</a>
-      </nav>
-      <Field />
-      <Examples />
-    </main>
-  ) : (
-    <App />
-  ),
-);
-Object.assign(window, {
-  agent: createAgent(),
-  unmountSpatial: () => root.unmount(),
+void loadType(document).then(() => {
+  root.render(
+    location.pathname.endsWith('/cases.html') ? (
+      <main id="top" {...stylex.props(styles.main)}>
+        <nav className="case-nav">
+          <a href="./">← Design Theory</a>
+          <a href="./evidence.html#direct">Read the study ↗</a>
+        </nav>
+        <Field />
+        <Examples />
+      </main>
+    ) : (
+      <App />
+    ),
+  );
+  Object.assign(window, {
+    agent: createAgent(),
+    unmountSpatial: () => root.unmount(),
+  });
 });

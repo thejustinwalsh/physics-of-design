@@ -88,7 +88,13 @@ export const Plate = memo(function Plate({
       (view as Window & { printReport?: Report }).printReport = result;
       onReport?.(result);
     }
+    let lastWidth = view.innerWidth,
+      lastHeight = view.innerHeight;
     const schedule = () => {
+      if (lastWidth === view.innerWidth && lastHeight === view.innerHeight)
+        return;
+      lastWidth = view.innerWidth;
+      lastHeight = view.innerHeight;
       view.cancelAnimationFrame(frame);
       frame = view.requestAnimationFrame(update);
     };
@@ -97,10 +103,9 @@ export const Plate = memo(function Plate({
       fits.current.clear();
       update();
     };
-    // Only the cold mount waits for webfonts. Layout effects for edits commit
-    // the composition, overlay and report before the browser can paint.
-    if (el.dataset.ready) update();
-    else void doc.fonts.ready.then(refresh);
+    // Compose on mount as well as on edits. Waiting for fonts.ready here
+    // would expose the unmeasured poster and trigger a second layout.
+    update();
     doc.fonts.addEventListener('loadingdone', refresh);
     if (viewport === undefined) {
       view.addEventListener('resize', schedule);

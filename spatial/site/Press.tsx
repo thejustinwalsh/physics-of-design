@@ -205,13 +205,19 @@ export function Press({
   const [bounds, setBounds] = useState({ width: 1, height: 1 });
   useLayoutEffect(() => {
     const root = frame.current!;
-    const observer = new ResizeObserver(() => {
-      const box = root.getBoundingClientRect();
-      setBounds({ width: box.width, height: box.height });
-    });
+    const read = () => {
+      const { width, height } = root.getBoundingClientRect();
+      setBounds((prev) =>
+        prev.width === width && prev.height === height
+          ? prev
+          : { width, height },
+      );
+    };
+    read();
+    const observer = new ResizeObserver(read);
     observer.observe(root);
     return () => observer.disconnect();
-  }, []);
+  }, [revision]);
   const preview = useRef<HTMLElement>(null);
   const space = useWidth(preview);
   const scale = Math.min(

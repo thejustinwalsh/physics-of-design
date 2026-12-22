@@ -1,3 +1,4 @@
+import { loadType } from './fonts';
 import { createRoot } from 'react-dom/client';
 import { useState } from 'react';
 import { Plate } from './Plate';
@@ -19,4 +20,6 @@ function Prints() {
   const [edition, set] = useState(initial);
   return <Plate edition={edition} onChange={set} />;
 }
-createRoot(document.querySelector('#root')!).render(<Prints />);
+void loadType(document).then(() =>
+  createRoot(document.querySelector('#root')!).render(<Prints />),
+);

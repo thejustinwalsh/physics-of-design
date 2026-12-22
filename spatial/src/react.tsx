@@ -10,6 +10,18 @@ export function useWidth(ref: Ref) {
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // ResizeObserver's initial delivery can follow the first React paint.
+    // Match its content box even for padded or transformed previews.
+    const css = el.ownerDocument.defaultView!.getComputedStyle(el);
+    const inset =
+      css.boxSizing === 'border-box'
+        ? parseFloat(css.paddingLeft) +
+          parseFloat(css.paddingRight) +
+          parseFloat(css.borderLeftWidth) +
+          parseFloat(css.borderRightWidth)
+        : 0;
+    const initial = parseFloat(css.width) - inset;
+    if (Number.isFinite(initial)) setWidth(Math.max(0, initial));
     const ro = new ResizeObserver(([entry]) =>
       setWidth(entry.contentRect.width),
     );

@@ -1,3 +1,4 @@
+import { loadType } from './fonts';
 import { memo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Plate } from './Plate';
@@ -174,7 +175,10 @@ export const Collection = memo(function Collection() {
               style={{ transform: 'scale(' + scale + ')' }}
               onLoad={(event) => {
                 const doc = event.currentTarget.contentDocument!;
-                load(doc.getElementById('root'));
+                void loadType(doc).then(() => {
+                  const root = doc.getElementById('root');
+                  if (doc.defaultView?.frameElement?.isConnected) load(root);
+                });
               }}
             />
             {mount &&
@@ -237,7 +241,28 @@ export const Collection = memo(function Collection() {
           {report ? (
             <Decision report={report} />
           ) : (
-            <div className="record">Measuring the print…</div>
+            <div
+              className="record"
+              aria-busy="true"
+              aria-label="Measuring the print"
+            >
+              <div className="decision-readout">
+                <b>&nbsp;</b>
+                <span className="pending">&nbsp;</span>
+              </div>
+              <p />
+              <dl>
+                {['Title', 'Tracking', 'Artwork', 'Button contrast'].map(
+                  (label) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>—</dd>
+                    </div>
+                  ),
+                )}
+              </dl>
+              <p className="small-note" />
+            </div>
           )}
         </aside>
       </div>

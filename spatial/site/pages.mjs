@@ -50,7 +50,16 @@ const control = (id, label, min, max, value, step = 1) =>
   label +
   '<output id="' +
   id +
-  '-out"></output><input id="' +
+  '-out">' +
+  value +
+  (id === 'angle' || id === 'hue'
+    ? '°'
+    : id === 'measure'
+      ? '%'
+      : id === 'ratio'
+        ? '×'
+        : ' px') +
+  '</output><input id="' +
   id +
   '" type="range" min="' +
   min +
@@ -114,7 +123,7 @@ function theory() {
       String.raw`s^*=\max\{s\in S:w_s\le W,\;\ell_s\le2\}`,
       '<div class="type-frame"><div id="trial">The secret life of seeds</div></div>' +
         control('measure', 'Available measure', 45, 100, 89) +
-        '<label>Spacing <select id="type-direction"><option>Tight</option><option selected>Balanced</option><option>Spacious</option></select></label><output id="type-note"></output>',
+        '<label>Spacing <select id="type-direction"><option>Tight</option><option selected>Balanced</option><option>Spacious</option></select></label><output id="type-note"></output><!--type-trial-->',
       source.replace('/tree/', '/blob/') + '/src/type.ts',
     ) +
     node(
@@ -455,7 +464,7 @@ async function proof(code) {
         (key, i) =>
           '<article><h3>' +
           (i ? 'With Design Theory' : 'UI SDK alone') +
-          '</h3><div class="panel"><iframe title="' +
+          '</h3><div class="panel"><iframe width="544" height="600" title="' +
           (i ? 'Companion' : 'Baseline') +
           ' panel" src="./' +
           key +

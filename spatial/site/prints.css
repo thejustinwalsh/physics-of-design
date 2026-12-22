@@ -3,6 +3,11 @@
   color: #311628;
   scroll-behavior: auto;
 }
+/* Trial hit tests must not lay out an uncomposed plate underneath.
+   The first layout effect sets the live geometry synchronously. */
+#root > .print-room:not([data-composed]) {
+  display: none;
+}
 .print-room {
   position: relative;
   --pad: 20px;
