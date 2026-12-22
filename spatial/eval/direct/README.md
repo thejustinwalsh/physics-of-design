@@ -32,3 +32,18 @@ sh eval/direct/pair.sh "$study" guided
 node eval/direct/report.mjs "$study"
 node eval/direct/gallery.mjs "$study/report"
 ```
+
+## Replay across five briefs
+
+The public Apps gallery adds a retrospective check across four archived studies. The [pair list](../../site/field-projects.ts) identifies the selected builds, buttons and build stages. A is the baseline from each study. B uses the direct MCP workflow for Signal Press and Quiet Atlas, the explicit skill for Print Workshop and Festival Timetable, and MCP with memory for Night Signal. Both Night Signal arms use UI SDK. The workshop comparison excludes the later repair. Festival has first submissions only.
+
+At scroll origin with reduced motion, test whether the specified button is entirely on screen, enabled, unclipped and hit at its center and four inset corners. Each browser checks ten submissions at six viewport sizes with the original copy. [Recorded measurements](app-replay.json) include engine versions and bundle digests. Chrome and WebKit agreed on all 60 checks per engine. A passed 16 of 30, B passed 22 of 30. Three of the six additional passes came from Print Workshop. The same builds recur across sizes and the assistance varies across studies. Keep visual preference and the original study outcomes separate from this descriptive count.
+
+With the built preview on port 4177 and Chrome and Playwright WebKit installed, run from spatial with a Node version that supports TypeScript stripping.
+
+```sh
+node test/field.mjs
+node eval/direct/compare.mjs
+```
+
+Set SITE to override the preview URL. To intentionally refresh the replay, run the comparison with `--record` against the local build, review the diff and rebuild the site. The original submissions and reports stay untouched.

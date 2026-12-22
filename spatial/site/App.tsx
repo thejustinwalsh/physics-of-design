@@ -545,6 +545,9 @@ function App() {
           <a href="./evidence.html">
             <small>Benchmarks</small>Compare the agents ↗
           </a>
+          <a href="./cases.html">
+            <small>Live apps</small>With and without Design Theory ↗
+          </a>
           <a href="./proof.html">
             <small>Live comparison</small>Run both panels ↗
           </a>
@@ -584,7 +587,7 @@ void loadType(document).then(() => {
       <main id="top" {...stylex.props(styles.main)}>
         <nav className="case-nav">
           <a href="./">← Design Theory</a>
-          <a href="./evidence.html#direct">Read the study ↗</a>
+          <a href="./evidence.html">All studies ↗</a>
         </nav>
         <Field />
         <Examples />

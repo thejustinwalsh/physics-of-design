@@ -76,3 +76,11 @@ At fixed viewport, title setting and priority, keep each flower button under the
 The MCP plan for `night-garden-prints` restored the existing type and layout handoff. The browser measures the maximum caption height over all editions for each title width, size limit and length setting. The shared arrangement result separates geometric fit from verified reach. A blocked action fails the reach check while a transient obstruction leaves the flower picker in place.
 
 In the 1440 × 900 preview, a deliberately obstructed first hit test reproduced a switch from Facing to Triptych on selection. Dahlia moved from x=492 to x=1,237 CSS pixels. The fixed preview kept x=1,237 throughout. At 390 × 844 the previous selection reset a 118px scroll offset. The fixed preview preserved that offset. Run `node test/print-selection.mjs` against the built preview to check each thumbnail in screen coordinates through pointer, touch and keyboard selection.
+
+## Compare the apps
+
+Give visitors both independent Sol builds for each app at the same stage, width and brief. Show the actual React submissions without and with Design Theory and let visitors try the task, compare first passes and revisions, and make their own judgment. Keep labels, targets and the page stable when switching. Keep the two app states independent. Preserve the original study and Night Garden.
+
+The gallery now covers five briefs. Hold the creative model and requested task fixed within each pair. Preserve the original training aids and feedback conditions in the study notes. Show one shared browser check across all pairs, keep the original outcomes available and leave visual preference to the reader.
+
+The Design Theory plan for `night-garden-app-comparison` explored 125 combinations. A 360px minimum pane did not fit narrow phones. At 280px, 75 configurations passed the planning constraints. The selected handoff (`dt:2f9da7579438b5f386b079ea`) suggested a 24px gap and one column at 320 and 390px. The authored gallery uses the narrow column for two mounted versions with an A/B switch. Larger layouts put both apps side by side with the controls above or beside them. A sticky switch intercepted a tap in WebKit, so the switch stays in normal flow. No new agent builds or machine aesthetic judgments were used in this replay.

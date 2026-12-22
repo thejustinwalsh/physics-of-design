@@ -1,3 +1,4 @@
+import { fieldResults } from './site/field-results.mjs';
 import { coverPlans, printPlan } from './site/cover-plans.mjs';
 import { staticExamples } from './site/static.mjs';
 import { build } from 'esbuild';
@@ -89,6 +90,7 @@ const bundle = await build({
   minify: true,
   jsx: 'automatic',
   define: {
+    __FIELD_RESULTS__: JSON.stringify(await fieldResults()),
     __PRINT_PLAN__: JSON.stringify(await printPlan()),
     __SAMPLES__: JSON.stringify(samples),
     __COVER_PLANS__: JSON.stringify(await coverPlans()),

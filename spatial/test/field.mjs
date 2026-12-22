@@ -1,6 +1,61 @@
 import { chromium, webkit } from 'playwright';
 import assert from 'node:assert/strict';
+import { projects, devices, viewports } from '../site/field-projects.ts';
+import { readFileSync } from 'node:fs';
 const url = process.env.SITE ?? 'http://127.0.0.1:4177/';
+const results = JSON.parse(readFileSync('eval/direct/app-replay.json'));
+async function exercise(f, id, index) {
+  const get = (name) => f.getByRole('button', { name, exact: true });
+  if (id === 'signal') {
+    await get('Studio').tap();
+    await get('Reserve pass').press('Enter');
+    await f
+      .getByText(/Reserved.*Studio/i)
+      .first()
+      .waitFor();
+    assert.match(await f.locator('body').innerText(), /45/);
+  } else if (id === 'drift') {
+    await get('Fjord').tap();
+    await f.getByRole('button', { name: /^Play / }).click();
+    await f.getByRole('button', { name: /^Pause / }).click();
+    await f.locator('textarea').click();
+    await f.locator('textarea').fill('Fjord ' + index);
+    await get('Save field note').press('Enter');
+    await f
+      .getByText(/Saved.*Fjord/i)
+      .first()
+      .waitFor();
+  } else if (id === 'workshop') {
+    const slider = f.getByTestId('offset');
+    await slider.press('ArrowRight');
+    assert.equal(await slider.inputValue(), '51');
+    await f.getByTestId('book-b').tap();
+    assert.match(await f.getByTestId('confirmation').innerText(), /12:30/);
+    await f.getByTestId('back').tap();
+  } else if (id === 'orbit') {
+    await f.getByTestId('nav-atlas').tap();
+    await f.getByLabel('Search sky').fill('Orion');
+    await f.getByTestId('pick-b').press('Enter');
+    const save = f.getByTestId('screen-object').getByTestId('primary');
+    await save.press('Enter');
+    await f.locator('[data-testid="primary"][aria-pressed="true"]').waitFor();
+    await f.getByTestId('nav-saved').tap();
+    assert.match(await f.getByTestId('screen-saved').innerText(), /orion/i);
+    await f.getByTestId('nav-session').tap();
+    await f.getByTestId('screen-session').getByTestId('primary').press('Enter');
+    await f.getByTestId('confirmed').waitFor();
+  } else {
+    await f.getByTestId('search').fill('Soft Circuit');
+    await f.getByTestId('pick-s2').tap();
+    assert.match(await f.getByTestId('feature').innerText(), /soft circuit/i);
+    await f.getByTestId('save-s2').click();
+    await f.getByTestId('saved').click();
+    assert.equal(
+      await f.getByTestId('save-s2').getAttribute('aria-pressed'),
+      'true',
+    );
+  }
+}
 for (const engine of process.env.CHROMIUM_ONLY
   ? [chromium]
   : [chromium, webkit]) {
@@ -8,74 +63,145 @@ for (const engine of process.env.CHROMIUM_ONLY
     engine === chromium ? { channel: 'chrome' } : {},
   );
   try {
-    for (const width of [320, 390, 820, 1440]) {
+    for (const width of [390, 1440, 320, 820]) {
       const p = await browser.newPage({
         viewport: { width, height: 915 },
         hasTouch: true,
         reducedMotion: width === 320 ? 'reduce' : 'no-preference',
       });
+      p.setDefaultTimeout(7000);
       const errors = [];
       p.on('pageerror', (e) => errors.push(e.message));
-      p.setDefaultTimeout(8000);
       await p.goto(new URL('cases.html', url).href);
-      await p.locator('#field').scrollIntoViewIfNeeded();
-      assert.equal(await p.locator('blockquote,.agent-line').count(), 0);
-
-      for (const [project, choice, action] of [
-        ['Signal Press', 'Studio', 'Reserve pass'],
-        ['Quiet Atlas', 'Fjord', 'Save field note'],
-      ]) {
-        if (project === 'Quiet Atlas')
-          await p.getByRole('radio', { name: project, exact: true }).tap();
-        for (const [i, stage] of ['First pass', 'Revised'].entries()) {
-          const frame = p.locator(
-            'iframe[title="' + project + ' ' + stage + '"]',
+      const radio = (name) => p.getByRole('radio', { name, exact: true });
+      const panes = p.locator('.field-pane');
+      const mobile = width <= 710;
+      const show = async (index) => {
+        if (!mobile) return;
+        const toggle = radio(index ? 'B · With' : 'A · Without');
+        await toggle.tap();
+        assert.equal(await panes.nth(index).isVisible(), true);
+        assert.equal(await panes.nth(1 - index).isVisible(), false);
+      };
+      let pairs = 0;
+      for (const project of projects) {
+        await p.locator('.field-select select').selectOption(project.id);
+        const stages = project.first
+          ? [project.final, project.first]
+          : [project.final];
+        for (const pair of stages) {
+          if (project.first)
+            await radio(
+              pair === project.first ? 'First pass' : 'Revised',
+            ).tap();
+          for (const [index, slug] of pair.entries()) {
+            await show(index);
+            const pane = panes.nth(index);
+            const src = './' + slug + '.html';
+            assert.equal(await pane.locator('a').getAttribute('href'), src);
+            assert.equal(await pane.locator('iframe').getAttribute('src'), src);
+            const f = pane.locator('iframe').contentFrame();
+            const button = f.locator(project.selector);
+            await button.waitFor();
+            await button.evaluate(() => document.fonts.ready);
+            const check = async () => {
+              await p.waitForFunction(
+                ({ index, selector }) => {
+                  const pane = document.querySelectorAll('.field-pane')[index],
+                    win = pane.querySelector('iframe').contentWindow;
+                  const el = win.document.querySelector(selector);
+                  return (
+                    el &&
+                    Number(pane.querySelector('output').dataset.slack) ===
+                      Math.round(
+                        win.innerHeight -
+                          el.getBoundingClientRect().bottom -
+                          win.scrollY,
+                      )
+                  );
+                },
+                { index, selector: project.selector },
+              );
+            };
+            await check();
+            if (width === 390 || width === 1440) {
+              console.log(engine.name(), width, slug);
+              await pane
+                .locator('iframe')
+                .evaluate((el) =>
+                  el.scrollIntoView({ behavior: 'instant', block: 'center' }),
+                );
+              await exercise(f, project.id, index);
+              await check();
+            }
+          }
+          if (mobile) {
+            const rect = await panes.nth(1).locator('iframe').boundingBox();
+            await show(0);
+            const next = await panes.nth(0).locator('iframe').boundingBox();
+            assert.equal(rect.width, next.width);
+            assert.equal(rect.height, next.height);
+            if (project.id === 'drift' && width === 390)
+              assert.equal(
+                await panes
+                  .first()
+                  .locator('iframe')
+                  .contentFrame()
+                  .locator('textarea')
+                  .inputValue(),
+                'Fjord 0',
+              );
+          }
+          if (width === 820 || width === 320) {
+            for (const i of [1, 2, 0]) {
+              await radio(devices[i]).tap();
+              await p.waitForFunction(
+                ([w, h]) =>
+                  [...document.querySelectorAll('.field-window iframe')].every(
+                    (f) =>
+                      f.contentWindow.innerWidth === w &&
+                      f.contentWindow.innerHeight === h,
+                  ),
+                viewports[i],
+              );
+            }
+          }
+          assert.equal(
+            await p.evaluate(
+              () => document.documentElement.scrollWidth - innerWidth,
+            ),
+            0,
           );
-          await frame.scrollIntoViewIfNeeded();
-          const f = frame.contentFrame();
-          const btn = f.getByRole('button', { name: action, exact: true });
-          await btn.waitFor();
-          await btn.evaluate(() => document.fonts.ready);
-          const actual = () =>
-            btn.evaluate((n) =>
-              Math.round(
-                innerHeight - n.getBoundingClientRect().bottom - scrollY,
-              ),
-            );
-          const reading = p.locator('.field-pane output').nth(i);
-          const wait = async () => {
-            const slack = await actual();
-            await p.waitForFunction(
-              ({ i, slack }) =>
-                Number(
-                  document.querySelectorAll('.field-pane output')[i].dataset
-                    .slack,
-                ) === slack,
-              { i, slack },
-            );
-            return slack;
-          };
-          const initial = await wait();
-          assert.equal(initial > 0, !!i, project + ' ' + stage + ' ' + initial);
-          await f.getByRole('button', { name: choice, exact: true }).tap();
-          await btn.press('Enter');
-          await f
-            .getByText(project === 'Signal Press' ? /reserved/i : /saved/i)
-            .first()
-            .waitFor();
-          await wait();
-          assert.ok(await reading.innerText());
+          pairs++;
         }
-        assert.equal(
-          await p.evaluate(
-            () => document.documentElement.scrollWidth - innerWidth,
-          ),
-          0,
+      }
+      assert.equal(pairs, 8);
+      const stats = p.locator('.reach-strip');
+      assert.equal(await stats.count(), 10);
+      for (const [i, slug] of projects.flatMap((p) => p.final).entries()) {
+        const hits = results
+          .find((r) => r.slug === slug && r.engine === engine.name())
+          .rows.map((r) => r.pass);
+        assert.deepEqual(
+          await stats
+            .nth(i)
+            .locator('i')
+            .evaluateAll((ns) => ns.map((n) => n.dataset.hit === 'true')),
+          hits,
         );
       }
+      await p.locator('.field-original summary').click();
+      assert.equal(await p.locator('.field-original [role=cell]').count(), 10);
+      if (width === 390) {
+        const keys = await p.evaluate(() =>
+          Object.keys(localStorage).filter((k) => k.startsWith('case-')),
+        );
+        assert.equal(keys.length, 8);
+      }
       await p.evaluate(() => window.unmountSpatial());
+      assert.equal(await p.locator('iframe').count(), 0);
       assert.deepEqual(errors, []);
-      console.log(engine.name(), width, 'two live comparisons passed');
+      console.log(engine.name(), width, pairs, 'live pairs passed');
       await p.close();
     }
   } finally {

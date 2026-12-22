@@ -604,33 +604,33 @@ export function Examples() {
         <a href="./evidence.html#orbit">Agent comparisons ↗</a>
       </div>
       <h2>
-        More <em>live builds.</em>
+        More <em>comparisons.</em>
       </h2>
       <div className="example-row">
         {[
           [
             'orbit-io',
-            'orbit-io-revision-final',
+            'orbit',
             'Night Signal',
             'Search the night sky and plan a session.',
-            'Agent build · saved design decisions',
+            'UI SDK · MCP + memory',
           ],
           [
             'press-cobalt',
-            'press-cobalt-repair',
+            'workshop',
             'Print workshop',
             'Choose a workshop and reserve a seat.',
-            'Layout repair · responsive actions',
+            'React · SDK + skill',
           ],
           [
             'signal-glass',
-            'signal-glass',
+            'festival',
             'Festival timetable',
             'Browse sets and build a personal schedule.',
-            'Agent build · color contrast',
+            'React · SDK + skill',
           ],
         ].map(([image, link, name, copy, tag]) => (
-          <a key={link} href={'./' + link + '.html'}>
+          <a key={link} href={'./cases.html?app=' + link}>
             <div>
               <img src={'./' + image + '.png'} alt="" loading="lazy" />
             </div>

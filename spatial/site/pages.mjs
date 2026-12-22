@@ -268,7 +268,7 @@ async function evidence() {
         );
       })
       .join('') +
-    '<p>Both builders passed the interaction checks. The agent with MCP made 16 calls. Six failed, including both initial layout requests. It used contrast checks before coding and spacing projections during revision. The two projects give us specific repairs to inspect. A wider comparison needs more independent builds.</p><p><a href="./cases.html">Try both revisions ↗</a> · <a href="' +
+    '<p>Both builders passed the interaction checks. The agent with MCP made 16 calls. Six failed, including both initial layout requests. It used contrast checks before coding and spacing projections during revision. The two projects give us specific repairs to inspect. A wider comparison needs more independent builds.</p><p><a href="./cases.html">Compare with and without Design Theory ↗</a> · <a href="' +
     source +
     '/eval/direct">Inspect the study and usage ↗</a></p></section>';
 
