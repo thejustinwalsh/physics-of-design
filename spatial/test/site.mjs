@@ -152,16 +152,47 @@ for (const engine of process.env.CHROMIUM_ONLY
           ) < 0.15,
         );
       }
-      const plateau = await page.locator('.prints').evaluate((el) => ({
-        width: el.getBoundingClientRect().width,
-        count: new Set(
-          Array.from(el.children, (x) => x.getBoundingClientRect().left),
-        ).size,
-      }));
+      assert.equal(await page.locator('.decision-readout output').count(), 6);
+      const order = page.locator('.order');
+      const measure = () =>
+        order.evaluate((el) => ({
+          min: Number(el.dataset.min),
+          mode: el.dataset.mode,
+          width: el.clientWidth,
+          overflow: el.scrollWidth - el.clientWidth,
+        }));
+      await page.locator('.p0').getByRole('slider').press('End');
+      const plateau = await measure();
+      assert.equal(plateau.mode, 'inline');
+      assert.equal(await page.locator('#field,#examples').count(), 0);
+      const testEdge = page.locator('.test-edge button');
+      await testEdge.click();
+      const below = await measure();
+      assert.equal(below.mode, 'split');
+      assert.equal(below.width, plateau.min - 1);
+      await testEdge.click();
+      const edge = await measure();
+      assert.equal(edge.mode, 'inline');
+      assert.equal(edge.width, plateau.min);
+      assert.equal(edge.overflow, 0);
+      await page.getByRole('button', { name: 'Try longer' }).click();
+      const next = await measure();
+      assert.ok(next.min > plateau.min + 80);
+      assert.equal(next.mode, next.width >= next.min ? 'inline' : 'split');
+      assert.equal(next.overflow, 0);
+      await page.getByLabel('Flower name').fill('W'.repeat(28));
+      await page.locator('.p0').getByRole('slider').press('Home');
+      assert.equal((await measure()).mode, 'split');
+      const bounds = await order.boundingBox();
+      const controls = await page.locator('.p0 .tray').boundingBox();
+      assert.ok(bounds.y + bounds.height + 27 <= controls.y);
+      assert.equal((await measure()).overflow, 0);
+      await order.getByRole('button').click();
       assert.equal(
-        plateau.count,
-        plateau.width >= 402 ? 3 : plateau.width >= 264 ? 2 : 1,
+        await order.getByRole('button').getAttribute('aria-pressed'),
+        'true',
       );
+      await check();
       await page.evaluate(() => window.unmountSpatial());
       await page.setViewportSize({ width: width + 8, height: 700 });
       assert.equal(await page.locator('#root *').count(), 0);
@@ -173,6 +204,9 @@ for (const engine of process.env.CHROMIUM_ONLY
         reducedMotion,
         ...result,
         plateau,
+        below,
+        edge,
+        next,
       });
       await page.close();
     } finally {

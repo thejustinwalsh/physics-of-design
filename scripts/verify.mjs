@@ -24,7 +24,6 @@ const steps = [
       'test/commands.integration.ts',
       'test/app.integration.ts',
       'test/context.integration.ts',
-      'test/selector-transport.integration.ts',
       'test/typography-editor.integration.ts',
       'scripts/evidence-policy.test.mjs',
     ],
@@ -89,14 +88,6 @@ if (all) {
       ['npx', 'tsx', '--test', 'test/native.integration.ts'],
       { DESIGN_NATIVE_PLATFORM: 'native-android' },
     ],
-    [
-      'selector',
-      ['node', 'scripts/selector-smoke.mjs'],
-      {
-        DESIGN_SEMIF_BIN:
-          process.env.DESIGN_SEMIF_BIN ?? './scripts/semif-local.sh',
-      },
-    ],
   );
   for (const platform of ['web', 'native-ios', 'native-android'])
     steps.push([
@@ -111,7 +102,7 @@ const saveSummary = () =>
     `${directory}/summary.json`,
     JSON.stringify(
       {
-        verificationVersion: 4,
+        verificationVersion: 5,
         scope: all ? 'full' : 'headless',
         completedAt: new Date().toISOString(),
         complete: results.length === steps.length,

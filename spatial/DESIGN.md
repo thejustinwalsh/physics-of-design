@@ -41,3 +41,14 @@ Keep the botanical controls and UI SDK keyboard and agent behavior. Support a co
 
 ## Whole product walkthrough
 Show developers how a coding agent uses Design Theory from a concrete botanical publication brief through layout, typography, color and motion. Put the working artifact beside the brief and make a revision visibly reuse earlier decisions. Separate real recorded MCP work from live browser measurements and local memory. Keep touch, keyboard, reduced motion, reflow and export intact.
+
+## Direct math tools
+Keep the botanical walkthrough, organic motion and accessible controls. Show a developer how Design Theory gives a creative agent actual measurements, alternative calculations and verified fixes, and how CSS carries those decisions into a real project. Keep the measurements and the scored studies auditable.
+
+## Live product examples
+
+Keep Night Garden, its motion and the responsive print layout. Remove scripted dialogue. Give developers the real ticket and listening apps, first and revised, with action geometry read from the active 360 × 740 frames. Explain the input, calculation and output at the point of interaction. Separate model art direction, measured results and CSS implementation. Preserve the original study sources.
+
+## Night Garden revision
+
+Keep the botanical cover and its controls. Move the yellow ticket comparison to a dedicated study page. Show why measuring a real label matters by changing an order at the exact width where its price and button would stop fitting. Keep feedback stable under a finger. Motion follows the change in measured state and respects reduced motion. Treat the chosen flower names and visual treatment as art direction.

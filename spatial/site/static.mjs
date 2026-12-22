@@ -4,7 +4,13 @@ import { codeToTokens } from '@pierre/highlights';
 import { Marked } from 'marked';
 import { folio, runs } from './syntax.mjs';
 
-const labels = { sh: 'Shell', ts: 'TypeScript', tsx: 'TSX', css: 'CSS' };
+const labels = {
+  json: 'JSON',
+  sh: 'Shell',
+  ts: 'TypeScript',
+  tsx: 'TSX',
+  css: 'CSS',
+};
 export function tokenize({ lang, source }) {
   if (!labels[lang]) throw Error('Unsupported sample language ' + lang);
   return {

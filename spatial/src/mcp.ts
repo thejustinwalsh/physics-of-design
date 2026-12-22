@@ -18,21 +18,12 @@ import { drawing, type Slice } from './drawing.js';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve, join } from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
-import type { RequestHandlerExtra } from '@modelcontextprotocol/sdk/shared/protocol.js';
-import type {
-  ServerRequest,
-  ServerNotification,
-} from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import {
   workflow,
-  memoryStore,
-  digest,
-  explore,
-  type Selection,
-  type Plan,
   tools,
   receipt,
+  type Plan,
   type Tool,
   type Store,
   type Adapter,
@@ -113,110 +104,78 @@ function browser(): Adapter | undefined {
   };
 }
 const adapter = browser();
-const store =
-  path && path !== ':memory:' ? disk(resolve(root, path)) : memoryStore();
-const run = workflow(store, adapter);
-const creative = process.env.DT_SYSTEM_ONE
-  ? await import(pathToFileURL(resolve(root, process.env.DT_SYSTEM_ONE)).href)
+const run = workflow(
+  path && path !== ':memory:' ? disk(resolve(root, path)) : undefined,
+  adapter,
+);
+const fitter = process.env.DT_FIT
+  ? await import(pathToFileURL(resolve(root, process.env.DT_FIT)).href)
   : undefined;
-const withContent = tools.design_explore.schema.extend({
-  reconsider: z.boolean().optional(),
-  content: z
-    .object({
-      heading: z.string().trim().min(1).max(240),
-      copy: z.string().trim().min(1).max(1200),
-      action: z.string().trim().min(1).max(120),
-      heights: z.array(z.number().positive().max(10000)).max(32).optional(),
-    })
-    .strict()
-    .optional(),
+const fitSpec = z
+  .object({
+    text: z.string().trim().min(1).max(240),
+    face: z.enum(['Geist', 'News']),
+    widths: z.array(z.number().positive().max(8192)).min(1).max(10),
+    min: z.number().int().min(8).max(240),
+    max: z.number().int().min(8).max(240),
+    lines: z.number().int().min(1).max(12),
+    maxHeight: z.number().positive().optional(),
+  })
+  .strict();
+const mathSpec = z
+  .object({
+    topic: z
+      .enum([
+        'intervals',
+        'motion',
+        'crop',
+        'light',
+        'material',
+        'component',
+        'platform',
+        'layout',
+        'composition',
+        'pressure',
+        'prose',
+        'palette',
+      ])
+      .optional(),
+    input: z.record(z.string(), z.unknown()).optional(),
+    receipt: z
+      .string()
+      .regex(/^pod:\d+$/)
+      .optional(),
+    pointer: z.string().max(256).optional(),
+  })
+  .strict();
+const exploration = tools.design_explore.schema.extend({
+  math: mathSpec.optional(),
+  ...(fitter ? { fit: fitSpec.optional() } : {}),
 });
-async function select(
-  raw: unknown,
-  signal: AbortSignal,
-  progress: (message: string) => void,
-) {
-  const { ref, content, change, arrangements, reconsider } =
-    withContent.parse(raw);
-  if (!content) return run('design_explore', raw);
-  if (!creative || arrangements || change)
-    throw Error(
-      'Use a configured selector and a separate design_plan for changes',
+async function explore(args: unknown, signal: AbortSignal) {
+  const parsed = exploration.parse(args);
+  if (!parsed.math && !('fit' in parsed)) return run('design_explore', args);
+  const plan = run('design_inspect', {
+    ref: parsed.ref,
+    section: 'plan',
+  }) as Plan;
+  if (Object.keys(parsed).length !== 2)
+    throw Error('Use math or fit alone with ref');
+  if (parsed.math) {
+    const { calculate } = await import(
+      new URL('./math.js', import.meta.url).href
     );
-  const plan = run('design_inspect', { ref, section: 'plan' }) as Plan;
-  const prev = store.get(ref)!;
-  const grid = explore(plan);
-  if (!grid.viable)
-    throw Error('No viable grid. Reduce column or title and retry.');
-  if (content.heights && content.heights.length !== plan.widths.length)
-    throw Error('One height per width required');
-  let rejected: string[] = [];
-  if (reconsider) {
-    const gate = run('design_verify', { ref }) as { pass: boolean };
-    const issues = run('design_inspect', {
-      ref,
-      section: 'failures',
-      limit: 24,
-    }) as { failed?: string[] }[];
-    if (
-      gate.pass ||
-      !prev.selection ||
-      digest(content) !== digest(prev.selection.evidence.content) ||
-      !issues.some((x) =>
-        x.failed?.some((k) => ['fit', 'overflow', 'reach'].includes(k)),
-      )
-    )
-      throw Error(
-        'Reconsider requires matching content and a measured geometry failure',
-      );
-    rejected = prev.selection.decisions
-      .filter((d) => d.stage === 'composition')
-      .map((d) => d.selected);
-    if (!rejected.length) throw Error('No previous composition');
-    rejected.push(...(prev.selection.evidence.excluded ?? []));
+    return calculate(parsed.math);
   }
-  const selection: Selection = await creative.choose({
-    plan,
-    content,
-    grid: grid.alternatives,
-    signal,
-    progress,
-    rejected,
-  });
-  if (
-    !selection.palette.pass ||
-    !selection.evidence.viable ||
-    !selection.decisions.length ||
-    selection.decisions.some(
-      (d) => d.stage === 'composition' && rejected.includes(d.selected),
-    )
-  )
-    throw Error('Infeasible selection');
-  signal.throwIfAborted();
-  const next = {
-    plan,
-    surface: prev.surface,
-    parent: ref,
-    palette: selection.palette,
-    selection,
-  };
-  const key = 'dt:' + digest(next).slice(0, 24);
-  store.put(key, next);
-  if (
-    prev.surface &&
-    store.latest(prev.surface) === (prev.measurement ? prev.parent : ref)
-  )
-    store.remember(prev.surface, key);
-  return {
-    ref: key,
-    selected: true,
-    handoff: selection.handoff,
-    proof: {
-      tested: selection.evidence.tested,
-      viable: selection.evidence.viable,
+  const fit = fitSpec.parse('fit' in parsed ? parsed.fit : null);
+  if (fit.min > fit.max) throw Error('Use min <= max');
+  return fitter.fit(
+    {
+      ...fit,
+      rhythm: { weight: fit.face === 'News' ? 430 : 500, ...plan.type },
     },
-    decisions: selection.decisions.map((d) => [d.stage, d.selected, d.source]),
-  };
+    signal,
+  );
 }
 const runner = process.env.DT_CAPTURE;
 let active = false;
@@ -269,9 +228,6 @@ const server = new McpServer(
   {
     instructions:
       'For UI creation, redesign, responsive layout, color or typography, start design_plan with a stable surface. Use design_explore unless a handoff was restored. Skip unrelated tasks.' +
-      (creative
-        ? ' For new or changed copy, supply content to design_explore for System One. Inspect decisions or proof on demand.'
-        : '') +
       (!adapter
         ? ' Browser adapter absent. Check the rendered UI independently.'
         : ' Measure before verification.'),
@@ -331,32 +287,19 @@ for (const name of Object.keys(tools) as Tool[]) {
     name,
     {
       description:
-        creative && name === 'design_explore'
-          ? 'Supply ref and content (heading, copy, action, optional heights aligned to widths) for System One composition, type, color and motion. Use reconsider with a failed measurement ref to exclude its layout.'
+        name === 'design_explore'
+          ? spec.description +
+            ' Or math.topic for one schema, then math.input. Read details via math.receipt + pointer.' +
+            (fitter ? ' Or fit text in Chrome at content widths.' : '')
           : !adapter && (name === 'design_measure' || name === 'design_verify')
             ? 'Unavailable without DT_BROWSER. Use independent browser checks.'
             : name === 'design_measure' && runner
               ? 'Run the host-configured browser capture for first or final and return fresh exceptions by ref.'
               : spec.description,
-      inputSchema:
-        creative && name === 'design_explore' ? withContent : spec.schema,
+      inputSchema: name === 'design_explore' ? exploration : spec.schema,
       annotations: { openWorldHint: false, destructiveHint: false },
     },
-    async (
-      args: unknown,
-      extra: RequestHandlerExtra<ServerRequest, ServerNotification>,
-    ) => {
-      let n = 0;
-      const progress = (message: string) => {
-        const progressToken = extra._meta?.progressToken;
-        if (progressToken !== undefined)
-          void extra
-            .sendNotification({
-              method: 'notifications/progress',
-              params: { progressToken, progress: ++n, message },
-            })
-            .catch(() => {});
-      };
+    async (args: unknown, extra: { signal: AbortSignal }) => {
       try {
         if (runner && name === 'design_measure')
           await capture(args, extra.signal);
@@ -375,7 +318,7 @@ for (const name of Object.keys(tools) as Tool[]) {
                           : 'receipts',
                     }
                   : name === 'design_explore'
-                    ? await select(args, extra.signal, progress)
+                    ? await explore(args, extra.signal)
                     : run(name, args),
               ),
             },

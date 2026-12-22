@@ -207,11 +207,11 @@ export async function pages(markdown, samples) {
     intro(
       'III / Field guide',
       'From a seed to<br><em>shipped CSS.</em>',
-      'Design Theory is the toolkit. MCP connects your agent to it. Memory keeps the decisions for your next session.',
+      'Connect your coding agent through MCP. Give it real copy, a brand color and the screens to check. Save the decisions with your code.',
     ) +
       '<article class="manual guide-body"><h2>01 / Install locally</h2><p>Start in your project root. <a href="./design-theory-spatial-0.1.0.tgz" download>Download the package</a> into your project directory, then run this command. The second command configures Codex for this project and adds the skill. Skip it if you only want the SDK. In a React 19.2 app you can also use the hooks. Try the <a href="./night-signal.html">plain React demo</a> with no UI SDK installed.</p>' +
       (await code(samples.install)) +
-      '<h2>02 / Give the agent a brief</h2><blockquote>Build a seed catalogue for a botanical garden. Use poppy and meadow greens. Keep the label legible on light and dark surfaces. Test long names at 320, 543, 544 and 768 px. Show me the measurements.</blockquote><p>Open a new Codex session in the trusted project and give it the brief above. Look for design_plan and design_explore in the tool trace. Ask for a violet accent next. The same surface can recover its layout without a new search. See the <a href="./agent.txt">skill</a> and <a href="./docs.html">setup checks</a>.</p><p>For a standalone CSS export, run these commands. A phrase uses a local dictionary or a stable fallback. A CSS color gives direct control.</p>' +
+      '<h2>02 / Start with the real screen</h2><p>Open a new Codex session in your project. Identify the screen, its primary action and a piece of real content that often breaks. Include your brand color and the narrowest screen you support. The agent uses design_plan to name the surface and design_explore to calculate options. After a color change, it can recover the same layout by name. See the <a href="./agent.txt">skill</a> and <a href="./docs.html">setup checks</a>.</p><p>For a standalone CSS export, run these commands. A phrase uses a local dictionary or a stable fallback. A CSS color gives direct control.</p>' +
       (await code({
         lang: 'sh',
         source:
@@ -223,9 +223,9 @@ export async function pages(markdown, samples) {
         source:
           '.study {\n  background: var(--dt-surface);\n  color: var(--dt-text);\n}\n.study button {\n  background: var(--dt-action);\n  color: var(--dt-on-action);\n}\n.study button:focus-visible {\n  outline: 3px solid var(--dt-focus);\n  outline-offset: 4px;\n}',
       })) +
-      '<h2>03 / Measure what changes</h2><p>A fixed breakpoint can live in a CSS container query. For changing titles, choose tight, balanced or spacious. The React hook tries each size with its own letter spacing, line height and weight. Apply the resulting styles to the title, paragraph and gap. Keep the heading width independent of the text size.</p>' +
+      '<h2>03 / Measure what changes</h2><p>Use CSS container queries for known breakpoints. Ask the agent to measure where the content stops fitting. For changing titles, choose tight, balanced or spacious. The React hook tries each size with its own letter spacing, line height and weight. Apply the resulting styles to the title, paragraph and gap. Keep the heading width independent of the text size.</p>' +
       (await code(samples.type)) +
-      '<h2>04 / Verify the handoff</h2><p>Recheck overflow, the Save switch and contrast after changing text and width. Pass current measurements to the gate. A stale or missing result blocks acceptance. The <a href="./proof.html">proof page</a> lets you run the two original panels side by side.</p>' +
+      '<h2>04 / Check the primary action</h2><p>Ask the agent to measure the bottom of the button on a short phone. If it ends at 774 px on a 740 px screen, recover 34 px. Give the agent the padding and gaps it can change, with a minimum for each. It can calculate a set of reductions, apply them in CSS and measure again. When the gaps cannot cover the difference, move the artwork after the action.</p><h2>05 / Verify the handoff</h2><p>Recheck overflow, the Save switch and contrast after changing text and width. Pass current measurements to the gate. A stale or missing result blocks acceptance. The <a href="./proof.html">proof page</a> lets you run the two original panels side by side.</p>' +
       (await code(samples.verify)) +
       '</article>' +
       link('docs', 'Browse all entry points'),
@@ -236,6 +236,33 @@ export async function pages(markdown, samples) {
 }
 
 async function evidence() {
+  const { totals } = JSON.parse(
+    await readFile('eval/direct/results/run.json', 'utf8'),
+  );
+  const number = (x) => x.toLocaleString('en-US');
+  const direct =
+    '<section class="reading" id="direct"><h2>Can you reach the button?</h2><p>Sol built Signal Press and Quiet Atlas twice from scratch, once alone and once with Design Theory. Both builders saw their own screenshots and browser measurements before one revision. We checked the main action at five sizes per app, including two unseen layouts with longer titles.</p>' +
+    ['bare', 'guided']
+      .map((arm) => {
+        const get = (stage) =>
+          totals.find((t) => t.arm === arm && t.stage === stage);
+        return (
+          '<p><strong>' +
+          (arm === 'bare' ? 'Sol alone' : 'Sol with MCP') +
+          '</strong> · ' +
+          get('first').visible +
+          ' of 10 actions fully in view on the first pass, ' +
+          get('final').visible +
+          ' of 10 after revision. ' +
+          number(get('both').lessCache) +
+          ' tokens excluding cached input.</p>'
+        );
+      })
+      .join('') +
+    '<p>Both builders passed the interaction checks. The agent with MCP made 16 calls. Six failed, including both initial layout requests. It used contrast checks before coding and spacing projections during revision. The two projects give us specific repairs to inspect. A wider comparison needs more independent builds.</p><p><a href="./cases.html">Try both revisions ↗</a> · <a href="' +
+    source +
+    '/eval/direct">Inspect the study and usage ↗</a></p></section>';
+
   const runs = await Promise.all(
     ['first', 'results'].map(async (file) =>
       JSON.parse(await readFile('eval/' + file + '.json')),
@@ -345,7 +372,8 @@ async function evidence() {
   );
   return (
     title +
-    '<a class="study-jump" href="#orbit">New · Four night sky apps ↓</a> <br><a class="study-jump" href="#press">Study 04 · A print workshop in three editions ↓</a> <br><a class="study-jump" href="#signal">Study 03 · Three live festival timetables ↓</a> <br><a class="study-jump" href="#skill">Study 02 · Does the skill help? ↓</a>' +
+    '<a class="study-jump" href="#direct">New · Two apps with direct MCP access ↓</a> <br><a class="study-jump" href="#orbit">Four night sky apps ↓</a> <br><a class="study-jump" href="#press">Study 04 · A print workshop in three editions ↓</a> <br><a class="study-jump" href="#signal">Study 03 · Three live festival timetables ↓</a> <br><a class="study-jump" href="#skill">Study 02 · Does the skill help? ↓</a>' +
+    direct +
     '<section class="garden" id="fits"><div class="flowers">' +
     chart('UI SDK alone', first, 'base') +
     chart('With Design Theory', plus, 'plus') +

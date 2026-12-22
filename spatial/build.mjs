@@ -4,7 +4,13 @@ import { build } from 'esbuild';
 import { transformAsync } from '@babel/core';
 import stylex from '@stylexjs/babel-plugin';
 import { execFileSync } from 'node:child_process';
-import { copyFile, readFile, mkdir, writeFile } from 'node:fs/promises';
+import {
+  appendFile,
+  copyFile,
+  readFile,
+  mkdir,
+  writeFile,
+} from 'node:fs/promises';
 import path from 'node:path';
 await mkdir('dist', { recursive: true });
 for (const [file, as] of [
@@ -119,3 +125,23 @@ for (const arm of ['base', 'plus'])
       '</title><style>body{margin:0}</style><div id="root"></div><script type="module" src="./panel.js"></script></html>',
   );
 await import('./examples/react/build.mjs');
+await import('./site/field-build.mjs');
+await copyFile('dist/index.html', 'dist/cases.html');
+// Sample the same damped motion available through design_explore at build time.
+const { sampleMotion } = await import('./lib/math.js');
+const curve = Array.from({ length: 32 }, (_, i) =>
+  sampleMotion(
+    {
+      spring: { mass: 1, stiffness: 250, damping: 23 },
+      coordinate: { unit: 'normalized', from: 0, to: 1 },
+    },
+    (i * 0.55) / 31,
+  ).position.toFixed(5),
+);
+curve[31] = '1';
+await appendFile(
+  'dist/site.css',
+  '\n@supports (animation-timing-function:linear(0,1)){:root{--unfurl:linear(' +
+    curve.join(',') +
+    ')}}\n',
+);

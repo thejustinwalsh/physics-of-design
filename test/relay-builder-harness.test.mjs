@@ -224,7 +224,7 @@ async function fixture() {
   const verificationPath = path.join(dir, 'verification.json'),
     platformPath = path.join(dir, 'platform.json');
   write(verificationPath, {
-    verificationVersion: 4,
+    verificationVersion: 5,
     scope: 'full',
     complete: true,
     passed: true,
@@ -1418,7 +1418,7 @@ test('operator recovery preserves a missing builder manifest and verifies final 
   assert.equal(existsSync(leaseFile), false);
 });
 
-test('launch gate requires exact v4 full stage order and matching stable source snapshots', async () => {
+test('launch gate requires exact v5 full stage order and matching stable source snapshots', async () => {
   const f = await fixture(),
     gate = read(f.gatePath),
     original = read(gate.verification.path);

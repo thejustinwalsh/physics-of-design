@@ -6,3 +6,4 @@ export * from './decisions.js';
 export * from './verify.js';
 export * from './motion.js';
 export * from './theme.js';
+export * from './relations.js';

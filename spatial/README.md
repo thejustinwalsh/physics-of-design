@@ -10,10 +10,6 @@ For Codex run `npx design-theory init` once from the project containing the inst
 
 Ask for the design in ordinary language. For example, “Build a responsive museum ticket page with a warm red accent and a clear booking action.” Later ask “Keep the ticket layout and change the accent to violet.” The project instructions direct the agent to reopen the same surface. Other MCP clients can use the stdio command below and the packaged skill. For SDK-only use, skip init.
 
-### Optional System One host
-
-With the full repository checkout, set DT_SYSTEM_ONE in the MCP host to the absolute path of spatial/system-one/index.mjs. The host needs the local SemIf runtime, Qwen 3.5 4B, Chrome and both project builds. Follow spatial/system-one/README.md in the repository. This enables a measured creative search when design_explore receives real content. Without this host the SDK returns numeric proposals. The deployed website needs neither model nor server.
-
 ### Plain React
 
 Use React 19.2 for the optional hooks. This example keeps the same button mounted across reflows. Define each arrangement in your own CSS. For example, use a flex row for wide and a column for stacked.
@@ -207,3 +203,25 @@ observeGrowth(element,progress=>{}, {once:true}) from /motion returns a cleanup 
 ## Development
 
 Run npm ci, npm run check, npm test, npm run build and npm run preview. The standalone site adapts Vercel Labs UI SDK documentation examples. See site/NOTICE.txt. This library is independent of Vercel.
+
+### Direct calculations in MCP
+
+The agent chooses the design. Six tools plan, explore, measure, refine, verify and inspect. The server needs no inference process or weights. It loads the original research equations on demand in Node. The browser package and generated styles stay independent.
+
+Run `design_plan` with intent, mode and seed. Supply viewport widths in `widths`. Set `column` only for a hard minimum column width. The default `min` control target is 44 CSS px. Batch calculations with `design_explore` using the plan ref.
+
+```json
+{
+  "ref": "<plan ref>",
+  "change": { "type": { "density": "tight" } },
+  "pairs": [{ "fg": "#98745a", "bg": "#f7f3ea", "min": 4.5 }],
+  "space": [{ "width": 360, "height": 740, "before": 328, "action": 56, "after": 24 }],
+  "cadence": { "gaps": [8, 16, 8, 16, 8, 32], "period": 2 }
+}
+```
+
+This leaves 332 px for art and reports the departure at index 5. The first period defines the expected sequence. Entropy describes the observed quarter-octave bins. No aesthetic penalty follows. A single calculation without a plan change returns the calculation directly. In a batch the keys identify each result. Measured arrangements must describe the same task and viewport. With cases and change together, `design_refine` returns a projection against the original receipt and a separate unverified next plan. A reflow proposal reports the remaining shortfall after exhausting editable spacing.
+
+For specialized calculations, send only ref and `math`. First request `{"topic":"crop"}` for its input schema. Then add `input` to that object. Pass `{"receipt":"pod:1","pointer":"/candidates/0/objectPosition"}` as math to read a single value. These references last only in the current server session. Keep the project plan ref separately. The [research map](https://github.com/thejustinwalsh/physics-of-design/blob/feat/spatial-sdk/spatial/RESEARCH.md) covers each topic.
+
+In a checkout build with `npm ci && npm run build` from spatial. For optional text measurement set `DT_FIT` to the absolute path of `spatial/fit-host.mjs` in the trusted MCP host with Chrome installed. Call `design_explore` with ref and `fit` alone. For example, use `{"text":"Night Garden","face":"News","widths":[280,600],"min":20,"max":96,"lines":2,"maxHeight":150}`. News is italic Newsreader and Geist is the sans. These reference fonts cover the local specimens. Use your own renderer and loaded fonts for production. The host returns the font hash, Chrome version, selected sizes and nearest rejected samples. Null size means no size passed. Run the actual browser checks after applying the values.

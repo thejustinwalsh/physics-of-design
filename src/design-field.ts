@@ -2,7 +2,6 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { z } from 'zod';
-import type { SelectorExecutionOptions } from './selector.js';
 import { hash } from './identity.js';
 import { inspectDesignContext } from './design-context.js';
 import { BlockSchema } from './state.js';
@@ -462,7 +461,6 @@ export const DesignFieldRunSchema = z
   .object({
     brief: DesignFieldBriefSchema,
     measurements: DesignFieldMeasurementsSchema,
-    selector: RunDecisionWorkflowSchema.shape.selector,
     recipe: RunDecisionWorkflowSchema.shape.recipe,
     mode: z.enum(['search', 'replay']).default('search'),
   })
@@ -470,7 +468,7 @@ export const DesignFieldRunSchema = z
 export function compileDesignField(input: {
   brief: unknown;
   measurements: unknown;
-  selection?: 'mathematical' | 'local-selector';
+  selection?: 'mathematical';
   designContextIdentity?: string;
 }) {
   const brief = DesignFieldBriefSchema.parse(input.brief),
@@ -983,10 +981,9 @@ export type DesignFieldLedgerEntry = {
   runtime: string;
   elapsedMs: number;
 };
-/** Finite math remains the inner loop. Only the two retained frontiers may invoke the pinned local selector. */
 export async function runDesignField(
   input: z.input<typeof DesignFieldRunSchema>,
-  execution: SelectorExecutionOptions = {},
+  execution: { signal?: AbortSignal } = {},
 ): Promise<DesignFieldSession> {
   execution.signal?.throwIfAborted();
   const r = DesignFieldRunSchema.parse(input),
@@ -994,10 +991,6 @@ export async function runDesignField(
   if (hash(source.sources) !== hash(r.measurements.sources))
     throw new Error(
       'Current source bytes/content do not match measured field inputs; recollect before search/replay',
-    );
-  if (r.selector && r.measurements.provider !== 'chromium')
-    throw new Error(
-      'Real selector field runs require actual browser input measurements',
     );
   const ledger: DesignFieldLedgerEntry[] = [];
   let contextIdentity: string | undefined;
@@ -1020,25 +1013,21 @@ export async function runDesignField(
   }
   const c = compileDesignField({
     ...r,
-    selection: r.selector ? 'local-selector' : 'mathematical',
     ...(contextIdentity ? { designContextIdentity: contextIdentity } : {}),
   });
   const request: DecisionWorkflowInput = {
     workflow: c.workflow,
     mode: r.mode,
-    ...(r.selector ? { selector: r.selector } : {}),
     ...(r.recipe ? { recipe: r.recipe } : {}),
   };
   const started = performance.now(),
-    result = await runDecisionWorkflow(request, undefined, execution);
+    result = await runDecisionWorkflow(request, execution);
   ledger.push({
     command: 'decision run',
     function: 'runDecisionWorkflow',
     inputHash: hash(request),
     resultHash: hash(result),
-    evidenceKind: r.selector
-      ? 'numeric-search-and-local-selector'
-      : 'numeric-search',
+    evidenceKind: 'numeric-search',
     runtime: 'Node; design-decision-workflow-v1',
     elapsedMs: round(performance.now() - started),
   });

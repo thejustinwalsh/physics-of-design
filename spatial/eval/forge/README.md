@@ -1,5 +1,7 @@
 # Does a local design selector improve a React build?
 
+Historical pilot. Its selector was retired. Use revision `df8abe0` for the original runtime and [the direct study](../direct/README.md) for the current protocol.
+
 **This pilot found no reliable preference advantage or token savings.** The engine made real decisions and replayed them successfully. It also encouraged putting artwork ahead of the task on phones. Bare Sol delivered both revised primary actions within the 740px phone viewport. Neither assisted build did.
 
 [Open the offline comparison](results/index.html) · [Scored runs, usage and blind critiques](results/run.json) · [Signal decisions](results/signal-path.json) · [Atlas decisions](results/drift-path.json) · [Repair](results/followup.json) · [Protocol](DESIGN.md) · [Briefs](briefs.mjs)

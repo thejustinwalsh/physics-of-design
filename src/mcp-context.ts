@@ -194,34 +194,12 @@ const stageEvidenceSummary = (value: unknown) => {
 // Recipes are caller supplied and integrity hashes do not authenticate metadata.
 // Keep arbitrary notes/prompts in the exact receipt, never in compact context.
 const selectionSummary = (value: unknown) => {
-  if (value === null || value === undefined) return null;
-  const s = record(value),
-    p = record(s.provenance),
-    m = record(p.model);
-  const text = (v: unknown, max = 160) =>
-    typeof v === 'string' ? v.slice(0, max) : undefined;
-  const number = (v: unknown) =>
-    typeof v === 'number' && Number.isFinite(v) ? v : undefined;
-  const bool = (v: unknown) => (typeof v === 'boolean' ? v : undefined);
+  const s = record(value);
   return {
-    selected: text(s.selected),
-    policy: text(s.policy, 240),
-    modelCalled: bool(s.modelCalled),
-    testInjected: bool(s.testInjected),
-    requestedReadoutPasses: number(s.requestedReadoutPasses),
-    provenance: {
-      profile: text(p.profile),
-      readoutMode: text(p.readoutMode),
-      readoutPasses: number(p.readoutPasses),
-      promptHash: text(p.promptHash, 64),
-      model: {
-        source: text(m.source),
-        revision: text(m.revision),
-        backend: text(m.backend),
-        ggufSha256: text(record(m.gguf).sha256, 64),
-      },
-      latencyMs: number(p.latencyMs),
-    },
+    selected:
+      typeof s.selected === 'string' ? s.selected.slice(0, 120) : undefined,
+    policy: typeof s.policy === 'string' ? s.policy.slice(0, 240) : undefined,
+    modelCalled: typeof s.modelCalled === 'boolean' ? s.modelCalled : undefined,
   };
 };
 export function summarizeResult(

@@ -9,21 +9,12 @@ const problem = JSON.parse(
     await readFile('examples/vela/problem.json', 'utf8'),
   ),
   options = { maxEvaluations: 4096, limit: 3 };
-const useSelector = process.argv.includes('--selector'),
-  update = process.argv.includes('--update-vela');
-const selector = {
-  gguf: process.env.DESIGN_GGUF ?? 'artifacts/runtime/Qwen3.5-4B-Q4_K_M.gguf',
-  profile: 'qwen3.5-4b',
-  readout: 'single',
-  maxPromptTokens: 4096,
-  auditDirectory: 'artifacts/vela/selector-final',
-};
+const update = process.argv.includes('--update-vela');
 await mkdir('artifacts/vela', { recursive: true });
 const start = performance.now();
 const result = await solveComposition({
   ...problem,
   options,
-  ...(useSelector ? { selector } : {}),
 });
 assert.ok(result.handoff);
 const explorationMs = performance.now() - start;
@@ -31,7 +22,7 @@ const cachedStart = performance.now(),
   replayed = await solveComposition({
     ...problem,
     options,
-    ...(useSelector ? { selector } : {}),
+
     recipe: result.recipe,
   }),
   cachedMs = performance.now() - cachedStart;
@@ -70,7 +61,7 @@ const report = {
   },
   changedPolicy: invalidated.status,
   scope:
-    'One authored product problem, deterministic mathematical search plus optional single local neural readout. Not a controlled design-quality or token-savings benchmark.',
+    'One authored product problem, deterministic mathematical search. Not a controlled design-quality or token-savings benchmark.',
 };
 await writeFile(
   'artifacts/vela/selected-final.json',

@@ -253,7 +253,7 @@ export function compileRelayAttention({
         id: 'composition',
         purpose:
           'Choose which actual task/diagnostic region leads, keeping the real primary action initially exposed in every measured scenario',
-        selection: 'local-selector',
+        selection: 'mathematical',
         contextKeys: ['artDirection', 'targets'],
         consequenceKeys: ['actionEnd', 'chartVisible', 'fleetVisible'],
         question:
@@ -342,7 +342,7 @@ export function compileRelayAttention({
         bindings: [
           { input: 'layoutVariant', stage: 'composition', variable: 'variant' },
         ],
-        selection: 'local-selector',
+        selection: 'mathematical',
         contextKeys: ['artDirection', 'targets'],
         consequenceKeys: [
           'settlingSeconds',
@@ -507,7 +507,7 @@ export function compileRelayAttention({
             variable: 'roughness',
           },
         ],
-        selection: 'local-selector',
+        selection: 'mathematical',
         contextKeys: ['artDirection', 'paletteDescriptions'],
         question:
           'Choose a complete graphite/citron, plum/rose or chalk/cobalt direction for this task and finish. All have separately calculated contrast-compatible role systems. Choose art direction only; do not certify accessibility or call tied energies aesthetic evidence.',

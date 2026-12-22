@@ -106,21 +106,9 @@ for (const task of config.tasks) {
         widths: [320, 390, 767, 1280],
         textScales: [1, 2],
         policy: { prior: condition === 'tools-musical' ? 'musical' : 'smooth' },
-        select: {
-          gguf:
-            process.env.DESIGN_GGUF ??
-            'artifacts/runtime/Qwen3.5-4B-Q4_K_M.gguf',
-          criterion: task.criterion,
-          auditDirectory: `${runDir}/selector-audit`,
-        },
       });
       await writeFile(`${runDir}/tools.json`, JSON.stringify(result, null, 2));
-      const selected = result.candidates.find(
-        (c) => c.id === result.selection?.selected,
-      );
       packet = {
-        selection: result.selection,
-        state: selected?.state ?? null,
         alternatives: result.candidates
           .filter((c) => c.viable)
           .map((c) => ({
@@ -135,7 +123,7 @@ for (const task of config.tasks) {
             })),
           })),
         scope:
-          'Measured scenarios only. The local model selects; it does not establish aesthetics or validity.',
+          'Measured scenarios only. Choose a viable direction based on the brief.',
       };
     }
     const prompt = [

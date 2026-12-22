@@ -20,6 +20,7 @@ export function Range({
   max = 100,
   suffix = '%',
   step = 1,
+  marker,
 }: {
   label: string;
   value: number;
@@ -28,6 +29,7 @@ export function Range({
   max?: number;
   suffix?: string;
   step?: number;
+  marker?: number;
 }) {
   return (
     <Slider
@@ -48,6 +50,13 @@ export function Range({
       <SliderControl className="control">
         <SliderTrack className="track">
           <SliderIndicator className="indicator" />
+          {marker !== undefined && marker >= min && marker <= max && (
+            <span
+              aria-hidden
+              className="threshold"
+              style={{ left: ((marker - min) * 100) / (max - min) + '%' }}
+            />
+          )}
           <SliderThumb aria-label={label} className="thumb" />
         </SliderTrack>
       </SliderControl>

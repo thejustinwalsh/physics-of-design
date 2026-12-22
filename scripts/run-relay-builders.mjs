@@ -267,8 +267,8 @@ export function validateGate(gate, commit, root = process.cwd()) {
   );
   const verification = verifyReference(gate.verification);
   fail(
-    verification.verificationVersion === 4 && verification.scope === 'full',
-    'Current v4 full verification is required',
+    verification.verificationVersion === 5 && verification.scope === 'full',
+    'Current v5 full verification is required',
   );
   assertFullVerification(verification);
   assertVerificationSourceSnapshot(verification);

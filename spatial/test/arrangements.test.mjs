@@ -60,11 +60,21 @@ test('MCP prefers measured arrangements without turning a projection into verifi
     tested: 2,
     requiresVerification: true,
   });
-  assert.throws(() =>
-    run('design_explore', {
-      ref,
-      arrangements: [roomy],
-      change: { title: 40 },
-    }),
+  const batch = run('design_explore', {
+    ref,
+    arrangements: [roomy],
+    change: { min: 49 },
+  });
+  assert.equal(batch.arrangements.choice, null);
+  assert.equal(batch.arrangements.requiresVerification, true);
+  assert.throws(() => run('design_verify', { ref: batch.ref }), /Measure/);
+  assert.throws(
+    () =>
+      run('design_explore', {
+        ref,
+        arrangements: [roomy, roomy],
+        change: { title: 40 },
+      }),
+    /unique/,
   );
 });

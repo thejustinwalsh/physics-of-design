@@ -1,9 +1,10 @@
+import { gapRhythm } from './relations.js';
 import { densities, textDirection, typeRhythm } from './rhythm.js';
 import { z } from 'zod';
 import { createHash } from 'node:crypto';
 import { createTheme } from './theme.js';
 import { createLayout, projectFold, chooseArrangement } from './layout.js';
-import { solveRole } from './palette.js';
+import { solveRole, contrastRatio } from './palette.js';
 import { createVerification } from './verify.js';
 
 const size = z.number().min(1).max(100000);
@@ -28,18 +29,37 @@ export const rhythmSchema = z
   .strict();
 const choices = z
   .object({
-    seed: id,
+    seed: id.describe('Hex color or color phrase'),
     mode: z.enum(['light', 'dark']),
     intent: z.string().trim().min(1).max(1200),
     widths: z.array(size).min(1).max(32),
-    column: size,
+    column: size.describe(
+      'Minimum single column width in px, omit for automatic',
+    ),
     title: size.min(12).max(180),
     gap: size.max(120),
     type: rhythmSchema.optional(),
-    min: size.max(200),
+    min: size
+      .max(200)
+      .describe(
+        'Minimum button side in px, default 44. Set viewport sizes in widths.',
+      ),
   })
   .strict();
 const change = choices.partial();
+const hex = z.string().regex(/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i);
+const pair = z
+  .object({ fg: hex, bg: hex, min: z.number().min(1).max(21).default(4.5) })
+  .strict();
+const space = z
+  .object({
+    width: size,
+    height: size,
+    before: z.number().nonnegative(),
+    action: size,
+    after: z.number().nonnegative().default(0),
+  })
+  .strict();
 const control = z
   .object({
     id,
@@ -117,11 +137,20 @@ export const tools = {
   },
   design_explore: {
     description:
-      'Propose widths and type, or pass measured arrangements for a height, obstruction and hit-target check.',
+      'Explore type and widths. Batch pairs (hex contrast), space (px before art, action, inset after), cadence (gap motifs), arrangements (measured fit) and plan changes.',
     schema: z
       .object({
         ref: id,
         change: change.optional(),
+        cadence: z
+          .object({
+            gaps: z.array(z.number().nonnegative().max(1e5)).min(1).max(128),
+            period: z.number().int().min(1).max(64).optional(),
+          })
+          .strict()
+          .optional(),
+        pairs: z.array(pair).min(1).max(16).optional(),
+        space: z.array(space).min(1).max(32).optional(),
         arrangements: z.array(arrangement).min(1).max(32).optional(),
       })
       .strict(),
@@ -135,7 +164,7 @@ export const tools = {
   },
   design_refine: {
     description:
-      'Project measured deficits through weighted adjustable dimensions or update a plan. Predictions require remeasurement.',
+      'Use a measurement ref. Supply cases with adjustable px controls, influence is action travel per px, high cost protects spacing. Reflow if insufficient. Remeasure.',
     schema: z
       .object({
         ref: id,
@@ -162,8 +191,6 @@ export const tools = {
           'plan',
           'palette',
           'alternatives',
-          'decisions',
-          'proof',
           'failures',
           'rows',
           'history',
@@ -186,7 +213,7 @@ const defaults = {
   gap: 16,
   min: 44,
 };
-export function explore(p: Plan) {
+function explore(p: Plan) {
   const candidates = [];
   for (const pad of [12, 16, 20, 24, 32])
     for (const gap of new Set([8, 12, 16, 20, 24, p.gap]))
@@ -307,25 +334,7 @@ function analyze(
     };
   });
 }
-export type Selection = {
-  handoff: Record<string, unknown>;
-  decisions: {
-    stage: string;
-    selected: string;
-    source: string;
-    tokens: number;
-  }[];
-  evidence: {
-    excluded?: string[];
-    content: unknown;
-    viable: number;
-    tested: number;
-  };
-  style: Plan['type'];
-  palette: ReturnType<typeof createTheme>;
-};
 type RecordData = {
-  selection?: Selection;
   surface?: string;
   plan: Plan;
   parent?: string;
@@ -428,29 +437,73 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
       throw Error('Changed surface pointer');
     if (start && !prev && (!start.intent || !start.seed))
       throw Error('New surface. Supply intent and seed.');
-    if (
-      name === 'design_explore' &&
-      prev &&
-      'arrangements' in args &&
-      args.arrangements
-    ) {
+    const batch: Record<string, unknown> = {};
+    if (name === 'design_explore' && prev) {
       const input = tools.design_explore.schema.parse(args);
-      if (input.change) throw Error('Re-measure variants after a plan change');
-      const r = chooseArrangement(input.arrangements!, prev.plan.min);
-      return {
-        choice: r.choice,
-        fallback: r.choice ? undefined : r.fallback,
-        tested: r.results.length,
-        requiresVerification: true,
-      };
+      const minTarget = input.change?.min ?? prev.plan.min;
+      if (input.cadence)
+        batch.cadence = gapRhythm(input.cadence.gaps, input.cadence.period);
+      if (input.pairs)
+        batch.pairs = input.pairs.map(({ fg, bg, min }) => {
+          const { pass, hex, ratio } = solveRole(fg, bg, min);
+          return {
+            fg,
+            bg,
+            ratio: contrastRatio(fg, bg),
+            minimum: min,
+            repair: pass ? hex : null,
+            achievable: pass ? ratio : null,
+          };
+        });
+      if (input.space)
+        batch.space = {
+          requiresMeasurement: true,
+          limits: input.space.map(
+            ({ width, height, before, action, after }) => {
+              const available =
+                height - before - Math.max(action, minTarget) - after;
+              return {
+                width,
+                maxExtra: available >= 0 ? Math.floor(available) : null,
+                deficit: Math.max(0, Math.ceil(-available)),
+              };
+            },
+          ),
+        };
+      if (input.arrangements) {
+        const r = chooseArrangement(input.arrangements, minTarget);
+        batch.arrangements = {
+          choice: r.choice,
+          fallback: r.choice ? undefined : r.fallback,
+          tested: r.results.length,
+          requiresVerification: true,
+        };
+      }
+      const values = Object.values(batch);
+      if (values.length && !input.change)
+        return values.length === 1 ? values[0] : batch;
+    }
+    if (
+      name === 'design_refine' &&
+      'cases' in args &&
+      args.cases &&
+      'change' in args &&
+      args.change
+    ) {
+      // Project against the original receipt first. Edits create a new,
+      // unverified branch only after that projection has succeeded.
+      const projection = call(name, {
+        ref: args.ref,
+        cases: args.cases,
+      }) as object;
+      const next = call(name, { ref: args.ref, change: args.change }) as object;
+      return { projection, next, requiresMeasurement: true };
     }
     if (
       name === 'design_plan' ||
       name === 'design_explore' ||
       (name === 'design_refine' && 'change' in args && args.change)
     ) {
-      if ('cases' in args && args.cases)
-        throw Error('Change plans separately from projecting measurements');
       const ref = from;
       const delta =
         name === 'design_plan'
@@ -490,12 +543,8 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
         ),
         type,
       });
-      const samePlan = prev && digest(prev.plan) === digest(p);
       const reuseColor =
-        prev &&
-        (!prev.selection || samePlan) &&
-        prev.plan.seed === p.seed &&
-        prev.plan.mode === p.mode;
+        prev && prev.plan.seed === p.seed && prev.plan.mode === p.mode;
       const palette = reuseColor
         ? prev.palette
         : createTheme(p.seed, { mode: p.mode });
@@ -511,8 +560,9 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
       const surface = start?.surface ?? prev?.surface;
       const next = { surface, parent: ref, plan: p, palette, layout };
       // A named reopen is a read. Do not grow history or carry verification forward.
-      const unchanged = resumed && samePlan;
+      const unchanged = resumed && prev && digest(prev.plan) === digest(p);
       const result = {
+        ...batch,
         ref: unchanged ? resumed : save(next),
         ...(resumed ? { resumed: true } : {}),
         ...(reuseColor
@@ -520,13 +570,6 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
           : { colors: palette.tokens, palettePass: palette.pass }),
         ...(p.min !== prev?.plan.min ? { min: p.min } : {}),
       };
-      if (unchanged && prev?.selection)
-        return {
-          ...result,
-          selected: true,
-          handoff: prev.selection.handoff,
-          proof: 'saved',
-        };
       if (!layout) return result;
       if (reuseLayout && !resumed) return { ...result, reusedLayout: true };
       const c = layout.alternatives[0];
@@ -535,6 +578,21 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
         ...(reuseLayout
           ? { reusedLayout: true }
           : { tested: layout.tested, viable: layout.viable }),
+        ...(!c
+          ? {
+              constraint: {
+                narrowestWidth: Math.min(...p.widths),
+                maxSingleColumn: Math.max(0, Math.min(...p.widths) - 24),
+                requestedColumn: p.column,
+                check:
+                  p.column > Math.min(...p.widths) - 24
+                    ? 'Reduce the minimum column or change the layout'
+                    : p.min > Math.min(...p.widths) - 24
+                      ? 'Insufficient target space'
+                      : 'Measure actual headline fit. The search assumes four ems.',
+              },
+            }
+          : {}),
         handoff: c
           ? {
               pad: c.pad,
@@ -558,9 +616,7 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
         m,
         Math.max(prev.plan.min, m.min),
         adapter.search ?? [],
-        prev.selection
-          ? { ...prev.plan, type: prev.selection.style }
-          : prev.plan,
+        prev.plan,
         adapter.typography ?? [],
       );
       const next = {
@@ -633,7 +689,17 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
             return {
               id: item.id,
               geometry: x.status,
-              reason: x.reason,
+              shiftUp: Math.ceil(x.deficit),
+              ...(x.status === 'reflow'
+                ? {
+                    reason: x.reason,
+                    moveAfterAction:
+                      x.reason === 'insufficient-space'
+                        ? Math.ceil(x.deficit - x.capacity)
+                        : undefined,
+                  }
+                : {}),
+
               values: x.values,
               ink: prev.analysis!.find((v) => v.id === item.id)?.repair,
               check: issues
@@ -645,9 +711,6 @@ export function workflow(store = memoryStore(), adapter?: Adapter) {
     }
     const { section, offset, limit } = tools.design_inspect.schema.parse(args);
     if (section === 'plan') return prev.plan;
-    if (section === 'proof') return prev.selection?.evidence ?? null;
-    if (section === 'decisions')
-      return prev.selection?.decisions.slice(offset, offset + limit) ?? [];
     if (section === 'palette')
       return {
         tokens: prev.palette.tokens,

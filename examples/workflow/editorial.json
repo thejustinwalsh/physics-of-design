@@ -10,7 +10,7 @@
         "id": "composition",
         "purpose": "Choose the reading column before conditioning typography",
         "contextKeys": ["audience"],
-        "selection": "local-selector",
+        "selection": "mathematical",
         "question": "Choose a calm reading width for the supplied editorial brief.",
         "provenance": {
           "kind": "brief",
@@ -56,7 +56,7 @@
           }
         ],
         "contextKeys": ["audience"],
-        "selection": "local-selector",
+        "selection": "mathematical",
         "question": "Choose a comfortable reading size given the previously selected column width and separate size and line-length preferences.",
         "provenance": {
           "kind": "hypothesis",

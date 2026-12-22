@@ -35,12 +35,7 @@ const subscribe = (notify: () => void) => {
   preference.addEventListener('change', notify);
   return () => preference.removeEventListener('change', notify);
 };
-const steps = ['Original', 'Go violet', 'Quiet edition'];
-const prompts = [
-  plans[0].input.intent!,
-  'Keep the type, layout and motion. Change the palette to violet.',
-  'Give the title room. Stack it below a yellow flower and hold the petals still.',
-];
+const steps = ['Original', 'Violet', 'Quiet'];
 export function Press({
   density,
   set,
@@ -77,6 +72,7 @@ export function Press({
   const theme = editions[edition][0];
   const hue = useMemo(() => describeColor(pigment).oklch.h ?? 30, [pigment]);
   const fit = useType(ref, title, { min: 26, max, lines: 2, step: 2, rhythm });
+  const rejected = fit?.fit ? fit.trials.at(-2) : undefined;
   const type = fit?.rhythm ?? typeRhythm(48, rhythm);
   const style = typeStyles(type);
   const [receipt, record] = useState<ReturnType<typeof measureCover>>();
@@ -126,7 +122,7 @@ export function Press({
     }
   }
 
-  // Scrubbing the illustration must not reflow the brief above a captured pointer.
+  // Scrubbing the illustration must not reflow the controls above a captured pointer.
   const matched = recipes.findIndex(
     (item) =>
       item.title === title &&
@@ -135,9 +131,7 @@ export function Press({
       item.layout === layout &&
       item.tempo === tempo,
   );
-  const custom = matched === -1;
-  const current = custom ? edition : matched;
-  const original = plans[current];
+  const original = plans[edition];
   const keep = decision.reused;
   const download = () => {
     const css =
@@ -230,68 +224,35 @@ export function Press({
             <i /> Design tools for coding agents
           </small>
           <h1>
-            Design decisions
+            Big type.
             <br />
-            <em>that stick.</em>
+            <em>Small screens.</em>
           </h1>
           <p>
-            Design Theory gives your coding agent tools to choose typography,
-            color, layout and motion, measure the result and remember what
-            worked.
+            Design Theory gives coding agents the measurements to pull off
+            ambitious layouts. Keep the headline big, the colors vivid and the
+            buy button in reach.
           </p>
           <div className="press-links">
             <a className="primary" href="./guide.html">
               Set up your agent <span>↗</span>
             </a>
-            <a className="plain" href="#walkthrough">
-              Inspect decisions ↓
+            <a className="plain" href="#layout">
+              See it work ↓
             </a>
           </div>
-          <div className="brief" id="brief">
-            <small className="sup">
-              01 &nbsp; / &nbsp;{' '}
-              {custom
-                ? 'Your brief'
-                : current
-                  ? 'Revision 0' + current
-                  : 'The brief'}
-            </small>
-            <blockquote>
-              “
-              {custom
-                ? `Set ${title.trim() || 'the title'} in ${density} type. Use the ${theme} palette and ${layout.toLowerCase()} layout. ${tempo === 'Still' ? 'Keep the flower still.' : tempo === 'Slow' ? 'Let it open slowly.' : 'Let it open quickly.'}`
-                : prompts[current]}
-              ”
-            </blockquote>
-            <div className="edits" role="group" aria-label="Example briefs">
-              {steps.map((name, i) => (
-                <button
-                  key={name}
-                  className="revision"
-                  aria-pressed={matched === i}
-                  onClick={() => run(i)}
-                >
-                  <i style={{ background: plans[i].colors.action }} />
-                  {name}
-                </button>
-              ))}
-            </div>
-            <div className="agent-line" aria-live="polite">
-              <span aria-hidden="true">↳</span>
-              {custom
-                ? 'Custom brief · see the live checks below.'
-                : original.restored
-                  ? 'A new MCP session reused the saved layout and changed only the colors.'
-                  : current === 0
-                    ? 'Design Theory tested ' +
-                      original.tested +
-                      ' layouts. ' +
-                      original.viable +
-                      ' met the size constraints.'
-                    : 'The new spacing triggered a fresh search through ' +
-                      original.tested +
-                      ' layouts.'}
-            </div>
+          <div className="edits" role="group" aria-label="Cover editions">
+            {steps.map((name, i) => (
+              <button
+                key={name}
+                className="revision"
+                aria-pressed={matched === i}
+                onClick={() => run(i)}
+              >
+                <i style={{ background: plans[i].colors.action }} />
+                {name}
+              </button>
+            ))}
           </div>
         </div>
         <div className="press-out" id="cover">
@@ -321,9 +282,11 @@ export function Press({
       <section id="walkthrough" className="ledger">
         <div className="ledger-head">
           <div>
-            <small className="sup">02 &nbsp; / &nbsp; Make and measure</small>
+            <small className="sup">
+              Night Garden &nbsp; / &nbsp; Live measurements
+            </small>
             <h2>
-              Inside the <em>decisions.</em>
+              One cover. <em>Four decisions.</em>
             </h2>
           </div>
           <output className="checks" data-pass={receipt?.pass}>
@@ -336,8 +299,9 @@ export function Press({
           </output>
         </div>
         <p className="explain">
-          Change one choice. The SDK keeps what still fits and measures the
-          cover again.
+          Try a longer title. The browser tests sizes from large to small,
+          adjusting tracking and line height at each step. Change the ink and
+          the agent can reuse that fit.
         </p>
         <div className="work-area">
           <aside
@@ -374,7 +338,7 @@ export function Press({
           <div className="work-controls">
             <div className="decision-labels">
               <span>Design choice</span>
-              <span>Change the brief</span>
+              <span>Adjust</span>
               <span>Measured in this browser</span>
               <span>Last change</span>
             </div>
@@ -525,6 +489,15 @@ export function Press({
                 </dl>
               )}
 
+              {fit && (
+                <output className="fit-boundary">
+                  {fit.fit
+                    ? rejected
+                      ? `${fit.size}px fits. At ${rejected.size}px the title ${rejected.lines > 2 ? 'takes ' + rejected.lines + ' lines' : 'overflows'}.`
+                      : `${fit.size}px fits at the largest size requested.`
+                    : `Even ${fit.size}px exceeds the two-line space. Try a wider layout.`}
+                </output>
+              )}
               <button
                 className="text-action"
                 disabled={!fit}
@@ -537,18 +510,18 @@ export function Press({
         </div>
         <div className="memory">
           <div>
-            <small className="sup">03 &nbsp; / &nbsp; Remember</small>
+            <small className="sup">Project memory</small>
             <h3>Pick up where you left off.</h3>
             <p>
-              Save this brief, change a choice, then restore it. This demo saves
-              in your browser. Your agent saves plans in your project through
-              MCP.
+              Save this cover in your browser and restore it at another width.
+              In a project, MCP stores design decisions by name so your agent
+              can reopen them next session.
             </p>
           </div>
           <div className="memory-actions">
             <div>
               <button className="primary" onClick={save} disabled={!fit}>
-                Save brief
+                Save cover
               </button>
               <button
                 className="plain"
@@ -561,7 +534,7 @@ export function Press({
                 }}
                 disabled={!saved}
               >
-                Restore brief
+                Restore cover
               </button>
               <a className="text-action" href="#cover">
                 View cover ↑
@@ -573,18 +546,17 @@ export function Press({
                 : event ||
                   (saved
                     ? 'Saved here · ' + saved.title
-                    : 'No brief saved on this device yet.')}
+                    : 'No cover saved on this device yet.')}
             </output>
           </div>
         </div>
         <details className="provenance">
-          <summary>How the agent made this cover</summary>
+          <summary>Inspect the MCP calculations</summary>
           <p>
-            The example briefs replay local MCP calls recorded when we built
-            this site. Each build starts from a color seed, type settings and
-            five viewport widths. The SDK checked column widths and spacing. The
-            cover uses the resulting colors and type settings, with three
-            arrangements and motion timings chosen for this demo.
+            The build script calls Design Theory through MCP. It tests type
+            sizes, gaps and margins against five widths and saves the choices in
+            the project. This cover uses the resulting type and colors. We chose
+            the three compositions and petal timings.
           </p>
           <ol>
             {plans.map((plan, i) => (
@@ -605,7 +577,7 @@ export function Press({
             The browser fits the title to two lines, checks the solid edition
             label against 4.5∶1, measures the arrangement and reads the petal
             animation duration. “Kept” means the decision graph reused that
-            choice on the last edit. Saving a brief preserves your inputs.
+            choice on the last edit. Saving a cover preserves your inputs.
             Restoring it runs the checks again.
           </p>
         </details>
@@ -622,7 +594,7 @@ export function Examples() {
         <a href="./evidence.html#orbit">Agent comparisons ↗</a>
       </div>
       <h2>
-        Try the <em>finished apps.</em>
+        More <em>live builds.</em>
       </h2>
       <div className="example-row">
         {[
@@ -659,7 +631,7 @@ export function Examples() {
         ))}
       </div>
       <a className="app-followup" href="./night-signal.html">
-        See how the plain React version handles a smaller screen ↗
+        Explore the responsive Night Signal planner ↗
       </a>
     </section>
   );

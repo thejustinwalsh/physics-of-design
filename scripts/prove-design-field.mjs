@@ -17,10 +17,6 @@ const implementationPaths = [
   'src/energy.ts',
   'src/energy-analysis.ts',
   'src/decision-workflow.ts',
-  'src/selector.ts',
-  'src/selector-process.ts',
-  'scripts/semif-local.sh',
-  'scripts/semif-progress.py',
   'src/math-expression.ts',
   'src/identity.ts',
   'scripts/prove-design-field.mjs',
@@ -40,18 +36,8 @@ const implementationHashes = async () =>
       ]),
     ),
   );
-// Capture before measurements, search or inference; never attribute a run to later edits.
+// Capture before measurements or search; never attribute a run to later edits.
 const implementationSources = await implementationHashes();
-const selector = process.argv.includes('--selector')
-  ? {
-      gguf:
-        process.env.DESIGN_GGUF ?? 'artifacts/runtime/Qwen3.5-4B-Q4_K_M.gguf',
-      profile: 'qwen3.5-4b',
-      readout: 'single',
-      maxPromptTokens: 8192,
-      auditDirectory: `${directory}/selector`,
-    }
-  : undefined;
 await mkdir(directory, { recursive: true });
 await writeFile(
   `${directory}/implementation-freeze.json`,
@@ -69,17 +55,7 @@ await writeFile(
 const ledger = [];
 async function call(command, fn, input, evidenceKind) {
   const before = performance.now();
-  const result = await fn(
-    input,
-    command === 'field run'
-      ? {
-          onProgress: (progress) =>
-            process.stderr.write(
-              JSON.stringify({ type: 'design.progress', ...progress }) + '\n',
-            ),
-        }
-      : undefined,
-  );
+  const result = await fn(input);
   ledger.push({
     command,
     function: fn.name,
@@ -101,12 +77,12 @@ await writeFile(
   `${directory}/measurements.json`,
   JSON.stringify(measurements, null, 2) + '\n',
 );
-const request = { brief, measurements, ...(selector ? { selector } : {}) };
+const request = { brief, measurements };
 const first = await call(
   'field run',
   runDesignField,
   request,
-  'mathematical-search-with-optional-local-selector',
+  'mathematical-search',
 );
 await writeFile(
   `${directory}/first.json`,
@@ -117,12 +93,9 @@ assert.equal(first.workflow.statistics.evaluated, 3132);
 assert.equal(first.workflow.statistics.lookahead.evaluated, 2592);
 assert.equal(first.workflow.statistics.lookahead.branches, 6);
 assert.equal(first.workflow.statistics.lookahead.reusedSearches, 1);
-if (!selector) assert.equal(first.analyses.expression.baseline.energy, 0);
-assert.equal(first.workflow.statistics.neuralCalls, selector ? 2 : 0);
-assert.equal(
-  first.workflow.statistics.completedReadoutPasses,
-  selector ? 2 : 0,
-);
+assert.equal(first.analyses.expression.baseline.energy, 0);
+assert.equal(first.workflow.statistics.neuralCalls, 0);
+assert.equal(first.workflow.statistics.completedReadoutPasses, 0);
 const validation = await call(
   'field validate',
   validateDesignFieldFinalist,
@@ -168,7 +141,7 @@ const artifact = {
   },
   tokens: first.tokens,
   selection: {
-    mode: selector ? 'local-selector' : 'mathematical',
+    mode: 'mathematical',
     neuralCalls: first.workflow.statistics.neuralCalls,
     completedReadoutPasses: first.workflow.statistics.completedReadoutPasses,
     stageIds: Object.keys(first.workflow.stages),

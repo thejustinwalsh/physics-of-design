@@ -1,7 +1,7 @@
 {
   "layout": {
     "lang": "ts",
-    "source": "import { createLayout } from '@design-theory/spatial/layout'\n\nconst plan = createLayout([\n  { id: 'Row', columns: [126,126,126], gap: 12 },\n  { id: 'Pair', columns: [126,126], gap: 12 },\n  { id: 'Stack', columns: [0] }\n])\nconst { choice } = plan(456)\nconst columns = choice?.count ?? 1"
+    "source": "import { createLayout } from '@design-theory/spatial/layout'\n\n// Measure unwrapped artwork, name, price and action after fonts load.\nfunction order(ruler: Element, width: number) {\n  const columns = Array.from(ruler.children,\n    el => Math.ceil(el.getBoundingClientRect().width))\n  const plan = createLayout([\n    { id: 'inline', columns, gap: 8 },\n    { id: 'split', columns: [0] }\n  ])\n  const padding = 2 * 12\n  const { choice, alternatives } = plan(Math.max(0, width - padding))\n  return { mode: choice?.id, minWidth: alternatives[0].minimum + padding }\n}"
   },
   "type": {
     "lang": "tsx",

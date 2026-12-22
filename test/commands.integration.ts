@@ -441,13 +441,6 @@ const inputs: Record<string, unknown> = {
   'rhythm analyze': { gaps: [8, 16, 8, 16], windowSize: 3 },
   emit: { state, target: 'stylex' },
   proof: { state, interactive: false },
-  'choice select': {
-    candidates: [{ id: 'only', state }],
-    criterion: 'A bold title.',
-    gguf: 'unused-single-choice.gguf',
-    widths: [390],
-    textScales: [1],
-  },
   evaluate: { trials: [], preferences: [] },
   'corpus validate': { records: corpus.records },
   'corpus analyze': {

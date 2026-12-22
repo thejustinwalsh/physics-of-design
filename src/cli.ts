@@ -161,10 +161,6 @@ async function main() {
       resolveFiles ? await resolveDesignFileReferences(value) : value,
       {
         signal: cancellation.signal,
-        onProgress: (progress) =>
-          process.stderr.write(
-            JSON.stringify({ type: 'design.progress', ...progress }) + '\n',
-          ),
       },
     );
   if (jsonl) {

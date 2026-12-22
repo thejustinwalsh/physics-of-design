@@ -7,7 +7,6 @@ export * from './factors.js';
 export * from './measurement.js';
 export * from './native.js';
 export * from './search.js';
-export * from './selector.js';
 export * from './evaluation.js';
 export * from './emission.js';
 export { execute, commandSchemas } from './commands.js';

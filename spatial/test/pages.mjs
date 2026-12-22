@@ -110,6 +110,7 @@ for (const engine of process.env.CHROMIUM_ONLY
           assert.match(await page.locator('#color-note').innerText(), /Text/);
         }
         if (name === 'evidence') {
+          assert.match(await page.locator('#direct').innerText(), /65,948/);
           assert.deepEqual(
             await page
               .locator('.sun')
@@ -252,7 +253,7 @@ for (const engine of process.env.CHROMIUM_ONLY
         const count = await blocks.count();
         assert.equal(
           count,
-          { guide: 5, docs: 11, proof: 1, index: 10 }[name] ?? 0,
+          { guide: 5, docs: 12, proof: 1, index: 10 }[name] ?? 0,
         );
         if (count) {
           assert.equal(

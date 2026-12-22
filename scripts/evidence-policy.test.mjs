@@ -5,6 +5,7 @@ import {
   assertVelaFlow,
   assertFlowXml,
   verificationStages,
+  version4FullVerificationStages,
   currentFullVerificationStages,
   version2FullVerificationStages,
   version3FullVerificationStages,
@@ -80,7 +81,8 @@ test('versioned full receipts require exact expanded stages and cannot use a hea
   for (const [version, stages] of [
     [2, version2FullVerificationStages],
     [3, version3FullVerificationStages],
-    [4, currentFullVerificationStages],
+    [4, version4FullVerificationStages],
+    [5, currentFullVerificationStages],
   ]) {
     const full = {
       verificationVersion: version,

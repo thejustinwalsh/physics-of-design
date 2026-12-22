@@ -1,8 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
 import { solveComposition } from '../src/composition-solver.js';
 import type { EnergyProgram, Expression } from '../src/energy.js';
 import type { DesignHandoffInput } from '../src/decision-machine.js';
@@ -167,55 +164,4 @@ test('hard failures cannot be chosen despite extreme preference weight', async (
     result.handoff!.verification.status,
     'pending-renderer-verification',
   );
-});
-
-test('selector policy and actual checkpoint bytes invalidate recipes even without a model call', async () => {
-  const dir = await mkdtemp(path.join(tmpdir(), 'composition-policy-test-'));
-  try {
-    const gguf = path.join(dir, 'fixture.gguf');
-    await writeFile(gguf, 'protocol fixture, not actual model weights A');
-    const input = fixture();
-    input.program.variables[0]!.values = [1]; // No inference; still binds policy to checkpoint bytes.
-    const selector = {
-      gguf,
-      profile: 'qwen3.5-4b' as const,
-      readout: 'single' as const,
-      maxPromptTokens: 4096,
-    };
-    const first = await solveComposition({ ...input, selector });
-    assert.ok('recipe' in first);
-    const repeated = await solveComposition({
-      ...input,
-      selector,
-      recipe: first.recipe,
-    });
-    assert.equal(repeated.status, 'replayed');
-    await writeFile(gguf, 'protocol fixture, not actual model weights B');
-    const changedFile = await solveComposition({
-      ...input,
-      selector,
-      recipe: first.recipe,
-    });
-    assert.equal(changedFile.status, 'proposed');
-    assert.ok('recipe' in changedFile);
-    assert.notEqual(
-      changedFile.recipe.policyIdentity,
-      first.recipe.policyIdentity,
-    );
-    const changedReadout = await solveComposition({
-      ...input,
-      selector: { ...selector, readout: 'balanced' },
-      recipe: changedFile.recipe,
-    });
-    assert.equal(changedReadout.status, 'proposed');
-    assert.equal(changedReadout.statistics.selectorCalls, 0);
-    const changedTokens = await solveComposition({
-      ...input,
-      selector: { ...selector, maxPromptTokens: 2048 },
-      recipe: changedFile.recipe,
-    });
-    assert.equal(changedTokens.status, 'proposed');
-  } finally {
-    await rm(dir, { recursive: true, force: true });
-  }
 });

@@ -64,7 +64,7 @@ try {
     await p.locator('.provenance samp').allTextContents(),
     plans.map((x) => x.ref),
   );
-  await button('Go violet').click();
+  await button('Violet').click();
   await check();
   assert.deepEqual(await p.locator('.decision small').allTextContents(), [
     'Kept',
@@ -72,8 +72,8 @@ try {
     'Kept',
     'Kept',
   ]);
-  assert.match(await p.locator('.agent-line').innerText(), /saved layout/);
-  await button('Quiet edition').click();
+  assert.equal(await p.locator('.press blockquote,.agent-line').count(), 0);
+  await button('Quiet').click();
   await check();
   assert.equal(await cover.getAttribute('data-layout'), 'Stack');
   assert.equal(
@@ -99,13 +99,13 @@ try {
       .some((a) => a.playState === 'running'),
   );
   await title.fill('Summer Almanac');
-  await button('Save brief').click();
+  await button('Save cover').click();
   await button('Original').click();
   assert.equal(await title.inputValue(), 'Night Garden');
   await p.reload();
   await ready();
   await p.setViewportSize({ width: 390, height: 850 });
-  await button('Restore brief').click();
+  await button('Restore cover').click();
   await check();
   assert.equal(await title.inputValue(), 'Summer Almanac');
   assert.equal(await cover.getAttribute('data-layout'), 'Stack');
@@ -128,16 +128,16 @@ try {
   await p.waitForSelector('.ledger .checks[data-pass=false]');
   assert.equal(await cover.locator('h2').innerText(), 'W'.repeat(72));
   await title.fill('');
-  assert.ok(await button('Save brief').isDisabled());
+  assert.ok(await button('Save cover').isDisabled());
   assert.match(await report.innerText(), /Waiting/);
-  await button('Restore brief').click();
+  await button('Restore cover').click();
   await check();
   await p.emulateMedia({ reducedMotion: 'no-preference' });
   for (const width of [
     320, 390, 650, 740, 741, 768, 880, 881, 960, 1024, 1440, 1920,
   ]) {
     await p.setViewportSize({ width, height: 900 });
-    for (const name of ['Original', 'Go violet', 'Quiet edition', 'Split']) {
+    for (const name of ['Original', 'Violet', 'Quiet', 'Split']) {
       if (name === 'Split') await choose(name);
       else await button(name).click();
       await check();

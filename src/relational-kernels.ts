@@ -51,7 +51,7 @@ const Common = {
   id: Id,
   purpose: z.string().min(1).max(1000),
   source: z.string().min(1).max(1000),
-  selection: z.enum(['mathematical', 'local-selector']).default('mathematical'),
+  selection: z.literal('mathematical').default('mathematical'),
 };
 const Row = z
   .object({
